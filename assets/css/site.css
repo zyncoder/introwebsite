@@ -14,6 +14,12 @@
   src: url("../fonts/euclid-circular-b/Euclid-Circular-B-Regular.ttf") format("truetype");
   font-display: swap;
 }
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("../fonts/grenze-gotisch/grenze-gotisch-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 
 :root {
   --ink: #12130b;
@@ -24,6 +30,7 @@
   --hero-muted: #999;
   --font-display: "Owners", system-ui, sans-serif;
   --font-cutout: "Ransom", system-ui, sans-serif;
+  --font-gothic: "Grenze Gotisch", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -168,6 +175,19 @@ a:active { color: var(--reading); }
   text-wrap: pretty;
 }
 .essay-text p + p { margin-top: 1.2em; }
+
+/* Title faces: one per essay, chosen for its mood. Used on the essay page and its home page card. */
+.essay-title.title-gothic, .essay-item .title-gothic {
+  font-family: var(--font-gothic);
+  font-weight: 600;
+  line-height: 0.9;
+  text-transform: none;
+}
+.essay-title.title-gothic { font-size: 22cqi; }
+.essay-item .title-gothic { font-size: clamp(48px, 5.6vw, 80px); }
+@container (min-width: 560px) {
+  .essay-title.title-gothic { font-size: 12.4cqi; }
+}
 
 /* Footer */
 .footer {

@@ -111,6 +111,22 @@ a:hover { color: var(--moss); }
   .section-inner { grid-template-columns: 2fr 1fr; align-items: baseline; }
 }
 
+/* Essays */
+.essay-list { padding: 0; list-style: none; }
+.essay-list a { display: inline-block; padding-block: 8px; }
+.essay { padding-block: 32px clamp(64px, 9vw, 128px); }
+.essay-back { display: inline-block; padding-block: 8px; }
+.essay .section-title { margin-top: clamp(48px, 7vw, 96px); text-wrap: balance; }
+.essay-image { display: block; width: 100%; margin-top: clamp(32px, 4vw, 56px); }
+.essay-text {
+  max-width: 62ch;
+  margin: clamp(40px, 5vw, 72px) auto 0;
+  color: #e6e8d3;
+  font-size: 20px;
+  line-height: 1.65;
+}
+.essay-text p + p { margin-top: 1.3em; }
+
 /* Footer */
 .footer {
   padding-block: clamp(64px, 9vw, 128px) 40px;

@@ -1,0 +1,137 @@
+@font-face {
+  font-family: "Owners";
+  src: url("../owners-xwide-bold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ransom";
+  src: url("../Ransom-L36n.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Euclid";
+  src: url("../fonts/euclid-circular-b/Euclid-Circular-B-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #12130b;
+  --paper: #ffffff;
+  --moss: #b4b981;
+  --rule: #3b3d28;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--moss);
+  font: 400 18px/1.5 "Euclid", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, p, ul { margin: 0; }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+a { color: var(--paper); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--moss); }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+::selection { background: var(--moss); color: var(--ink); }
+
+.container { width: 100%; margin-inline: auto; padding-inline: 12px; }
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+@media (min-width: 1400px) { .container { max-width: 1320px; } }
+
+.cutout { font-family: "Ransom", sans-serif; }
+
+/* Hero */
+.hero {
+  padding: 95px 0 130px;
+  background: url("../imgs/content-write/giphybg.gif") center / cover no-repeat;
+}
+.hero-content { position: relative; }
+.hero-title {
+  color: var(--paper);
+  font: 400 180px/0.75 "Owners", sans-serif;
+  text-transform: uppercase;
+}
+.hero-title img { max-width: 250px; margin-top: -50px; }
+.hero-title .hero-photo { border-radius: 10px; }
+.hero-title .hero-arrow { padding-left: 80px; }
+.hero-text {
+  position: absolute;
+  top: 25px;
+  right: 155px;
+  max-width: 255px;
+  color: #999;
+}
+.hero-text span { color: var(--paper); }
+
+@media (min-width: 1920px) {
+  .hero-title { font-size: 220px; }
+}
+@media (max-width: 1399px) {
+  .hero { padding-bottom: 120px; }
+  .hero-title { font-size: 160px; }
+  .hero-title img { max-width: 160px; margin-top: -35px; }
+  .hero-text { top: 0; }
+}
+@media (max-width: 1199px) {
+  .hero { padding-block: 80px 100px; }
+  .hero-title { font-size: 140px; line-height: 0.8; }
+  .hero-text { right: 80px; }
+}
+@media (max-width: 991px) {
+  .hero { padding-bottom: 90px; }
+  .hero-title { font-size: 90px; }
+  .hero-title img { max-width: 100px; margin-top: 0; }
+  .hero-title .hero-arrow { padding-left: 0; }
+  .hero-text { position: static; padding-top: 30px; }
+}
+@media (max-width: 767px) {
+  .hero { padding-block: 60px; }
+  .hero-title br { display: none; }
+  .hero-title { font-size: 50px; line-height: 1; }
+}
+
+/* Sections */
+.section { padding-block: clamp(64px, 9vw, 128px); }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-inner { display: grid; gap: 24px 48px; }
+.section-title {
+  color: var(--paper);
+  font: 400 clamp(38px, 6.4vw, 92px)/1 "Owners", sans-serif;
+  text-transform: uppercase;
+}
+.section-body { max-width: 34ch; font-size: 20px; }
+@media (min-width: 992px) {
+  .section-inner { grid-template-columns: 2fr 1fr; align-items: baseline; }
+}
+
+/* Footer */
+.footer {
+  padding-block: clamp(64px, 9vw, 128px) 40px;
+  background: var(--moss);
+  color: var(--ink);
+}
+.footer .section-title, .footer a { color: var(--ink); }
+.footer a:hover { text-decoration-thickness: 3px; }
+.footer :focus-visible { outline-color: var(--ink); }
+.footer-email {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: clamp(22px, 3vw, 40px);
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: clamp(64px, 9vw, 128px);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; list-style: none; }
+.footer-links a { display: inline-block; padding-block: 8px; }
+.footer-bottom p { padding-block: 8px; }

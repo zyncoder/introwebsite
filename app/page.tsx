@@ -36,7 +36,7 @@ export default function Home() {
                     <h3><a href={href}>{name}</a></h3>
                     <p>{line}</p>
                   </div>
-                  <img src={`/tools/${command}.png`} width={480} height={300} alt="" loading="lazy" />
+                  <img src={`/tools/${command}.png`} width={1600} height={1000} alt="" loading="lazy" />
                 </li>
               ))}
             </ul>

@@ -17,5 +17,5 @@ The page, the home page entry and the number in the title come from that list.
 
 ## Add a tool
 
-1. Make its 1-bit picture from a screenshot: `python3 scripts/screen.py <screenshot> public/tools/<command>.png <box>`.
+1. Draw its picture in `scripts/screens.py` and run it.
 2. Add it to `content/tools.ts`. Visitors can then also open it by typing its command.

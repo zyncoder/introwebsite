@@ -188,7 +188,7 @@ a:active { color: var(--reading); }
 .tool h3 a::after { content: ""; position: absolute; inset: 0; }
 .tool h3 a:focus-visible { outline: none; }
 .tool p { max-width: 44ch; margin-top: 12px; }
-.tool img { display: block; width: 100%; margin-top: 16px; image-rendering: pixelated; }
+.tool img { display: block; width: 100%; margin-top: 16px; }
 .tool:is(:hover, :focus-within) .tool-row { border-color: var(--phosphor); background: var(--phosphor); color: var(--night); }
 
 /* Room for a list on the left and the selected tool's screen on the right */

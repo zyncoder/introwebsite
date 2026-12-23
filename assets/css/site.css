@@ -206,6 +206,16 @@ a:active { color: var(--reading); }
 .essay-text ul { padding-left: 1.2em; list-style: "–  "; }
 .essay-text p + ul { margin-top: 0.4em; }
 .essay-text + .essay-figure { margin-top: 48px; }
+.essay-text .essay-figure { margin-block: 40px; }
+.essay-text .essay-figure figcaption { color: var(--moss); line-height: 1.5; }
+.essay-text .essay-aside {
+  float: right;
+  width: 42%;
+  margin: 8px 0 16px 24px;
+}
+@media (min-width: 768px) {
+  .essay-text .essay-aside { width: 260px; margin-left: 32px; }
+}
 
 /* Title faces: one per essay, chosen for its mood. Used on the essay page and its home page card. */
 .essay-title.title-gothic, .entry .title-gothic {

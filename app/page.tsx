@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { essays } from "@/content/essays";
+import { tools } from "@/content/tools";
 
 export default function Home() {
   return (
@@ -25,9 +26,17 @@ export default function Home() {
         </section>
 
         <section className="section" id="tools">
-          <div className="container section-inner">
+          <div className="container">
             <h2 className="section-title">I <span className="cutout">built</span> these</h2>
-            <p className="section-body">Tools, coming soon.</p>
+            <ul className="tools">
+              {tools.map(({ name, href, line, image }) => (
+                <li className="tool" key={href}>
+                  <img src={image} width={1440} height={900} alt="" loading="lazy" />
+                  <h3><a href={href}>{name}</a></h3>
+                  <p>{line}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

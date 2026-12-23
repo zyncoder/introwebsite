@@ -136,6 +136,25 @@ a:active { color: var(--reading); }
   .section-inner { grid-template-columns: 2fr 1fr; align-items: baseline; }
 }
 
+/* Tools, on the home page */
+.tools { display: grid; gap: 48px 32px; margin-top: clamp(32px, 4vw, 56px); padding: 0; list-style: none; }
+.tool { position: relative; }
+.tool img { display: block; width: 100%; border-radius: 10px; }
+.tool h3 {
+  margin: 20px 0 0;
+  font: 400 clamp(24px, 2.8vw, 38px)/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.tool h3 a { text-decoration: none; }
+.tool h3 a::after { content: ""; position: absolute; inset: 0; }
+.tool h3 a:focus-visible { outline: none; }
+.tool:has(a:focus-visible) { outline: 2px solid var(--paper); outline-offset: 8px; }
+.tool:hover h3 a { color: var(--moss); }
+.tool p { max-width: 40ch; margin-top: 8px; text-wrap: pretty; }
+@media (min-width: 768px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Writing catalog, on the home page: a two-colour newsprint guide */
 .catalog {
   padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px);

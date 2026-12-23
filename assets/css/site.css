@@ -20,6 +20,11 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: "IM Fell Double Pica";
+  src: url("../fonts/im-fell-double-pica/im-fell-double-pica-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
 
 :root {
   --ink: #12130b;
@@ -31,6 +36,7 @@
   --font-display: "Owners", system-ui, sans-serif;
   --font-cutout: "Ransom", system-ui, sans-serif;
   --font-gothic: "Grenze Gotisch", Georgia, serif;
+  --font-fell: "IM Fell Double Pica", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -174,7 +180,10 @@ a:active { color: var(--reading); }
   line-height: 1.7;
   text-wrap: pretty;
 }
-.essay-text p + p { margin-top: 1.2em; }
+.essay-text > * + * { margin-top: 1.2em; }
+.essay-text ul { padding-left: 1.2em; list-style: "–  "; }
+.essay-text p + ul { margin-top: 0.4em; }
+.essay-text + .essay-figure { margin-top: 48px; }
 
 /* Title faces: one per essay, chosen for its mood. Used on the essay page and its home page card. */
 .essay-title.title-gothic, .essay-item .title-gothic {
@@ -187,6 +196,16 @@ a:active { color: var(--reading); }
 .essay-item .title-gothic { font-size: clamp(48px, 5.6vw, 80px); }
 @container (min-width: 560px) {
   .essay-title.title-gothic { font-size: 12.4cqi; }
+}
+.essay-title.title-fell, .essay-item .title-fell {
+  font-family: var(--font-fell);
+  line-height: 0.95;
+  text-transform: none;
+}
+.essay-title.title-fell { font-size: 19cqi; }
+.essay-item .title-fell { font-size: clamp(44px, 5.2vw, 74px); }
+@container (min-width: 560px) {
+  .essay-title.title-fell { font-size: 11.6cqi; }
 }
 
 /* Footer */

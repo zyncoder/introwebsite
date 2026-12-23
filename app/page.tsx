@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Footer } from "@/components/footer";
+import { Prompt } from "@/components/prompt";
 import { essays } from "@/content/essays";
 import { tools } from "@/content/tools";
 
@@ -25,28 +26,31 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="tools">
+        <section className="term" id="tools">
           <div className="container">
-            <h2 className="section-title">I <span className="cutout">built</span> these</h2>
+            <h2>I built these</h2>
             <ul className="tools">
-              {tools.map(({ name, href, line, image }) => (
-                <li className="tool" key={href}>
-                  <img src={image} width={1440} height={900} alt="" loading="lazy" />
-                  <h3><a href={href}>{name}</a></h3>
-                  <p>{line}</p>
+              {tools.map(({ command, name, href, line }) => (
+                <li className="tool" key={command}>
+                  <div className="tool-row">
+                    <h3><a href={href}>{name}</a></h3>
+                    <p>{line}</p>
+                  </div>
+                  <img src={`/tools/${command}.png`} width={480} height={300} alt="" loading="lazy" />
                 </li>
               ))}
             </ul>
+            <Prompt />
           </div>
         </section>
 
-        <section className="catalog" id="writing">
+        <section className="rack" id="writing">
           <div className="container">
-            <h2 className="catalog-title">I <span className="cutout">wrote</span> these</h2>
-            <ol className="catalog-list">
-              {essays.map(({ slug, title, titleFont, cover }, i) => (
-                <li className="entry" key={slug}>
-                  <img className={cover.plate ? "entry-plate" : undefined} src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" />
+            <h2 className="rack-title">I <span className="cutout">wrote</span> these</h2>
+            <ol className="covers">
+              {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
+                <li className="cover" key={slug} style={{ backgroundColor: stock, color: ink }}>
+                  <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
                   <h3 className={titleFont}><Link href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</Link></h3>
                 </li>
               ))}

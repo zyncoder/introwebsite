@@ -9,8 +9,10 @@ export type Essay = {
   description: string;
   /** Title typeface, chosen for the essay's mood. Defined in app/globals.css. */
   titleFont: "title-gothic" | "title-fell";
-  /** Home page picture. `plate` prints it straight onto the newsprint. */
-  cover: { src: string; width: number; height: number; plate?: boolean };
+  /** Paper colour of its magazine cover on the home page. The picture is public/writing/<slug>/cover.webp. */
+  stock: string;
+  /** Colour the title is printed in. */
+  ink: string;
   Body: ComponentType;
 };
 
@@ -21,7 +23,8 @@ export const essays: Essay[] = [
     title: "Virtue of a Coward",
     description: "An essay on The Green Knight, being brave, and postponing life.",
     titleFont: "title-gothic",
-    cover: { src: "/writing/virtue-of-a-coward/green-knight-halftone.webp", width: 1480, height: 800 },
+    stock: "#c9381f",
+    ink: "#f9f2dc",
     Body: VirtueOfACoward,
   },
   {
@@ -29,7 +32,8 @@ export const essays: Essay[] = [
     title: "Entrails of Earth",
     description: "An essay on eels, and the centuries spent finding out where they come from.",
     titleFont: "title-fell",
-    cover: { src: "/writing/entrails-of-earth/eel.jpg", width: 645, height: 315, plate: true },
+    stock: "#6fa79c",
+    ink: "#1d1a12",
     Body: EntrailsOfEarth,
   },
 ];

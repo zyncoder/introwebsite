@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "introwebsite",
+  "compatibility_date": "2026-12-01",
+  // Runs before every deploy, so the host needs no build command of its own.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

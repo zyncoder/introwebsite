@@ -1,28 +1,28 @@
 /* Hallmark · v2.0.0 · scope: writing list and essay page, in the site's own system */
 @font-face {
   font-family: "Owners";
-  src: url("../owners-xwide-bold.ttf") format("truetype");
+  src: url("/assets/owners-xwide-bold.ttf") format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Ransom";
-  src: url("../Ransom-L36n.ttf") format("truetype");
+  src: url("/assets/Ransom-L36n.ttf") format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Euclid";
-  src: url("../fonts/euclid-circular-b/Euclid-Circular-B-Regular.ttf") format("truetype");
+  src: url("/assets/fonts/euclid-circular-b/Euclid-Circular-B-Regular.ttf") format("truetype");
   font-display: swap;
 }
 @font-face {
   font-family: "Grenze Gotisch";
-  src: url("../fonts/grenze-gotisch/grenze-gotisch-latin-600-normal.woff2") format("woff2");
+  src: url("/assets/fonts/grenze-gotisch/grenze-gotisch-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: "IM Fell Double Pica";
-  src: url("../fonts/im-fell-double-pica/im-fell-double-pica-latin-400-normal.woff2") format("woff2");
+  src: url("/assets/fonts/im-fell-double-pica/im-fell-double-pica-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -75,7 +75,7 @@ a:active { color: var(--reading); }
 /* Hero */
 .hero {
   padding: 95px 0 130px;
-  background: url("../imgs/content-write/giphybg.gif") center / cover no-repeat;
+  background: url("/assets/imgs/content-write/giphybg.gif") center / cover no-repeat;
 }
 .hero-content { position: relative; }
 .hero-title {

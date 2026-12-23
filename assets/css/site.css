@@ -25,11 +25,6 @@
   src: url("../fonts/im-fell-double-pica/im-fell-double-pica-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
-@font-face {
-  font-family: "Goudy Bookletter 1911";
-  src: url("../fonts/goudy-bookletter-1911/goudy-bookletter-1911-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
-}
 
 :root {
   --ink: #12130b;
@@ -45,7 +40,6 @@
   --newsprint: #e5dcbd;
   --print: #1d1a12;
   --spot: #a92f17;
-  --font-print: "Goudy Bookletter 1911", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -155,18 +149,7 @@ a:active { color: var(--reading); }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.catalog-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 24px;
-  margin-top: 20px;
-  padding: 8px 0;
-  border-block: 6px double var(--print);
-  font: 400 20px/1.4 var(--font-print);
-  list-style: none;
-}
-.catalog-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.catalog-list { display: grid; margin: clamp(12px, 2vw, 24px) 0 0; padding: 0; list-style: none; }
 .entry {
   position: relative;
   display: flex;
@@ -186,36 +169,12 @@ a:active { color: var(--reading); }
 .entry h3 a::after { content: ""; position: absolute; inset: 0; }
 .entry h3 a:focus-visible { outline: none; }
 .entry:has(a:focus-visible) { outline: 2px solid var(--print); outline-offset: -2px; }
-.entry:hover h3, .entry:hover .entry-foot { color: var(--spot); }
-.entry-text {
-  margin-top: 16px;
-  font: 400 20px/1.4 var(--font-print);
-  text-wrap: pretty;
-}
-.entry-text p + p { text-indent: 1.4em; }
-.entry-text p:first-child::first-letter {
-  float: left;
-  margin: 0.05em 0.07em 0 0;
-  color: var(--spot);
-  font-size: 5.1em;
-  line-height: 0.74;
-}
-.entry-foot {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 20px;
-  font: 400 20px/1.4 var(--font-print);
-}
-.entry-foot::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted currentColor; }
-.entry-foot span:last-child { order: 2; }
+.entry:hover h3 { color: var(--spot); }
 @media (min-width: 992px) {
   .catalog-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .entry { grid-column: span 4; padding-inline: 24px; border-top: 1px solid var(--print); }
   .entry:nth-child(1) { grid-column: span 7; padding-left: 0; border-top: 0; }
   .entry:nth-child(2) { grid-column: span 5; padding-right: 0; border-top: 0; border-left: 1px solid var(--print); }
-  .entry:nth-child(1) .entry-text { columns: 2; column-gap: 24px; }
   .entry:nth-child(3n + 3) { padding-left: 0; }
   .entry:nth-child(3n + 5) { padding-right: 0; }
   .entry:nth-child(n + 4):not(:nth-child(3n + 3)) { border-left: 1px solid var(--print); }

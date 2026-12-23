@@ -25,6 +25,11 @@
   src: url("../fonts/im-fell-double-pica/im-fell-double-pica-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
+@font-face {
+  font-family: "Goudy Bookletter 1911";
+  src: url("../fonts/goudy-bookletter-1911/goudy-bookletter-1911-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
 
 :root {
   --ink: #12130b;
@@ -37,6 +42,10 @@
   --font-cutout: "Ransom", system-ui, sans-serif;
   --font-gothic: "Grenze Gotisch", Georgia, serif;
   --font-fell: "IM Fell Double Pica", Georgia, serif;
+  --newsprint: #e5dcbd;
+  --print: #1d1a12;
+  --spot: #a92f17;
+  --font-print: "Goudy Bookletter 1911", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -133,29 +142,83 @@ a:active { color: var(--reading); }
   .section-inner { grid-template-columns: 2fr 1fr; align-items: baseline; }
 }
 
-/* Writing list, on the home page */
-.essay-list {
-  display: grid;
-  gap: clamp(40px, 5vw, 72px);
-  margin-top: clamp(32px, 4vw, 56px);
-  padding: 0;
+/* Writing catalog, on the home page: a two-colour newsprint guide */
+.catalog {
+  padding-block: clamp(40px, 5vw, 72px) clamp(56px, 7vw, 96px);
+  background: var(--newsprint);
+  color: var(--print);
+}
+.catalog .container { container-type: inline-size; }
+.catalog a { color: inherit; }
+.catalog-title {
+  font: 400 11cqi/1 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.catalog-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-top: 20px;
+  padding: 8px 0;
+  border-block: 6px double var(--print);
+  font: 400 20px/1.4 var(--font-print);
   list-style: none;
 }
-.essay-item { position: relative; display: grid; gap: 20px 48px; }
-.essay-item img { display: block; width: 100%; }
-.essay-item h3 {
-  margin: 0;
+.catalog-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: 28px 24px;
+}
+.entry + .entry { border-top: 1px solid var(--print); }
+.entry img { display: block; width: 100%; }
+.entry .entry-plate { filter: grayscale(1) contrast(1.25) brightness(1.08); mix-blend-mode: multiply; clip-path: inset(0 1% 0 0); }
+.entry h3 {
+  margin: 20px 0 0;
   font: 400 clamp(26px, 3.2vw, 44px)/1.1 var(--font-display);
   text-transform: uppercase;
   text-wrap: balance;
 }
-.essay-item h3 a { text-decoration: none; }
-.essay-item h3 a::after { content: ""; position: absolute; inset: 0; }
-.essay-item h3 a:focus-visible { outline: none; }
-.essay-item:has(a:focus-visible) { outline: 2px solid var(--paper); outline-offset: 8px; }
-.essay-item p { margin-top: 16px; font-size: 20px; text-wrap: pretty; }
-@media (min-width: 768px) {
-  .essay-item { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+.entry h3 a { text-decoration: none; }
+.entry h3 a::after { content: ""; position: absolute; inset: 0; }
+.entry h3 a:focus-visible { outline: none; }
+.entry:has(a:focus-visible) { outline: 2px solid var(--print); outline-offset: -2px; }
+.entry:hover h3, .entry:hover .entry-foot { color: var(--spot); }
+.entry-text {
+  margin-top: 16px;
+  font: 400 20px/1.4 var(--font-print);
+  text-wrap: pretty;
+}
+.entry-text p + p { text-indent: 1.4em; }
+.entry-text p:first-child::first-letter {
+  float: left;
+  margin: 0.05em 0.07em 0 0;
+  color: var(--spot);
+  font-size: 5.1em;
+  line-height: 0.74;
+}
+.entry-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+  font: 400 20px/1.4 var(--font-print);
+}
+.entry-foot::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted currentColor; }
+.entry-foot span:last-child { order: 2; }
+@media (min-width: 992px) {
+  .catalog-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .entry { grid-column: span 4; padding-inline: 24px; border-top: 1px solid var(--print); }
+  .entry:nth-child(1) { grid-column: span 7; padding-left: 0; border-top: 0; }
+  .entry:nth-child(2) { grid-column: span 5; padding-right: 0; border-top: 0; border-left: 1px solid var(--print); }
+  .entry:nth-child(1) .entry-text { columns: 2; column-gap: 24px; }
+  .entry:nth-child(3n + 3) { padding-left: 0; }
+  .entry:nth-child(3n + 5) { padding-right: 0; }
+  .entry:nth-child(n + 4):not(:nth-child(3n + 3)) { border-left: 1px solid var(--print); }
 }
 
 /* Essay page: one reading column, everything on the same edge */
@@ -186,24 +249,24 @@ a:active { color: var(--reading); }
 .essay-text + .essay-figure { margin-top: 48px; }
 
 /* Title faces: one per essay, chosen for its mood. Used on the essay page and its home page card. */
-.essay-title.title-gothic, .essay-item .title-gothic {
+.essay-title.title-gothic, .entry .title-gothic {
   font-family: var(--font-gothic);
   font-weight: 600;
   line-height: 0.9;
   text-transform: none;
 }
 .essay-title.title-gothic { font-size: 22cqi; }
-.essay-item .title-gothic { font-size: clamp(48px, 5.6vw, 80px); }
+.entry .title-gothic { font-size: clamp(46px, 5.8vw, 84px); }
 @container (min-width: 560px) {
   .essay-title.title-gothic { font-size: 12.4cqi; }
 }
-.essay-title.title-fell, .essay-item .title-fell {
+.essay-title.title-fell, .entry .title-fell {
   font-family: var(--font-fell);
   line-height: 0.95;
   text-transform: none;
 }
 .essay-title.title-fell { font-size: 19cqi; }
-.essay-item .title-fell { font-size: clamp(44px, 5.2vw, 74px); }
+.entry .title-fell { font-size: clamp(44px, 5vw, 72px); }
 @container (min-width: 560px) {
   .essay-title.title-fell { font-size: 11.6cqi; }
 }

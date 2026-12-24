@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
+import { torn } from "@/components/shapes";
 import { Wall } from "@/components/wall";
 import { essays } from "@/content/essays";
 import { tools } from "@/content/tools";
@@ -96,6 +97,10 @@ export default function Home() {
             </defs>
             <use href="#brickwork" />
           </svg>
+          {/* What is left of older posters */}
+          {[1.25, 0.8].map((ratio, i) => (
+            <div className="scrap" key={ratio}><span style={{ aspectRatio: ratio, clipPath: torn(ratio, i + 70, "trbl", 9) }} /></div>
+          ))}
           <div className="wall-inner">
             <h2 className="wall-title">The Wall</h2>
             <Wall />

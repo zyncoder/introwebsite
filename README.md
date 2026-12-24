@@ -22,4 +22,4 @@ Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it o
 
 ## Hang a picture on The Wall
 
-Put it in `public/wall/` and add it to `content/wall.ts` with its credit, source, and where it hangs on wide screens and on phones.
+Put it in `public/wall/` and add it to `content/wall.ts` with its credit, source, what it is on the wall (photo, poster, page, strip, stamp, sticker or film) and where it hangs on wide screens and on phones.

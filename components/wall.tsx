@@ -1,7 +1,23 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { pictures } from "@/content/wall";
+import { perforated, torn } from "@/components/shapes";
+import { pictures, type Picture } from "@/content/wall";
+
+/** The outline of the paper, and of the picture printed on it where a tear shows the paper's white core. */
+function cut({ kind, width, height, crop }: Picture, seed: number): CSSProperties {
+  const ratio = crop ?? width / height;
+  const shape = { "--ratio": ratio } as Record<string, string | number>;
+  if (kind === "poster" || kind === "strip") {
+    const depth = kind === "poster" ? 1.6 : 2;
+    shape["--cut"] = torn(ratio, seed, "trbl", depth);
+    shape["--picture"] = torn(ratio, seed + 40, "trbl", depth * 2);
+  }
+  if (kind === "page") shape["--cut"] = torn(ratio, seed, "l", 5);
+  if (kind === "stamp") shape["--cut"] = perforated(ratio);
+  if (kind === "sticker") shape["--cut"] = "circle(50%)";
+  return shape as CSSProperties;
+}
 
 /** Pictures taped to a wall. Drag one with a mouse to move it, or open it to see it large. */
 export function Wall() {
@@ -67,7 +83,9 @@ export function Wall() {
   return (
     <>
       <ul className="prints" ref={board}>
-        {pictures.map(({ src, width, height, alt, wide, phone }, i) => (
+        {pictures.map((it, i) => {
+          const { src, width, height, alt, kind, focus, wide, phone } = it;
+          return (
           <li
             key={src}
             style={{
@@ -75,11 +93,16 @@ export function Wall() {
               "--phone-x": phone[0], "--phone-y": phone[1], "--phone-w": phone[2], "--phone-tilt": `${phone[3]}deg`,
             } as CSSProperties}
           >
-            <a className="print" href={src} draggable={false} onPointerDown={lift} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onClick={(e) => show(e, i)}>
-              <img src={src} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+            <a className={`print ${kind}`} style={cut(it, i + 1)} href={src} draggable={false} onPointerDown={lift} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onClick={(e) => show(e, i)}>
+              <span className="edge">
+                <span className="stock">
+                  <img src={src} width={width} height={height} alt={alt} style={{ objectPosition: focus }} loading="lazy" draggable={false} />
+                </span>
+              </span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <dialog
         className="viewer"

@@ -64,6 +64,7 @@
   --print: #1d1a12;
   --plaster: #dd9a86;
   --brick: #c9715c;
+  --dado: #a8432f;
   --font-paint: "Protest Revolution", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
@@ -358,16 +359,22 @@ a:active { color: var(--reading); }
   background: var(--plaster);
   color: var(--stall-ink);
 }
+/* Two-tone paint, the darker half brushed on by hand */
+.wall::before { content: ""; position: absolute; z-index: -2; inset: 70% -2% -4%; background: var(--dado); border-top: var(--line) solid var(--stall-ink); filter: url(#pen); }
+.scrap { position: absolute; z-index: -1; width: clamp(110px, 17vw, 270px); filter: drop-shadow(1.5px 0 var(--stall-ink)) drop-shadow(-1.5px 0 var(--stall-ink)) drop-shadow(0 1.5px var(--stall-ink)) drop-shadow(0 -1.5px var(--stall-ink)); }
+.scrap span { display: block; background: radial-gradient(circle, rgb(23 21 15 / 0.5) 24%, transparent 29%) 0 0 / 6px 6px, var(--old); }
+.wall .scrap:nth-of-type(1) { --old: #6fa79c; left: -3%; top: 25%; rotate: -8deg; }
+.wall .scrap:nth-of-type(2) { --old: #e3b84f; right: -2%; top: 58%; rotate: 6deg; }
 .wall-inner { position: relative; container-type: inline-size; max-width: 1500px; margin-inline: auto; }
 .wall-title { position: absolute; z-index: 0; font: 400 27cqi/0.8 var(--font-paint); white-space: nowrap; }
 .bricks { position: absolute; z-index: -1; width: clamp(150px, 24vw, 380px); height: auto; fill: none; stroke: var(--stall-ink); stroke-width: 2; filter: url(#pen); }
 /* Not nested: copies made with <use> only see plain class names */
 .brick { fill: var(--brick); stroke: none; }
 .hole { stroke-width: 3; }
-.bricks:nth-of-type(1) { right: -3%; bottom: -3%; }
-.bricks:nth-of-type(2) { left: -5%; top: 47%; rotate: 180deg; }
-.bricks:nth-of-type(3) { left: 51.5%; top: -7%; width: clamp(84px, 12vw, 190px); }
-.prints { position: relative; height: 243cqi; margin: 0; padding: 0; list-style: none; }
+.bricks:nth-of-type(1) { right: -4%; bottom: -5%; }
+.bricks:nth-of-type(2) { left: -7%; bottom: 3%; rotate: 180deg; }
+.bricks:nth-of-type(3) { left: 45%; top: -9%; width: clamp(84px, 11vw, 170px); }
+.prints { position: relative; height: 256cqi; margin: 0; padding: 0; list-style: none; }
 .prints li {
   position: absolute;
   left: calc(var(--phone-x) * 1cqi);
@@ -376,19 +383,36 @@ a:active { color: var(--reading); }
   --tilt: var(--phone-tilt);
 }
 .print { position: relative; display: block; rotate: var(--tilt); color: inherit; transition: rotate 0.25s, scale 0.25s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.print img { display: block; width: 100%; height: auto; border: clamp(5px, 0.6cqi, 9px) solid var(--stall-paper); outline: var(--line) solid var(--stall-ink); background: var(--stall-paper); }
+/* The ink line follows whatever shape the paper was cut or torn to */
+.edge { --pen: calc(var(--line) * 0.75); display: block; filter: drop-shadow(var(--pen) 0 var(--stall-ink)) drop-shadow(calc(-1 * var(--pen)) 0 var(--stall-ink)) drop-shadow(0 var(--pen) var(--stall-ink)) drop-shadow(0 calc(-1 * var(--pen)) var(--stall-ink)); }
+.stock { display: block; background: var(--stall-paper); clip-path: var(--cut); }
+.stock img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; clip-path: var(--picture); }
+.photo .stock { padding: clamp(5px, 0.6cqi, 9px); }
+.stamp .stock { padding: 6.5%; }
+.sticker .stock { padding: 3.5%; }
+.sticker img { border-radius: 50%; }
+.film .stock { position: relative; padding: 3% 13%; background: var(--stall-ink); }
+.film .stock::before, .film .stock::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 3.5%;
+  width: 6%;
+  background: repeating-linear-gradient(var(--stall-paper) 0 4.5%, transparent 4.5% 9.09%);
+}
+.film .stock::after { inset: 0 3.5% 0 auto; }
 /* A dotted shadow on the plaster */
 .print::before {
   content: "";
   position: absolute;
-  z-index: -1;
   inset: 0;
+  clip-path: var(--cut);
   translate: clamp(6px, 0.9cqi, 13px) clamp(7px, 1cqi, 15px);
   background: radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 0 0 / 5px 5px, radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 2.5px 2.5px / 5px 5px;
   transition: translate 0.25s;
 }
-/* Tape */
-.print::after {
+/* Posters, stamps and stickers are pasted flat; tape holds the rest */
+:is(.poster, .strip, .stamp, .sticker)::before { translate: clamp(3px, 0.4cqi, 6px) clamp(4px, 0.45cqi, 7px); }
+:is(.photo, .page, .film)::after {
   content: "";
   position: absolute;
   top: clamp(-20px, -1.4cqi, -10px);
@@ -400,10 +424,10 @@ a:active { color: var(--reading); }
   background: rgb(240 222 160 / 0.86);
   outline: 1.5px solid var(--stall-ink);
 }
-li:nth-child(3n + 2) .print::after { left: 22%; rotate: -24deg; }
-li:nth-child(4n) .print::after { left: 82%; rotate: 20deg; }
+.page::after { left: 80%; rotate: 16deg; }
+.film::after { left: 30%; rotate: -14deg; }
 .print:focus-visible { outline: none; scale: 1.04; }
-.print:focus-visible img { box-shadow: 0 0 0 10px #fff, 0 0 0 14px var(--stall-ink); }
+.print:focus-visible .edge { filter: drop-shadow(5px 0 #fff) drop-shadow(-5px 0 #fff) drop-shadow(0 5px #fff) drop-shadow(0 -5px #fff) drop-shadow(3px 3px var(--stall-ink)) drop-shadow(-3px -3px var(--stall-ink)); }
 @media (hover: hover) {
   .print { cursor: grab; }
   .print:hover { rotate: 0deg; }

@@ -1,3 +1,4 @@
+import { Cover } from "@/components/cover";
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
@@ -61,15 +62,9 @@ export default function Home() {
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3.2 0H96.8L100 100H0Z" /></svg>
             </div>
             <div className="stall">
-            {/* Plain links: next/link preloads files with "$" in their names, which Cloudflare redirects forever */}
             <ol className="covers">
-              {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
-                <li className="shelved" key={slug}>
-                  <article className="cover" style={{ backgroundColor: stock, color: ink }}>
-                    <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
-                    <h3 className={titleFont}><a href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</a></h3>
-                  </article>
-                </li>
+              {essays.map((essay, i) => (
+                <li className="shelved" key={essay.slug}><Cover essay={essay} number={i + 1} /></li>
               ))}
             </ol>
 

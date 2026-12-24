@@ -19,7 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${title}, by Rajeev Roy`,
     description,
-    openGraph: { type: "article", title, description },
+    openGraph: {
+      type: "article",
+      siteName: "Rajeev Roy",
+      title,
+      description,
+      url: `/writing/${slug}/`,
+      images: [{ url: `/writing/${slug}/preview.jpg`, width: 1200, height: 630, alt: `Magazine cover: ${title}` }],
+    },
   };
 }
 

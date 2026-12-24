@@ -46,12 +46,12 @@ export default function Home() {
         </section>
 
         <section className="rack" id="writing">
-          <div className="journal"><div className="container">
-            <h2 className="rack-title">My writings</h2>
+          <h2 className="rack-title">My writings</h2>
+          <div className="stall"><div className="container">
             {/* Plain links: next/link preloads files with "$" in their names, which Cloudflare redirects forever */}
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
-                <li className="pasted" key={slug}>
+                <li className="shelved" key={slug}>
                   <article className="cover" style={{ backgroundColor: stock, color: ink }}>
                     <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
                     <h3 className={titleFont}><a href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</a></h3>

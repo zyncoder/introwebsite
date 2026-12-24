@@ -1,4 +1,5 @@
 // Draw the cursors as PNGs, at normal and double size: node scripts/cursors.cjs (needs Playwright)
+// Keep "@" and "$" out of file names: Cloudflare redirects those forever.
 const { chromium } = require("playwright");
 
 const ink = "#17150f";
@@ -32,7 +33,7 @@ const cursors = {
     const page = await browser.newPage({ viewport: { width: 32, height: 32 }, deviceScaleFactor: scale });
     for (const [name, art] of Object.entries(cursors)) {
       await page.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="32" height="32" viewBox="0 0 32 32">${art}</svg>`);
-      await page.screenshot({ path: `public/assets/cursors/${name}${scale === 2 ? "@2x" : ""}.png`, omitBackground: true });
+      await page.screenshot({ path: `public/assets/cursors/${name}${scale === 2 ? "-2x" : ""}.png`, omitBackground: true });
     }
   }
   await browser.close();

@@ -410,16 +410,16 @@ a:active { color: var(--reading); }
 
 /* Each section has its own cursor, drawn by scripts/cursors.cjs. The numbers are the spot that points.
    The first line is for browsers without image-set. Touch screens never see these. */
-.hero { cursor: url("/assets/cursors/hero.png") 2 2, default; cursor: image-set(url("/assets/cursors/hero.png") 1x, url("/assets/cursors/hero@2x.png") 2x) 2 2, default; }
-.term { cursor: url("/assets/cursors/lab.png") 0 0, default; cursor: image-set(url("/assets/cursors/lab.png") 1x, url("/assets/cursors/lab@2x.png") 2x) 0 0, default; }
-.term a { cursor: url("/assets/cursors/lab-link.png") 8 0, pointer; cursor: image-set(url("/assets/cursors/lab-link.png") 1x, url("/assets/cursors/lab-link@2x.png") 2x) 8 0, pointer; }
-.rack { cursor: url("/assets/cursors/stall.png") 3 2, default; cursor: image-set(url("/assets/cursors/stall.png") 1x, url("/assets/cursors/stall@2x.png") 2x) 3 2, default; }
-.rack a { cursor: url("/assets/cursors/stall-link.png") 15 5, pointer; cursor: image-set(url("/assets/cursors/stall-link.png") 1x, url("/assets/cursors/stall-link@2x.png") 2x) 15 5, pointer; }
-.wall { cursor: url("/assets/cursors/wall.png") 2 30, default; cursor: image-set(url("/assets/cursors/wall.png") 1x, url("/assets/cursors/wall@2x.png") 2x) 2 30, default; }
-.wall .print { cursor: url("/assets/cursors/wall-open.png") 15 16, grab; cursor: image-set(url("/assets/cursors/wall-open.png") 1x, url("/assets/cursors/wall-open@2x.png") 2x) 15 16, grab; }
-.wall .print.held { cursor: url("/assets/cursors/wall-held.png") 15 18, grabbing; cursor: image-set(url("/assets/cursors/wall-held.png") 1x, url("/assets/cursors/wall-held@2x.png") 2x) 15 18, grabbing; }
-.footer { cursor: url("/assets/cursors/write.png") 2 30, default; cursor: image-set(url("/assets/cursors/write.png") 1x, url("/assets/cursors/write@2x.png") 2x) 2 30, default; }
-.footer a { cursor: url("/assets/cursors/write-link.png") 2 3, pointer; cursor: image-set(url("/assets/cursors/write-link.png") 1x, url("/assets/cursors/write-link@2x.png") 2x) 2 3, pointer; }
+.hero { cursor: url("/assets/cursors/hero.png") 2 2, default; cursor: image-set(url("/assets/cursors/hero.png") 1x, url("/assets/cursors/hero-2x.png") 2x) 2 2, default; }
+.term { cursor: url("/assets/cursors/lab.png") 0 0, default; cursor: image-set(url("/assets/cursors/lab.png") 1x, url("/assets/cursors/lab-2x.png") 2x) 0 0, default; }
+.term a { cursor: url("/assets/cursors/lab-link.png") 8 0, pointer; cursor: image-set(url("/assets/cursors/lab-link.png") 1x, url("/assets/cursors/lab-link-2x.png") 2x) 8 0, pointer; }
+.rack { cursor: url("/assets/cursors/stall.png") 3 2, default; cursor: image-set(url("/assets/cursors/stall.png") 1x, url("/assets/cursors/stall-2x.png") 2x) 3 2, default; }
+.rack a { cursor: url("/assets/cursors/stall-link.png") 15 5, pointer; cursor: image-set(url("/assets/cursors/stall-link.png") 1x, url("/assets/cursors/stall-link-2x.png") 2x) 15 5, pointer; }
+.wall { cursor: url("/assets/cursors/wall.png") 2 30, default; cursor: image-set(url("/assets/cursors/wall.png") 1x, url("/assets/cursors/wall-2x.png") 2x) 2 30, default; }
+.wall .print { cursor: url("/assets/cursors/wall-open.png") 15 16, grab; cursor: image-set(url("/assets/cursors/wall-open.png") 1x, url("/assets/cursors/wall-open-2x.png") 2x) 15 16, grab; }
+.wall .print.held { cursor: url("/assets/cursors/wall-held.png") 15 18, grabbing; cursor: image-set(url("/assets/cursors/wall-held.png") 1x, url("/assets/cursors/wall-held-2x.png") 2x) 15 18, grabbing; }
+.footer { cursor: url("/assets/cursors/write.png") 2 30, default; cursor: image-set(url("/assets/cursors/write.png") 1x, url("/assets/cursors/write-2x.png") 2x) 2 30, default; }
+.footer a { cursor: url("/assets/cursors/write-link.png") 2 3, pointer; cursor: image-set(url("/assets/cursors/write-link.png") 1x, url("/assets/cursors/write-link-2x.png") 2x) 2 3, pointer; }
 .term form { cursor: text; }
 
 /* Essay page: one reading column, everything on the same edge */

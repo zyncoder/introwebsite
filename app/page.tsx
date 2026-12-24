@@ -47,11 +47,11 @@ export default function Home() {
         </section>
 
         <section className="rack" id="writing">
-          <div className="container">
+          <div className="journal"><div className="container">
             <h2 className="rack-title">My writings</h2>
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
-                <li className="hanging" key={slug}>
+                <li className="pasted" key={slug}>
                   <article className="cover" style={{ backgroundColor: stock, color: ink }}>
                     <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
                     <h3 className={titleFont}><Link href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</Link></h3>
@@ -59,7 +59,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div>
+          </div></div>
         </section>
       </main>
       <Footer />

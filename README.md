@@ -20,6 +20,6 @@ The page, the home page entry and the number in the title come from that list.
 
 Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it or type its command.
 
-## Hang a picture on The Wall
+## Add to The Wall
 
-Put it in `public/wall/` and add it to `content/wall.ts` with its credit, source, what it is on the wall (photo, poster, page, strip, stamp, sticker or film) and where it hangs on wide screens and on phones.
+Put pictures in `public/wall/` and add them to a collection in `content/wall.ts`, or add a new collection there, with a credit, a source and where each one lies.

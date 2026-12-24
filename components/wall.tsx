@@ -1,27 +1,14 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { perforated, torn } from "@/components/shapes";
-import { pictures, type Picture } from "@/content/wall";
+import { torn } from "@/components/shapes";
+import { collections, colours } from "@/content/wall";
 
-/** The outline of the paper, and of the picture printed on it where a tear shows the paper's white core. */
-function cut({ kind, width, height, crop }: Picture, seed: number): CSSProperties {
-  const ratio = crop ?? width / height;
-  const shape = { "--ratio": ratio } as Record<string, string | number>;
-  if (kind === "poster" || kind === "strip") {
-    const depth = kind === "poster" ? 1.6 : 2;
-    shape["--cut"] = torn(ratio, seed, "trbl", depth);
-    shape["--picture"] = torn(ratio, seed + 40, "trbl", depth * 2);
-  }
-  if (kind === "page") shape["--cut"] = torn(ratio, seed, "l", 5);
-  if (kind === "stamp") shape["--cut"] = perforated(ratio);
-  if (kind === "sticker") shape["--cut"] = "circle(50%)";
-  return shape as CSSProperties;
-}
+const pictures = collections.flatMap((c) => c.pictures);
 
-/** Pictures taped to a wall. Drag one with a mouse to move it, or open it to see it large. */
+/** A moodboard: collections of pictures, each with its name. Drag a picture with a mouse to move it, or open it to see it large. */
 export function Wall() {
-  const board = useRef<HTMLUListElement>(null);
+  const board = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ x: number; y: number; dx: number; dy: number; left: number; right: number; top: number; bottom: number; moved: boolean } | null>(null);
   const top = useRef(pictures.length);
@@ -82,28 +69,49 @@ export function Wall() {
 
   return (
     <>
-      <ul className="prints" ref={board}>
-        {pictures.map((it, i) => {
-          const { src, width, height, alt, kind, focus, wide, phone } = it;
-          return (
-          <li
-            key={src}
-            style={{
-              "--wide-x": wide[0], "--wide-y": wide[1], "--wide-w": wide[2], "--wide-tilt": `${wide[3]}deg`,
-              "--phone-x": phone[0], "--phone-y": phone[1], "--phone-w": phone[2], "--phone-tilt": `${phone[3]}deg`,
-            } as CSSProperties}
-          >
-            <a className={`print ${kind}`} style={cut(it, i + 1)} href={src} draggable={false} onPointerDown={lift} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onClick={(e) => show(e, i)}>
-              <span className="edge">
-                <span className="stock">
-                  <img src={src} width={width} height={height} alt={alt} style={{ objectPosition: focus }} loading="lazy" draggable={false} />
-                </span>
-              </span>
-            </a>
-          </li>
-          );
-        })}
-      </ul>
+      <div className="board" ref={board}>
+        <h2 className="wall-title">The Wall</h2>
+        {collections.map(({ title, note, doodle, tall, pictures: pile }) => (
+          <section className="collection" key={title}>
+            <h3>
+              {title}
+              <svg viewBox="0 0 100 60" aria-hidden="true"><path d={doodle} /></svg>
+            </h3>
+            <p>{note}</p>
+            <ul className="prints" style={{ aspectRatio: 100 / tall }}>
+              {pile.map(({ src, width, height, alt, spot: [left, top, wide, tilt] }) => (
+                <li key={src} style={{ left: `${left}%`, top: `${(top / tall) * 100}%`, width: `${wide}%` }}>
+                  <a
+                    className="print"
+                    href={src}
+                    style={{ "--tilt": `${tilt}deg` } as CSSProperties}
+                    draggable={false}
+                    onPointerDown={lift}
+                    onPointerMove={move}
+                    onPointerUp={drop}
+                    onPointerCancel={drop}
+                    onClick={(e) => show(e, pictures.findIndex((p) => p.src === src))}
+                  >
+                    <img src={src} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section className="collection colours">
+          <h3>Colours</h3>
+          <p>picked from the covers</p>
+          <ul className="swatches">
+            {colours.map((colour, i) => (
+              <li key={colour}>
+                <span style={{ background: colour, clipPath: torn(0.86, i + 3) }} />
+                <code>{colour}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
       <dialog
         className="viewer"
         ref={dialog}

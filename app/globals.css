@@ -1,7 +1,7 @@
 /* Hallmark · v2.0.0 · scope: writing list and essay page, in the site's own system */
 @font-face {
-  font-family: "Protest Revolution";
-  src: url("/assets/fonts/protest-revolution/protest-revolution-latin-400-normal.woff2") format("woff2");
+  font-family: "Covered By Your Grace";
+  src: url("/assets/fonts/covered-by-your-grace/covered-by-your-grace-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -62,10 +62,8 @@
   --stall-paper: #f4f1ea;
   --stall-shade: #ddd7c9;
   --print: #1d1a12;
-  --plaster: #dd9a86;
-  --brick: #c9715c;
-  --dado: #a8432f;
-  --font-paint: "Protest Revolution", Georgia, serif;
+  --board: #efeee8;
+  --font-hand: "Covered By Your Grace", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -347,103 +345,52 @@ a:active { color: var(--reading); }
   .cover { transition: none; }
 }
 
-/* The Wall, on the home page: pictures taped to the plaster beside the newsstand.
-   Each picture says where it hangs, in hundredths of the wall's width (content/wall.ts). */
+/* The Wall, on the home page: a moodboard on dotted paper, one named pile of pictures per collection */
 .wall {
   --line: clamp(2.5px, 0.28vw, 4px);
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
   border-block: var(--line) solid var(--stall-ink);
-  padding: clamp(32px, 5vw, 80px) clamp(12px, 5vw, 88px);
-  background: var(--plaster);
+  padding: clamp(40px, 5vw, 80px) clamp(20px, 5vw, 88px) clamp(56px, 7vw, 112px);
+  background: radial-gradient(circle, rgb(23 21 15 / 0.3) 1.3px, transparent 1.8px) center top / 24px 24px, var(--board);
   color: var(--stall-ink);
 }
-/* Two-tone paint, the darker half brushed on by hand */
-.wall::before { content: ""; position: absolute; z-index: -2; inset: 70% -2% -4%; background: var(--dado); border-top: var(--line) solid var(--stall-ink); filter: url(#pen); }
-.scrap { position: absolute; z-index: -1; width: clamp(110px, 17vw, 270px); filter: drop-shadow(1.5px 0 var(--stall-ink)) drop-shadow(-1.5px 0 var(--stall-ink)) drop-shadow(0 1.5px var(--stall-ink)) drop-shadow(0 -1.5px var(--stall-ink)); }
-.scrap span { display: block; background: radial-gradient(circle, rgb(23 21 15 / 0.5) 24%, transparent 29%) 0 0 / 6px 6px, var(--old); }
-.wall .scrap:nth-of-type(1) { --old: #6fa79c; left: -3%; top: 25%; rotate: -8deg; }
-.wall .scrap:nth-of-type(2) { --old: #e3b84f; right: -2%; top: 58%; rotate: 6deg; }
-.wall-inner { position: relative; container-type: inline-size; max-width: 1500px; margin-inline: auto; }
-.wall-title { position: absolute; z-index: 0; font: 400 27cqi/0.8 var(--font-paint); white-space: nowrap; }
-.bricks { position: absolute; z-index: -1; width: clamp(150px, 24vw, 380px); height: auto; fill: none; stroke: var(--stall-ink); stroke-width: 2; filter: url(#pen); }
-/* Not nested: copies made with <use> only see plain class names */
-.brick { fill: var(--brick); stroke: none; }
-.hole { stroke-width: 3; }
-.bricks:nth-of-type(1) { right: -4%; bottom: -5%; }
-.bricks:nth-of-type(2) { left: -7%; bottom: 3%; rotate: 180deg; }
-.bricks:nth-of-type(3) { left: 45%; top: -9%; width: clamp(84px, 11vw, 170px); }
-.prints { position: relative; height: 256cqi; margin: 0; padding: 0; list-style: none; }
-.prints li {
-  position: absolute;
-  left: calc(var(--phone-x) * 1cqi);
-  top: calc(var(--phone-y) * 1cqi);
-  width: calc(var(--phone-w) * 1cqi);
-  --tilt: var(--phone-tilt);
-}
-.print { position: relative; display: block; rotate: var(--tilt); color: inherit; transition: rotate 0.25s, scale 0.25s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-/* The ink line follows whatever shape the paper was cut or torn to */
-.edge { --pen: calc(var(--line) * 0.75); display: block; filter: drop-shadow(var(--pen) 0 var(--stall-ink)) drop-shadow(calc(-1 * var(--pen)) 0 var(--stall-ink)) drop-shadow(0 var(--pen) var(--stall-ink)) drop-shadow(0 calc(-1 * var(--pen)) var(--stall-ink)); }
-.stock { display: block; background: var(--stall-paper); clip-path: var(--cut); }
-.stock img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; clip-path: var(--picture); }
-.photo .stock { padding: clamp(5px, 0.6cqi, 9px); }
-.stamp .stock { padding: 6.5%; }
-.sticker .stock { padding: 3.5%; }
-.sticker img { border-radius: 50%; }
-.film .stock { position: relative; padding: 3% 13%; background: var(--stall-ink); }
-.film .stock::before, .film .stock::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 3.5%;
-  width: 6%;
-  background: repeating-linear-gradient(var(--stall-paper) 0 4.5%, transparent 4.5% 9.09%);
-}
-.film .stock::after { inset: 0 3.5% 0 auto; }
-/* A dotted shadow on the plaster */
-.print::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: var(--cut);
-  translate: clamp(6px, 0.9cqi, 13px) clamp(7px, 1cqi, 15px);
-  background: radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 0 0 / 5px 5px, radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 2.5px 2.5px / 5px 5px;
-  transition: translate 0.25s;
-}
-/* Posters, stamps and stickers are pasted flat; tape holds the rest */
-:is(.poster, .strip, .stamp, .sticker)::before { translate: clamp(3px, 0.4cqi, 6px) clamp(4px, 0.45cqi, 7px); }
-:is(.photo, .page, .film)::after {
-  content: "";
-  position: absolute;
-  top: clamp(-20px, -1.4cqi, -10px);
-  left: 50%;
-  width: clamp(54px, 7cqi, 104px);
-  height: clamp(20px, 2.4cqi, 34px);
-  translate: -50%;
-  rotate: -3deg;
-  background: rgb(240 222 160 / 0.86);
-  outline: 1.5px solid var(--stall-ink);
-}
-.page::after { left: 80%; rotate: 16deg; }
-.film::after { left: 30%; rotate: -14deg; }
-.print:focus-visible { outline: none; scale: 1.04; }
-.print:focus-visible .edge { filter: drop-shadow(5px 0 #fff) drop-shadow(-5px 0 #fff) drop-shadow(0 5px #fff) drop-shadow(0 -5px #fff) drop-shadow(3px 3px var(--stall-ink)) drop-shadow(-3px -3px var(--stall-ink)); }
+.wall-inner { container-type: inline-size; max-width: 1500px; margin-inline: auto; }
+.wall :is(h2, h3) { margin: 0; font-family: var(--font-hand); font-weight: 400; line-height: 0.9; text-transform: uppercase; }
+.wall-title { font-size: clamp(76px, 14cqi, 196px); white-space: nowrap; rotate: -3deg; }
+.board { display: grid; gap: 56px; }
+.collection h3 { display: flex; align-items: center; gap: 0.3em; font-size: clamp(46px, 4.6cqi, 68px); rotate: -1.2deg; transform-origin: 0 100%; }
+.collection svg { width: 1.45em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+/* The words sit on plain paper, so no dots run through them */
+.collection p, .swatches code { width: fit-content; background: var(--board); font-family: var(--font-body); }
+.collection p { margin: 2px 0 0; font-size: 18px; }
+.prints { position: relative; margin: 20px 0 0; padding: 0; list-style: none; }
+.prints li { position: absolute; }
+.print { display: block; rotate: var(--tilt); transition: rotate 0.25s, scale 0.25s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.print img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgb(23 21 15 / 0.35), 3px 6px 14px rgb(23 21 15 / 0.22); transition: box-shadow 0.25s; }
+.print:focus-visible { outline: 3px solid var(--stall-ink); outline-offset: 5px; }
 @media (hover: hover) {
   .print { cursor: grab; }
   .print:hover { rotate: 0deg; }
 }
 .print.held { cursor: grabbing; scale: 1.05; }
-.print.held::before { translate: clamp(14px, 2cqi, 28px) clamp(16px, 2.3cqi, 32px); }
+.print.held img { box-shadow: 0 2px 4px rgb(23 21 15 / 0.25), 12px 22px 36px rgb(23 21 15 / 0.32); }
+.swatches { display: flex; margin: 16px 0 0; padding: 0; list-style: none; }
+.swatches li { flex: 1; min-width: 0; }
+.swatches span { display: block; aspect-ratio: 1; margin: 0 -6%; }
+.swatches li:nth-child(even) span { translate: 0 8%; rotate: 2deg; }
+.swatches code { display: block; margin: 14px auto 0; font-size: clamp(11.5px, 1.2cqi, 16px); }
 @media (min-width: 768px) {
-  .wall-title { font-size: 15.5cqi; }
-  .prints { height: 61cqi; }
-  .prints li {
-    left: calc(var(--wide-x) * 1cqi);
-    top: calc(var(--wide-y) * 1cqi);
-    width: calc(var(--wide-w) * 1cqi);
-    --tilt: var(--wide-tilt);
-  }
+  .board { grid-template-columns: 53fr 47fr; align-items: start; gap: 3.5cqi 6cqi; }
+  .wall-title { align-self: center; }
+  .colours { grid-area: 1 / 2; width: 88%; }
+  .swatches span { aspect-ratio: 1.25; }
+  /* Every other pile hangs a little lower */
+  .collection:nth-child(4n + 3) { margin-top: 2cqi; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .print, .print img { transition: none; }
+}
+
 /* One picture, taken down to look at */
 .viewer { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; padding: 20px; background: transparent; color: var(--stall-ink); }
 .viewer[open] { display: grid; align-content: center; justify-items: center; gap: 20px; }
@@ -456,7 +403,7 @@ a:active { color: var(--reading); }
 .viewer figure :focus-visible { outline-color: var(--stall-ink); }
 .viewer-buttons { display: flex; gap: 8px; }
 .viewer button { min-height: 44px; border: 0; padding: 8px 18px; background: var(--stall-paper); color: var(--stall-ink); font: 400 22px/1 var(--font-sign); cursor: pointer; }
-.viewer button:hover { background: var(--plaster); }
+.viewer button:hover { background: var(--moss); }
 .viewer button:active { translate: 0 1px; }
 @media (prefers-reduced-motion: reduce) {
   .print, .print::before { transition: none; }

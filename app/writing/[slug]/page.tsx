@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { essays } from "@/content/essays";
@@ -33,7 +32,7 @@ export default async function EssayPage({ params }: Props) {
   return (
     <div className="page-essay">
       <main className="container essay">
-        <Link className="essay-back" href="/#writing">All writing</Link>
+        <a className="essay-back" href="/#writing">All writing</a>
         <article className="essay-body">
           <h1 className={`essay-title ${titleFont}`}>{`${index + 1}. ${title}`}</h1>
           <Body />

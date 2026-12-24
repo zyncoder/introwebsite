@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
@@ -49,12 +48,13 @@ export default function Home() {
         <section className="rack" id="writing">
           <div className="journal"><div className="container">
             <h2 className="rack-title">My writings</h2>
+            {/* Plain links: next/link preloads files with "$" in their names, which Cloudflare redirects forever */}
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
                 <li className="pasted" key={slug}>
                   <article className="cover" style={{ backgroundColor: stock, color: ink }}>
                     <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
-                    <h3 className={titleFont}><Link href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</Link></h3>
+                    <h3 className={titleFont}><a href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</a></h3>
                   </article>
                 </li>
               ))}

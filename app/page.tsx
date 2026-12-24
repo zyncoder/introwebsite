@@ -46,8 +46,21 @@ export default function Home() {
         </section>
 
         <section className="rack" id="writing">
-          <h2 className="rack-title">My writings</h2>
-          <div className="stall"><div className="container">
+          <svg aria-hidden="true">
+            <filter id="pen" x="-5%" y="-50%" width="110%" height="200%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4" />
+              <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </svg>
+          <div className="kiosk">
+            <svg className="kiosk-side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0L100 5V95L0 100Z" />
+            </svg>
+            <div className="sign"><h2 className="rack-title">My writings</h2></div>
+            <div className="awning">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3.2 0H96.8L100 100H0Z" /></svg>
+            </div>
+            <div className="stall">
             {/* Plain links: next/link preloads files with "$" in their names, which Cloudflare redirects forever */}
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
@@ -59,7 +72,11 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div></div>
+
+            </div>
+            <div className="counter" />
+            <div className="kiosk-base"><img src="/assets/newsstand/cat.svg" width={330} height={300} alt="A black cat asleep on a stack of newspapers" loading="lazy" /></div>
+          </div>
         </section>
       </main>
       <Footer />

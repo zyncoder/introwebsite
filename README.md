@@ -19,3 +19,7 @@ The page, the home page entry and the number in the title come from that list.
 ## Add a tool
 
 Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it or type its command.
+
+## Hang a picture on The Wall
+
+Put it in `public/wall/` and add it to `content/wall.ts` with its credit, source, and where it hangs on wide screens and on phones.

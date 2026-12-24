@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
+import { Wall } from "@/components/wall";
 import { essays } from "@/content/essays";
 import { tools } from "@/content/tools";
 
@@ -76,6 +77,28 @@ export default function Home() {
             </div>
             <div className="counter" />
             <div className="kiosk-base"><img src="/assets/newsstand/cat.svg" width={330} height={300} alt="A black cat asleep on a stack of newspapers" loading="lazy" /></div>
+          </div>
+        </section>
+
+        <section className="wall" id="wall">
+          <svg className="bricks" viewBox="0 0 300 200" aria-hidden="true"><use href="#brickwork" /></svg>
+          <svg className="bricks" viewBox="0 0 300 200" aria-hidden="true"><use href="#brickwork" /></svg>
+          <svg className="bricks" viewBox="0 0 300 200" aria-hidden="true">
+            <defs>
+              <clipPath id="hole"><path d="M22 34L70 12L118 22L170 8L214 30L268 26L288 72L272 108L290 146L236 186L188 172L140 192L92 174L48 184L14 140L30 96L10 66Z" /></clipPath>
+              <g id="brickwork">
+                <g clipPath="url(#hole)">
+                  <rect width="300" height="200" className="brick" />
+                  <path d="M0 40H300M0 80H300M0 120H300M0 160H300M60 0V40M140 0V40M220 0V40M20 40V80M100 40V80M180 40V80M260 40V80M60 80V120M140 80V120M220 80V120M20 120V160M100 120V160M180 120V160M260 120V160M60 160V200M140 160V200M220 160V200" />
+                </g>
+                <path className="hole" d="M22 34L70 12L118 22L170 8L214 30L268 26L288 72L272 108L290 146L236 186L188 172L140 192L92 174L48 184L14 140L30 96L10 66Z" />
+              </g>
+            </defs>
+            <use href="#brickwork" />
+          </svg>
+          <div className="wall-inner">
+            <h2 className="wall-title">The Wall</h2>
+            <Wall />
           </div>
         </section>
       </main>

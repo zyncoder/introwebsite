@@ -29,7 +29,7 @@ export default function Home() {
         <section className="term" id="tools">
           <Rain />
           <div className="container">
-            <h2><span>I built these</span></h2>
+            <h2><span>The Lab</span></h2>
             <ul className="tools">
               {tools.map(({ command, name, href, line, art }) => (
                 <li className="tool" key={command}>
@@ -56,7 +56,7 @@ export default function Home() {
             <svg className="kiosk-side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 0L100 5V95L0 100Z" />
             </svg>
-            <div className="sign"><h2 className="rack-title">My writings</h2></div>
+            <div className="sign"><h2 className="rack-title">Marginalia</h2></div>
             <div className="awning">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3.2 0H96.8L100 100H0Z" /></svg>
             </div>

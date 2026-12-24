@@ -32,7 +32,7 @@ export default async function EssayPage({ params }: Props) {
   return (
     <div className="page-essay">
       <main className="container essay">
-        <a className="essay-back" href="/#writing">All writing</a>
+        <a className="essay-back" href="/#writing">Back to Marginalia</a>
         <article className="essay-body">
           <h1 className={`essay-title ${titleFont}`}>{`${index + 1}. ${title}`}</h1>
           <Body />

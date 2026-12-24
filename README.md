@@ -22,4 +22,4 @@ Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it o
 
 ## Add to The Wall
 
-Put pictures in `public/wall/` and add them to a collection in `content/wall.ts`, or add a new collection there, with a credit, a source and where each one lies.
+Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list them in `content/covers.ts`. Then add the collection to `content/wall.ts` and choose the few that go on the board. Opening one shows them all.

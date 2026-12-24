@@ -1,18 +1,20 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { torn } from "@/components/shapes";
 import { collections, colours } from "@/content/wall";
 
-const pictures = collections.flatMap((c) => c.pictures);
+const file = (folder: string, id: number) => `/wall/${folder}/${id}.webp`;
 
-/** A moodboard: collections of pictures, each with its name. Drag a picture with a mouse to move it, or open it to see it large. */
+/** A moodboard: a few covers from each collection. Drag one with a mouse to move it, or open it to go through the whole collection. */
 export function Wall() {
   const board = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ x: number; y: number; dx: number; dy: number; left: number; right: number; top: number; bottom: number; moved: boolean } | null>(null);
-  const top = useRef(pictures.length);
-  const [open, setOpen] = useState(0);
+  const top = useRef(10);
+  const strip = useRef<HTMLOListElement>(null);
+  const swipe = useRef<number | null>(null);
+  const [open, setOpen] = useState<{ collection: number; at: number } | null>(null);
 
   function lift(e: PointerEvent<HTMLAnchorElement>) {
     drag.current = null;
@@ -32,7 +34,8 @@ export function Wall() {
 
   function move(e: PointerEvent<HTMLAnchorElement>) {
     const d = drag.current;
-    if (!d) return;
+    // Only while the button is held, not when the mouse passes over later
+    if (!d || !e.buttons) return;
     const px = e.clientX - d.x;
     const py = e.clientY - d.y;
     if (!d.moved) {
@@ -53,25 +56,43 @@ export function Wall() {
     e.currentTarget.classList.remove("held");
   }
 
-  function show(e: MouseEvent, i: number) {
+  function show(e: MouseEvent, collection: number, id: number) {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     if (drag.current?.moved) {
       drag.current = null;
       return;
     }
-    setOpen(i);
+    setOpen({ collection, at: collections[collection].covers.findIndex((c) => c[0] === id) });
     dialog.current!.showModal();
   }
 
-  const step = (by: number) => setOpen((i) => (i + by + pictures.length) % pictures.length);
-  const picture = pictures[open];
+  const shown = open && collections[open.collection];
+  const cover = shown && shown.covers[open.at];
+  const step = (by: number) => setOpen((o) => o && { ...o, at: (o.at + by + collections[o.collection].covers.length) % collections[o.collection].covers.length });
+
+  useEffect(() => {
+    if (!open) return;
+    // Keep the current cover in the middle of the strip, and have its neighbours ready
+    const row = strip.current!;
+    const thumb = row.children[open.at] as HTMLElement;
+    row.scrollLeft = thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2;
+    const { covers, folder } = collections[open.collection];
+    for (const by of [1, -1]) new Image().src = file(folder, covers[(open.at + by + covers.length) % covers.length][0]);
+  }, [open]);
+
+  function swiped(e: TouchEvent) {
+    if (swipe.current === null) return;
+    const by = e.changedTouches[0].clientX - swipe.current;
+    swipe.current = null;
+    if (Math.abs(by) > 40) step(by < 0 ? 1 : -1);
+  }
 
   return (
     <>
       <div className="board" ref={board}>
         <h2 className="wall-title">The Wall</h2>
-        {collections.map(({ title, note, doodle, tall, pictures: pile }) => (
+        {collections.map(({ title, folder, note, doodle, covers, tall, picks }, collection) => (
           <section className="collection" key={title}>
             <h3>
               {title}
@@ -79,23 +100,26 @@ export function Wall() {
             </h3>
             <p>{note}</p>
             <ul className="prints" style={{ aspectRatio: 100 / tall }}>
-              {pile.map(({ src, width, height, alt, spot: [left, top, wide, tilt] }) => (
-                <li key={src} style={{ left: `${left}%`, top: `${(top / tall) * 100}%`, width: `${wide}%` }}>
-                  <a
-                    className="print"
-                    href={src}
-                    style={{ "--tilt": `${tilt}deg` } as CSSProperties}
-                    draggable={false}
-                    onPointerDown={lift}
-                    onPointerMove={move}
-                    onPointerUp={drop}
-                    onPointerCancel={drop}
-                    onClick={(e) => show(e, pictures.findIndex((p) => p.src === src))}
-                  >
-                    <img src={src} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
-                  </a>
-                </li>
-              ))}
+              {picks.map(({ id, alt, spot: [left, top, wide, tilt] }) => {
+                const [, width, height] = covers.find((c) => c[0] === id)!;
+                return (
+                  <li key={id} style={{ left: `${left}%`, top: `${(top / tall) * 100}%`, width: `${wide}%` }}>
+                    <a
+                      className="print"
+                      href={file(folder, id)}
+                      style={{ "--tilt": `${tilt}deg` } as CSSProperties}
+                      draggable={false}
+                      onPointerDown={lift}
+                      onPointerMove={move}
+                      onPointerUp={drop}
+                      onPointerCancel={drop}
+                      onClick={(e) => show(e, collection, id)}
+                    >
+                      <img src={file(folder, id)} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}
@@ -115,22 +139,39 @@ export function Wall() {
       <dialog
         className="viewer"
         ref={dialog}
-        aria-label="Picture"
-        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        aria-label={shown ? `${shown.title} covers` : "Covers"}
+        onClose={() => setOpen(null)}
+        onClick={(e) => (e.target as HTMLElement).matches(".viewer, .viewer-stage") && e.currentTarget.close()}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          step(e.key === "ArrowRight" ? 1 : -1);
         }}
       >
-        <figure>
-          <img key={picture.src} src={picture.src} width={picture.width} height={picture.height} alt={picture.alt} loading="lazy" />
-          <figcaption aria-live="polite"><a href={picture.href}>{picture.credit}</a></figcaption>
-        </figure>
-        <div className="viewer-buttons">
-          <button type="button" onClick={() => step(-1)}>Previous</button>
-          <button type="button" onClick={() => step(1)}>Next</button>
-          <button type="button" onClick={() => dialog.current!.close()}>Close</button>
-        </div>
+        {shown && cover && (
+          <>
+            <div className="viewer-stage" onTouchStart={(e) => (swipe.current = e.touches.length === 1 ? e.touches[0].clientX : null)} onTouchEnd={swiped}>
+              <img key={cover[0]} src={file(shown.folder, cover[0])} width={cover[1]} height={cover[2]} alt={`Cover of ${shown.name}, ${cover[3]}`} />
+            </div>
+            <p className="viewer-caption" aria-live="polite">
+              <a href={shown.source(cover[0])}>{`${shown.name}, ${cover[3]}`}</a> <span>{`${open.at + 1} of ${shown.covers.length}`}</span>
+            </p>
+            <div className="viewer-buttons">
+              <button type="button" onClick={() => step(-1)}>Previous</button>
+              <button type="button" onClick={() => step(1)}>Next</button>
+              <button type="button" onClick={() => dialog.current!.close()}>Close</button>
+            </div>
+            <ol className="viewer-strip" ref={strip}>
+              {shown.covers.map(([id, width, height, issue], at) => (
+                <li key={id}>
+                  <button type="button" aria-label={issue} aria-current={at === open.at || undefined} tabIndex={at === open.at ? 0 : -1} onClick={() => setOpen({ ...open, at })}>
+                    <img src={file(`${shown.folder}/thumbs`, id)} width={width} height={height} alt="" loading="lazy" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
       </dialog>
     </>
   );

@@ -254,6 +254,11 @@ a:active { color: var(--reading); }
 .cover:is(:hover, :has(a:focus-visible)) { rotate: 0deg; translate: 0 -8px; }
 @media (min-width: 992px) {
   .covers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Until there are four to fill the row, centre what there is */
+  .covers:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(auto-fit, calc((100% - 3 * clamp(16px, 3vw, 40px)) / 4));
+    justify-content: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover { transition: none; }

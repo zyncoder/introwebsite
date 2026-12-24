@@ -48,7 +48,7 @@ export default function Home() {
 
         <section className="rack" id="writing">
           <div className="container">
-            <h2 className="rack-title">I <span className="cutout">wrote</span> these</h2>
+            <h2 className="rack-title">My writings</h2>
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
                 <li className="cover" key={slug} style={{ backgroundColor: stock, color: ink }}>

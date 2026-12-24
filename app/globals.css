@@ -32,8 +32,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Gravitas One";
-  src: url("/assets/fonts/gravitas-one/gravitas-one-latin-400-normal.woff2") format("woff2");
+  font-family: "Shrikhand";
+  src: url("/assets/fonts/shrikhand/shrikhand-latin-400-normal.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -49,7 +49,7 @@
   --font-gothic: "Grenze Gotisch", Georgia, serif;
   --font-fell: "IM Fell Double Pica", Georgia, serif;
   --font-term: "Departure Mono", ui-monospace, monospace;
-  --font-masthead: "Gravitas One", Georgia, serif;
+  --font-masthead: "Shrikhand", Georgia, serif;
   --night: #050a06;
   --phosphor: #5dfc8a;
   --phosphor-dim: #3f9e5b;
@@ -223,15 +223,14 @@ a:active { color: var(--reading); }
 /* Writing, on the home page: each essay is an old magazine cover printed in two inks */
 .rack { padding-block: clamp(48px, 6vw, 88px) clamp(72px, 9vw, 128px); background: var(--newsprint); color: var(--print); }
 .rack .container { container-type: inline-size; }
-.rack-title { font: 400 9.7cqi/1 var(--font-masthead); white-space: nowrap; }
-.rack-title .cutout { font-size: 1.12em; text-transform: uppercase; }
-.covers { display: grid; gap: 40px; margin: clamp(32px, 5vw, 72px) 0 0; padding: 0; list-style: none; }
+.rack-title { font: 400 clamp(36px, 14.4cqi, 144px)/1.1 var(--font-masthead); white-space: nowrap; }
+.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px); margin: clamp(32px, 5vw, 72px) 0 0; padding: 0; list-style: none; }
 .cover {
   position: relative;
   container-type: inline-size;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgb(29 26 18 / 0.35), 0 18px 32px -12px rgb(29 26 18 / 0.5);
+  box-shadow: 0 1px 2px rgb(29 26 18 / 0.35), 0 12px 22px -10px rgb(29 26 18 / 0.5);
   rotate: -1deg;
   transition: rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1), translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -253,9 +252,8 @@ a:active { color: var(--reading); }
 .cover h3 a:focus-visible { outline: none; }
 .cover:has(a:focus-visible) { outline: 3px solid var(--print); outline-offset: 6px; }
 .cover:is(:hover, :has(a:focus-visible)) { rotate: 0deg; translate: 0 -8px; }
-@media (min-width: 768px) {
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); }
-  .cover:nth-child(even) { top: clamp(24px, 4vw, 64px); }
+@media (min-width: 992px) {
+  .covers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover { transition: none; }

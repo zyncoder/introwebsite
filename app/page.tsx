@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
+import { Rain } from "@/components/rain";
 import { essays } from "@/content/essays";
 import { tools } from "@/content/tools";
 
@@ -27,16 +28,17 @@ export default function Home() {
         </section>
 
         <section className="term" id="tools">
+          <Rain />
           <div className="container">
-            <h2>I built these</h2>
+            <h2><span>I built these</span></h2>
             <ul className="tools">
-              {tools.map(({ command, name, href, line }) => (
+              {tools.map(({ command, name, href, line, art }) => (
                 <li className="tool" key={command}>
                   <div className="tool-row">
                     <h3><a href={href}>{name}</a></h3>
-                    <p>{line}</p>
+                    <p><span>{line}</span></p>
                   </div>
-                  <img src={`/tools/${command}.png`} width={1600} height={1000} alt="" loading="lazy" />
+                  <pre aria-hidden="true">{art.slice(1)}</pre>
                 </li>
               ))}
             </ul>

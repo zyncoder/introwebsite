@@ -17,5 +17,4 @@ The page, the home page entry and the number in the title come from that list.
 
 ## Add a tool
 
-1. Draw its picture in `scripts/screens.py` and run it.
-2. Add it to `content/tools.ts`. Visitors can then also open it by typing its command.
+Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it or type its command.

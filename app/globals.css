@@ -1,17 +1,5 @@
 /* Hallmark · v2.0.0 · scope: writing list and essay page, in the site's own system */
 @font-face {
-  font-family: "Libre Caslon Text";
-  src: url("/assets/fonts/libre-caslon-text/libre-caslon-text-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Libre Caslon Text";
-  src: url("/assets/fonts/libre-caslon-text/libre-caslon-text-latin-400-italic.woff2") format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: "Londrina Solid";
   src: url("/assets/fonts/londrina-solid/londrina-solid-latin-400-normal.woff2") format("woff2");
   font-display: swap;
@@ -68,10 +56,7 @@
   --stall-ink: #17150f;
   --stall-paper: #f4f1ea;
   --stall-shade: #ddd7c9;
-  --line: clamp(2.5px, 0.28vw, 4px);
-  --dots: radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 0 0 / 5px 5px, radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 2.5px 2.5px / 5px 5px;
   --print: #1d1a12;
-  --font-reading: "Libre Caslon Text", Georgia, serif;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -239,7 +224,9 @@ a:active { color: var(--reading); }
 
 /* Writing, on the home page: a newsstand drawn in ink. The magazines are its only colour. */
 .rack {
+  --line: clamp(2.5px, 0.28vw, 4px);
   --depth: clamp(14px, 6vw, 96px);
+  --dots: radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 0 0 / 5px 5px, radial-gradient(circle, var(--stall-ink) 27%, transparent 31%) 2.5px 2.5px / 5px 5px;
   overflow: hidden;
   padding: clamp(40px, 6vw, 96px) clamp(16px, 5vw, 88px) clamp(40px, 5vw, 80px);
   background: var(--stall-paper);
@@ -280,6 +267,7 @@ a:active { color: var(--reading); }
 }
 .shelved { position: relative; }
 /* The shelf. Every magazine draws its whole length, and in a row they coincide. */
+.shelved:not(:has(~ :nth-last-child(1))):not(:last-child)::after { content: none; }
 .shelved::after {
   content: "";
   position: absolute;
@@ -330,10 +318,10 @@ a:active { color: var(--reading); }
     radial-gradient(120% 100% at 50% 45%, transparent 62%, rgb(96 66 20 / 0.38));
   pointer-events: none;
 }
-.cover :is(h2, h3) { position: relative; margin: 0; padding: max(20px, 9cqi) 7cqi 6cqi; text-wrap: balance; }
-.cover :is(h2, h3) a { color: inherit; text-decoration: none; }
-.cover :is(h2, h3) a::after { content: ""; position: absolute; z-index: 1; inset: 0; height: 134cqi; }
-.cover :is(h2, h3) a:focus-visible { outline: none; }
+.cover h3 { position: relative; margin: 0; padding: max(20px, 9cqi) 7cqi 6cqi; text-wrap: balance; }
+.cover h3 a { color: inherit; text-decoration: none; }
+.cover h3 a::after { content: ""; position: absolute; z-index: 1; inset: 0; height: 134cqi; }
+.cover h3 a:focus-visible { outline: none; }
 .cover:has(a:focus-visible) { outline: 5px solid var(--stall-ink); outline-offset: 3px; }
 /* Brought forward, still standing on the shelf */
 .shelved:is(:hover, :has(a:focus-visible)) .cover { scale: 1.05; }
@@ -350,50 +338,42 @@ a:active { color: var(--reading); }
   .cover { transition: none; }
 }
 
-/* Essay page: the magazine, opened. Its cover's paper across the top, then the page. */
-.page-essay { background: var(--stall-paper); color: var(--stall-ink); }
-.page-essay main a { color: inherit; }
-.page-essay main a:hover { text-decoration-thickness: 2px; }
-.page-essay main :focus-visible { outline-color: currentColor; }
-.page-essay ::selection { background: var(--stall-ink); color: var(--stall-paper); }
-.page-essay .essay-body { max-width: 704px; }
-.opener { position: relative; border-bottom: var(--line) solid var(--stall-ink); padding: 20px 12px clamp(112px, 17vw, 240px); }
-/* The fold, as on the cover */
-.opener::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 26 18 / 0.4), rgb(29 26 18 / 0.05) 14px, rgb(246 238 214 / 0.28) 20px, transparent 40px); pointer-events: none; }
-.opener-inner { position: relative; container-type: inline-size; max-width: 1140px; margin-inline: auto; padding-left: clamp(16px, 3vw, 40px); }
-.essay-back { display: inline-block; padding-block: 8px; font: 400 22px/1.2 var(--font-sign); letter-spacing: 0.01em; text-decoration-thickness: 2px; }
+/* Essay page: one reading column, everything on the same edge */
+.page-essay .container { max-width: 744px; }
+.essay { padding-block: 24px clamp(64px, 9vw, 112px); }
+.essay-back { display: inline-block; padding-block: 8px; }
+.essay-body { container-type: inline-size; margin-top: clamp(24px, 3vw, 40px); }
 .essay-title {
-  margin-top: clamp(28px, 5vw, 72px);
-  color: inherit;
+  color: var(--paper);
   font: 400 11.4cqi/1 var(--font-display);
   text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
-.essay-body { padding-bottom: clamp(56px, 8vw, 104px); }
 .essay-figure { margin: 32px 0 0; }
-.essay-body > .essay-figure:first-child { position: relative; margin-top: calc(-1 * clamp(80px, 12vw, 176px)); }
-.essay-figure img { display: block; width: 100%; height: auto; border: var(--line) solid var(--stall-ink); }
-.essay-figure figcaption { margin-top: 12px; color: #5d5747; font: 400 15px/1.5 var(--font-body); text-wrap: pretty; }
-.essay-text { margin-top: clamp(36px, 5vw, 56px); font: 400 18px/1.8 var(--font-reading); text-wrap: pretty; }
-.essay-text > p:first-of-type { font-size: 1.22em; line-height: 1.65; }
+.essay-figure img { display: block; width: 100%; }
+.essay-figure figcaption { margin-top: 12px; font-size: 16px; text-wrap: pretty; }
+.essay-text {
+  margin-top: 40px;
+  color: var(--reading);
+  font-size: 20px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 .essay-text > * + * { margin-top: 1.2em; }
 .essay-text ul { padding-left: 1.2em; list-style: "–  "; }
 .essay-text p + ul { margin-top: 0.4em; }
 .essay-text + .essay-figure { margin-top: 48px; }
 .essay-text .essay-figure { margin-block: 40px; }
-/* Small pictures: beside their caption on phones, beside the text where there is room */
-.essay-text .essay-aside { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); align-items: end; gap: 16px; margin-block: 28px; }
-.essay-text .essay-aside figcaption { margin: 0; }
-@media (min-width: 640px) {
-  .essay-text .essay-aside { display: block; float: right; width: 260px; margin: 8px 0 16px 32px; }
-  .essay-text .essay-aside figcaption { margin-top: 12px; }
+.essay-text .essay-figure figcaption { color: var(--moss); line-height: 1.5; }
+.essay-text .essay-aside {
+  float: right;
+  width: 42%;
+  margin: 8px 0 16px 24px;
 }
-/* The next magazine, leaning beside the cat */
-.next-shelf { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(20px, 5vw, 64px); overflow: hidden; padding: 40px 24px 0; border-bottom: var(--line) solid var(--stall-ink); }
-.next-shelf .shelved { --lean: 3deg; --corner: 100% 100%; z-index: 0; width: clamp(150px, 40vw, 250px); }
-.next-shelf .shelved::after { content: none; }
-.next-cat { width: clamp(120px, 34vw, 230px); height: auto; margin-bottom: calc(-0.02 * clamp(120px, 34vw, 230px)); }
+@media (min-width: 768px) {
+  .essay-text .essay-aside { width: 260px; margin-left: 32px; }
+}
 
 /* Title faces: one per essay, chosen for its mood. Used on the essay page and its home page cover. */
 .essay-title.title-gothic, .cover .title-gothic {

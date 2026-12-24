@@ -51,9 +51,11 @@ export default function Home() {
             <h2 className="rack-title">My writings</h2>
             <ol className="covers">
               {essays.map(({ slug, title, titleFont, stock, ink }, i) => (
-                <li className="cover" key={slug} style={{ backgroundColor: stock, color: ink }}>
-                  <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
-                  <h3 className={titleFont}><Link href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</Link></h3>
+                <li className="hanging" key={slug}>
+                  <article className="cover" style={{ backgroundColor: stock, color: ink }}>
+                    <img src={`/writing/${slug}/cover.webp`} width={1080} height={1440} alt="" loading="lazy" />
+                    <h3 className={titleFont}><Link href={`/writing/${slug}/`}>{`${i + 1}. ${title}`}</Link></h3>
+                  </article>
                 </li>
               ))}
             </ol>

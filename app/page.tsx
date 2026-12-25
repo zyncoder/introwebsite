@@ -1,5 +1,5 @@
 import { Footer } from "@/components/footer";
-import { Player } from "@/components/player";
+// import { Player } from "@/components/player";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
 import { Wall } from "@/components/wall";
@@ -88,7 +88,8 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <Player />
+      {/* The music player is off for now. To bring it back, uncomment this and its import above. */}
+      {/* <Player /> */}
     </>
   );
 }

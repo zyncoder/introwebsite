@@ -386,7 +386,7 @@ a:active { color: var(--reading); }
 @media (min-width: 768px) {
   .board { grid-template-columns: 53fr 47fr; align-items: start; gap: 3.5cqi 6cqi; }
   .wall-title { align-self: center; }
-  .pieces { grid-column: 1 / -1; aspect-ratio: 100 / var(--wide-tall); }
+  .pieces { grid-column: 1 / -1; margin-bottom: 4cqi; aspect-ratio: 100 / var(--wide-tall); }
   .pieces li { --tilt: var(--wt); left: calc(var(--wx) * 1%); top: calc(var(--wy) / var(--wide-tall) * 100%); width: calc(var(--ww) * 1%); }
   .colours { grid-area: 1 / 2; width: 88%; }
   .swatches span { aspect-ratio: 1.25; }

@@ -22,7 +22,9 @@ Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it o
 
 ## Add to The Wall
 
-Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list them in `content/covers.ts`. Then add the collection to `content/wall.ts` and choose the few that go on the board. Opening one shows them all.
+The moodboard is in `content/board.ts`. Put a picture in `public/wall/board/` and give it a place for wide screens and one for phones. Mark it `cut` if its background is gone.
+
+The archives below it are in `content/wall.ts`. Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list them in `content/covers.ts`. Then add the archive and choose the few that show on the page. Opening one shows them all.
 
 ## Change the song on loop
 

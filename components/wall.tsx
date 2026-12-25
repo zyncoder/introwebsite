@@ -2,21 +2,22 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { torn } from "@/components/shapes";
+import { pieces, tall as boardTall } from "@/content/board";
 import { collections, colours } from "@/content/wall";
 
 const file = (folder: string, id: number) => `/wall/${folder}/${id}.webp`;
 
-/** A moodboard: a few covers from each collection. Drag one with a mouse to move it, or open it to go through the whole collection. */
+/** A moodboard, with archives below it. Drag any picture with a mouse to move it. Opening an archive cover goes through the whole archive. */
 export function Wall() {
   const board = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ x: number; y: number; dx: number; dy: number; left: number; right: number; top: number; bottom: number; moved: boolean } | null>(null);
-  const top = useRef(10);
+  const top = useRef(30);
   const strip = useRef<HTMLOListElement>(null);
   const swipe = useRef<number | null>(null);
   const [open, setOpen] = useState<{ collection: number; at: number } | null>(null);
 
-  function lift(e: PointerEvent<HTMLAnchorElement>) {
+  function lift(e: PointerEvent<HTMLElement>) {
     drag.current = null;
     if (e.pointerType === "touch" || e.button !== 0) return;
     const print = e.currentTarget;
@@ -32,7 +33,7 @@ export function Wall() {
     print.setPointerCapture(e.pointerId);
   }
 
-  function move(e: PointerEvent<HTMLAnchorElement>) {
+  function move(e: PointerEvent<HTMLElement>) {
     const d = drag.current;
     // Only while the button is held, not when the mouse passes over later
     if (!d || !e.buttons) return;
@@ -52,7 +53,7 @@ export function Wall() {
     e.currentTarget.dataset.moved = `${x} ${y}`;
   }
 
-  function drop(e: PointerEvent<HTMLAnchorElement>) {
+  function drop(e: PointerEvent<HTMLElement>) {
     e.currentTarget.classList.remove("held");
   }
 
@@ -92,6 +93,33 @@ export function Wall() {
     <>
       <div className="board" ref={board}>
         <h2 className="wall-title">The Wall</h2>
+        <ul className="pieces" style={{ "--wide-tall": boardTall.wide, "--narrow-tall": boardTall.narrow } as CSSProperties}>
+          {pieces.map(({ name, alt, width, height, cut, wide, narrow }) => (
+            <li
+              key={name}
+              style={{
+                "--wx": wide[0], "--wy": wide[1], "--ww": wide[2], "--wt": `${wide[3]}deg`,
+                "--nx": narrow[0], "--ny": narrow[1], "--nw": narrow[2], "--nt": `${narrow[3]}deg`,
+              } as CSSProperties}
+            >
+              <div className={cut ? "print cut" : "print"} onPointerDown={lift} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
+                <img src={`/wall/board/${name}.webp`} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <section className="collection colours">
+          <h3>Colours</h3>
+          <p>picked from the board</p>
+          <ul className="swatches">
+            {colours.map((colour, i) => (
+              <li key={colour}>
+                <span style={{ background: colour, clipPath: torn(0.86, i + 3) }} />
+                <code>{colour}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
         {collections.map(({ title, folder, note, doodle, covers, tall, picks }, collection) => (
           <section className="collection" key={title}>
             <h3>
@@ -123,18 +151,6 @@ export function Wall() {
             </ul>
           </section>
         ))}
-        <section className="collection colours">
-          <h3>Colours</h3>
-          <p>picked from the covers</p>
-          <ul className="swatches">
-            {colours.map((colour, i) => (
-              <li key={colour}>
-                <span style={{ background: colour, clipPath: torn(0.86, i + 3) }} />
-                <code>{colour}</code>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
       <dialog
         className="viewer"

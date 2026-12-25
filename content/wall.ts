@@ -26,12 +26,12 @@ export type Collection = {
   picks: Pick[];
 };
 
-/** The Wall. Add a collection here and it takes the next free place on the board. */
+/** The archives below the moodboard. Add one here and it takes the next free place. */
 export const collections: Collection[] = [
   {
     title: "Patagonia",
     folder: "patagonia",
-    note: `${patagonia.length} catalogue covers, 1982 to 2019`,
+    note: `${patagonia.length} covers to explore, 1982 to 2019`,
     doodle: "M3 52C12 46 17 38 24 33L30 38 41 14 46 22 52 6 60 25 64 20 74 38 80 34C86 43 91 49 98 53M41 14L43 30 38 40M52 6L51 21 56 32M74 38L72 47",
     name: "Patagonia catalogue",
     source: (id) => `https://exhibits.lib.usu.edu/items/show/${id}`,
@@ -48,7 +48,7 @@ export const collections: Collection[] = [
   {
     title: "Nat Geo",
     folder: "nat-geo",
-    note: `${natGeo.length} magazine covers, 1888 to 2024`,
+    note: `${natGeo.length} covers to explore, 1888 to 2024`,
     doodle: "M50 6C35 5 25 16 25 30 25 45 36 55 50 55 65 54 75 44 75 30 75 15 64 6 50 6M50 6C39 18 38 42 50 55M51 6C62 19 62 43 50 55M27 21C41 25 59 25 73 20M26 40C40 36 60 36 74 41M8 48C2 58 30 48 58 33 82 20 98 6 92 4 89 3 83 6 77 10",
     name: "National Geographic",
     source: () => "https://www.nationalgeographic.com/impact/article/magazine-cover-photos",
@@ -64,5 +64,5 @@ export const collections: Collection[] = [
   },
 ];
 
-/** Colours taken from the covers on the board. */
-export const colours = ["#ffd203", "#e79541", "#a22324", "#496dab", "#388ec1"];
+/** Colours taken from the moodboard. */
+export const colours = ["#ccd487", "#a3020a", "#0f1d3f", "#206438", "#cd0468"];

@@ -373,6 +373,11 @@ a:active { color: var(--reading); }
 }
 .print.held { scale: 1.05; }
 .print.held img { box-shadow: 0 2px 4px rgb(23 21 15 / 0.25), 12px 22px 36px rgb(23 21 15 / 0.32); }
+/* The moodboard: photos and cut-outs, laid out twice, for phones and for wide screens */
+.pieces { position: relative; margin: 0; padding: 0; aspect-ratio: 100 / var(--narrow-tall); list-style: none; }
+.pieces li { --tilt: var(--nt); position: absolute; left: calc(var(--nx) * 1%); top: calc(var(--ny) / var(--narrow-tall) * 100%); width: calc(var(--nw) * 1%); }
+.print.cut img { box-shadow: none; filter: drop-shadow(0 1px 1px rgb(23 21 15 / 0.35)) drop-shadow(2px 5px 6px rgb(23 21 15 / 0.2)); }
+.print.cut.held img { box-shadow: none; filter: drop-shadow(8px 16px 14px rgb(23 21 15 / 0.3)); }
 .swatches { display: flex; margin: 16px 0 0; padding: 0; list-style: none; }
 .swatches li { flex: 1; min-width: 0; }
 .swatches span { display: block; aspect-ratio: 1; margin: 0 -6%; }
@@ -381,10 +386,12 @@ a:active { color: var(--reading); }
 @media (min-width: 768px) {
   .board { grid-template-columns: 53fr 47fr; align-items: start; gap: 3.5cqi 6cqi; }
   .wall-title { align-self: center; }
+  .pieces { grid-column: 1 / -1; aspect-ratio: 100 / var(--wide-tall); }
+  .pieces li { --tilt: var(--wt); left: calc(var(--wx) * 1%); top: calc(var(--wy) / var(--wide-tall) * 100%); width: calc(var(--ww) * 1%); }
   .colours { grid-area: 1 / 2; width: 88%; }
   .swatches span { aspect-ratio: 1.25; }
   /* Every other pile hangs a little lower */
-  .collection:nth-child(4n + 3) { margin-top: 2cqi; }
+  .collection:nth-child(odd):not(.colours) { margin-top: 2cqi; }
 }
 @media (prefers-reduced-motion: reduce) {
   .print, .print img { transition: none; }

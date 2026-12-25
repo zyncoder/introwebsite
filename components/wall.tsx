@@ -94,7 +94,7 @@ export function Wall() {
       <div className="board" ref={board}>
         <h2 className="wall-title">The Wall</h2>
         <ul className="pieces" style={{ "--wide-tall": boardTall.wide, "--narrow-tall": boardTall.narrow } as CSSProperties}>
-          {pieces.map(({ name, alt, width, height, cut, wide, narrow }) => (
+          {pieces.map(({ name, alt, width, height, cut, moves, wide, narrow }) => (
             <li
               key={name}
               style={{
@@ -103,7 +103,10 @@ export function Wall() {
               } as CSSProperties}
             >
               <div className={cut ? "print cut" : "print"} onPointerDown={lift} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
-                <img src={`/wall/board/${name}.webp`} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+                <picture>
+                  {moves && <source media="(prefers-reduced-motion: reduce)" srcSet={`/wall/board/${name}-still.webp`} />}
+                  <img src={`/wall/board/${name}.webp`} width={width} height={height} alt={alt} loading="lazy" draggable={false} />
+                </picture>
               </div>
             </li>
           ))}

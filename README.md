@@ -23,3 +23,7 @@ Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it o
 ## Add to The Wall
 
 Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list them in `content/covers.ts`. Then add the collection to `content/wall.ts` and choose the few that go on the board. Opening one shows them all.
+
+## Change the song on loop
+
+Edit `content/song.ts`: the title, the artist and the id from the YouTube link.

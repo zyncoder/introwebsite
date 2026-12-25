@@ -1,3 +1,4 @@
+import { Cassette } from "@/components/cassette";
 import { Footer } from "@/components/footer";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
@@ -87,6 +88,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <Cassette />
     </>
   );
 }

@@ -1,5 +1,5 @@
-import { Cassette } from "@/components/cassette";
 import { Footer } from "@/components/footer";
+import { Player } from "@/components/player";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
 import { Wall } from "@/components/wall";
@@ -88,7 +88,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <Cassette />
+      <Player />
     </>
   );
 }

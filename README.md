@@ -26,4 +26,4 @@ Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list 
 
 ## Change the song on loop
 
-Edit `content/song.ts`: the title, the artist and the id from the YouTube link.
+Edit `content/song.ts`: the title, the artist and the id from the YouTube link. Put a square picture for the disc in `public/assets/song/`.

@@ -8,19 +8,28 @@ function nudge(slot: HTMLLIElement) {
   const box = slot.getBoundingClientRect();
   const pane = slot.parentElement!.getBoundingClientRect();
   const grow = Number(getComputedStyle(slot).getPropertyValue("--grow"));
-  const by = (start: number, length: number, from: number, to: number) => {
+  const by = (start: number, length: number, from: number, to: number, screen: number) => {
     const spill = (length * (grow - 1)) / 2 + 12;
-    return Math.max(0, from - (start - spill)) + Math.min(0, to - (start + length + spill));
+    const first = start - spill;
+    const last = start + length + spill;
+    // Onto the screen where it can be, but never past the window's own edge, which would cut it off
+    const wanted = Math.max(0, -first) + Math.min(0, screen - last);
+    return Math.max(from - first, Math.min(to - last, wanted));
   };
   const { clientWidth, clientHeight } = document.documentElement;
-  slot.style.setProperty("--dx", `${by(box.left, box.width, Math.max(0, pane.left), Math.min(clientWidth, pane.right))}px`);
-  slot.style.setProperty("--dy", `${by(box.top, box.height, Math.max(0, pane.top), Math.min(clientHeight, pane.bottom))}px`);
+  slot.style.setProperty("--dx", `${by(box.left, box.width, pane.left, pane.right, clientWidth)}px`);
+  slot.style.setProperty("--dy", `${by(box.top, box.height, pane.top, pane.bottom, clientHeight)}px`);
 }
 
 export function Cine() {
   // Fingers cannot hover, so there a tap turns the ticket over
   const [turned, setTurned] = useState<string | null>(null);
   const roll = useRef<HTMLUListElement>(null);
+  // Moving by keyboard scrolls the window too, so place the ticket again as it goes
+  const settle = () => requestAnimationFrame(() => {
+    const slot = roll.current?.querySelector<HTMLLIElement>("li:has(:focus-visible)");
+    if (slot) nudge(slot);
+  });
   const scroll = (way: number) => roll.current!.scrollBy({ left: way * roll.current!.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
   return (
@@ -35,9 +44,12 @@ export function Cine() {
           <button type="button" aria-label="Later films" onClick={() => scroll(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></button>
         </div>
       </div>
-      <ul className="tickets" ref={roll}>
+      <ul className="tickets" ref={roll} onScroll={settle} onFocus={(e) => {
+        if (e.target.matches(":focus-visible")) e.currentTarget.scrollIntoView({ block: "nearest" });
+        settle();
+      }}>
         {films.map(({ id, title, original, year, release, director, cast, minutes, watched, where, paper, ink, accent, size }, i) => (
-          <li key={id} onPointerEnter={(e) => nudge(e.currentTarget)} onFocus={(e) => { const slot = e.currentTarget; requestAnimationFrame(() => nudge(slot)); }} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
+          <li key={id} onPointerEnter={(e) => nudge(e.currentTarget)} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
             <button type="button" className="ticket" aria-pressed={turned === id} onClick={() => setTurned(turned === id ? null : id)}>
               <span className="ticket-front"><img src={`/cine/${id}.webp`} width={624} height={1200} alt="" loading="lazy" draggable={false} /></span>
               <span className="ticket-back">

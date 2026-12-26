@@ -12,3 +12,108 @@
 @font-face { font-family: "cine-marty-supreme"; src: url("/cine/marty-supreme.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+53, U+61, U+65, U+6D, U+70, U+72, U+74, U+75, U+79; }
 @font-face { font-family: "cine-mukkabaaz"; src: url("/cine/mukkabaaz.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+61, U+62, U+6B, U+75, U+7A; }
 @font-face { font-family: "cine-mukkabaaz"; src: url("/cine/mukkabaaz-2.woff2") format("woff2"); font-display: swap; unicode-range: U+915, U+91C, U+92C, U+92E, U+93C, U+93E, U+941, U+94D, U+200C, U+200D; }
+@font-face { font-family: "cine-anomalisa"; src: url("/cine/anomalisa.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+61, U+69, U+6C, U+6D, U+6E, U+6F, U+73; }
+@font-face { font-family: "cine-chime"; src: url("/cine/chime.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+43, U+65, U+68, U+69, U+6D; }
+@font-face { font-family: "cine-chime"; src: url("/cine/chime-2.woff2") format("woff2"); font-display: swap; unicode-range: U+30A4, U+30C1, U+30E0, U+30E3; }
+@font-face { font-family: "cine-weapons"; src: url("/cine/weapons.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+57, U+61, U+65, U+6E, U+6F, U+70, U+73; }
+@font-face { font-family: "cine-smashing-machine"; src: url("/cine/smashing-machine.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+53, U+54, U+61, U+63, U+65, U+67, U+68, U+69, U+6D, U+6E, U+73; }
+@font-face { font-family: "cine-million-dollar-baby"; src: url("/cine/million-dollar-baby.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+44, U+4D, U+61, U+62, U+69, U+6C, U+6E, U+6F, U+72, U+79; }
+@font-face { font-family: "cine-one-battle"; src: url("/cine/one-battle.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+42, U+4F, U+61, U+65, U+66, U+68, U+6C, U+6E, U+6F, U+72, U+74; }
+@font-face { font-family: "cine-exhuma"; src: url("/cine/exhuma.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+45, U+61, U+68, U+6D, U+75, U+78; }
+@font-face { font-family: "cine-exhuma"; src: url("/cine/exhuma-2.woff2") format("woff2"); font-display: swap; unicode-range: U+200C, U+200D, U+D30C; }
+@font-face { font-family: "cine-exhuma"; src: url("/cine/exhuma-3.woff2") format("woff2"); font-display: swap; unicode-range: U+200C, U+200D, U+BB18; }
+@font-face { font-family: "cine-sicario-2"; src: url("/cine/sicario-2.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+44, U+53, U+61, U+63, U+64, U+65, U+66, U+68, U+69, U+6C, U+6F, U+72, U+74, U+79; }
+@font-face { font-family: "cine-haseen-dillruba"; src: url("/cine/haseen-dillruba.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+48, U+61, U+62, U+65, U+69, U+6C, U+6E, U+72, U+73, U+75; }
+@font-face { font-family: "cine-haseen-dillruba"; src: url("/cine/haseen-dillruba-2.woff2") format("woff2"); font-display: swap; unicode-range: U+926, U+928, U+92C, U+930, U+932, U+938, U+939, U+93E, U+93F, U+940, U+941, U+200C, U+200D; }
+@font-face { font-family: "cine-bridesmaids"; src: url("/cine/bridesmaids.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+61, U+64, U+65, U+69, U+6D, U+72, U+73; }
+@font-face { font-family: "cine-anand"; src: url("/cine/anand.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+61, U+64, U+6E; }
+@font-face { font-family: "cine-anand"; src: url("/cine/anand-2.woff2") format("woff2"); font-display: swap; unicode-range: U+902, U+906, U+926, U+928, U+200C, U+200D; }
+@font-face { font-family: "cine-dhurandhar-2"; src: url("/cine/dhurandhar-2.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+44, U+52, U+54, U+61, U+64, U+65, U+67, U+68, U+6E, U+72, U+75, U+76; }
+@font-face { font-family: "cine-dhurandhar-2"; src: url("/cine/dhurandhar-2-2.woff2") format("woff2"); font-display: swap; unicode-range: U+902, U+927, U+930, U+941, U+200C, U+200D; }
+@font-face { font-family: "cine-aatmapamphlet"; src: url("/cine/aatmapamphlet.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+61, U+65, U+68, U+6C, U+6D, U+70, U+74; }
+@font-face { font-family: "cine-aatmapamphlet"; src: url("/cine/aatmapamphlet-2.woff2") format("woff2"); font-display: swap; unicode-range: U+906, U+91F, U+924, U+92A, U+92B, U+92E, U+932, U+945, U+947, U+94D, U+200C, U+200D; }
+@font-face { font-family: "cine-heaven-knows-what"; src: url("/cine/heaven-knows-what.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+48, U+4B, U+57, U+61, U+65, U+68, U+6E, U+6F, U+73, U+74, U+76, U+77; }
+@font-face { font-family: "cine-triangle-of-sadness"; src: url("/cine/triangle-of-sadness.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+53, U+54, U+61, U+64, U+65, U+66, U+67, U+69, U+6C, U+6E, U+6F, U+72, U+73; }
+@font-face { font-family: "cine-good-time"; src: url("/cine/good-time.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+54, U+64, U+65, U+69, U+6D, U+6F; }
+@font-face { font-family: "cine-iron-claw"; src: url("/cine/iron-claw.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+43, U+49, U+54, U+61, U+65, U+68, U+6C, U+6E, U+6F, U+72, U+77; }
+@font-face { font-family: "cine-project-hail-mary"; src: url("/cine/project-hail-mary.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+48, U+4D, U+50, U+61, U+63, U+65, U+69, U+6A, U+6C, U+6F, U+72, U+74, U+79; }
+@font-face { font-family: "cine-primal-fear"; src: url("/cine/primal-fear.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+46, U+50, U+61, U+65, U+69, U+6C, U+6D, U+72; }
+@font-face { font-family: "cine-aang"; src: url("/cine/aang.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+41, U+4C, U+54, U+61, U+62, U+64, U+65, U+67, U+68, U+69, U+6E, U+72, U+73, U+74, U+76; }
+@font-face { font-family: "cine-ghostbusters"; src: url("/cine/ghostbusters.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+62, U+65, U+68, U+6F, U+72, U+73, U+74, U+75; }
+@font-face { font-family: "cine-khosla-ka-ghosla"; src: url("/cine/khosla-ka-ghosla.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+4B, U+61, U+68, U+6C, U+6F, U+73; }
+@font-face { font-family: "cine-khosla-ka-ghosla"; src: url("/cine/khosla-ka-ghosla-2.woff2") format("woff2"); font-display: swap; unicode-range: U+915, U+916, U+918, U+932, U+938, U+93E, U+94B, U+200C, U+200D; }
+@font-face { font-family: "cine-no-smoking"; src: url("/cine/no-smoking.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4E, U+53, U+67, U+69, U+6B, U+6D, U+6E, U+6F; }
+@font-face { font-family: "cine-nacho-libre"; src: url("/cine/nacho-libre.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4C, U+4E, U+61, U+62, U+63, U+65, U+68, U+69, U+6F, U+72; }
+@font-face { font-family: "cine-insomnia"; src: url("/cine/insomnia.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+49, U+61, U+69, U+6D, U+6E, U+6F, U+73; }
+@font-face { font-family: "cine-batman-begins"; src: url("/cine/batman-begins.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+61, U+65, U+67, U+69, U+6D, U+6E, U+73, U+74; }
+@font-face { font-family: "cine-the-dark-knight"; src: url("/cine/the-dark-knight.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+4B, U+54, U+61, U+65, U+67, U+68, U+69, U+6B, U+6E, U+72, U+74; }
+@font-face { font-family: "cine-dark-knight-rises"; src: url("/cine/dark-knight-rises.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+4B, U+52, U+54, U+61, U+65, U+67, U+68, U+69, U+6B, U+6E, U+72, U+73, U+74; }
+@font-face { font-family: "cine-the-batman"; src: url("/cine/the-batman.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+54, U+61, U+65, U+68, U+6D, U+6E, U+74; }
+@font-face { font-family: "cine-he-man"; src: url("/cine/he-man.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+55, U+61, U+65, U+66, U+68, U+69, U+6E, U+6F, U+72, U+73, U+74, U+76; }
+@font-face { font-family: "cine-disclosure-day"; src: url("/cine/disclosure-day.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+61, U+63, U+65, U+69, U+6C, U+6F, U+72, U+73, U+75, U+79; }
+@font-face { font-family: "cine-rocketry"; src: url("/cine/rocketry.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+45, U+4E, U+52, U+54, U+61, U+62, U+63, U+65, U+66, U+68, U+69, U+6B, U+6D, U+6F, U+72, U+74, U+79; }
+@font-face { font-family: "cine-english-august"; src: url("/cine/english-august.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+2C, U+41, U+45, U+67, U+68, U+69, U+6C, U+6E, U+73, U+74, U+75; }
+@font-face { font-family: "cine-pyaasa"; src: url("/cine/pyaasa.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+50, U+61, U+73, U+79; }
+@font-face { font-family: "cine-pyaasa"; src: url("/cine/pyaasa-2.woff2") format("woff2"); font-display: swap; unicode-range: U+92A, U+92F, U+938, U+93E, U+94D, U+200C, U+200D; }
+@font-face { font-family: "cine-obsession"; src: url("/cine/obsession.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4F, U+62, U+65, U+69, U+6E, U+6F, U+73; }
+@font-face { font-family: "cine-maharaja"; src: url("/cine/maharaja.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+61, U+68, U+6A, U+72; }
+@font-face { font-family: "cine-maharaja"; src: url("/cine/maharaja-2.woff2") format("woff2"); font-display: swap; unicode-range: U+B95, U+B9C, U+BAE, U+BB0, U+BBE, U+200C, U+200D; }
+@font-face { font-family: "cine-bullet-train"; src: url("/cine/bullet-train.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+54, U+61, U+65, U+69, U+6C, U+6E, U+72, U+74, U+75; }
+@font-face { font-family: "cine-supergirl"; src: url("/cine/supergirl.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+53, U+65, U+67, U+69, U+6C, U+70, U+72, U+75; }
+@font-face { font-family: "cine-hearts-of-darkness"; src: url("/cine/hearts-of-darkness.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+41, U+44, U+46, U+48, U+61, U+63, U+65, U+66, U+69, U+6B, U+6C, U+6D, U+6E, U+6F, U+70, U+72, U+73, U+74, U+79, U+2019; }
+@font-face { font-family: "cine-troy"; src: url("/cine/troy.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+54, U+6F, U+72, U+79; }
+@font-face { font-family: "cine-the-odyssey"; src: url("/cine/the-odyssey.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4F, U+54, U+64, U+65, U+68, U+73, U+79; }
+@font-face { font-family: "cine-gladiator"; src: url("/cine/gladiator.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+61, U+64, U+69, U+6C, U+6F, U+72, U+74; }
+@font-face { font-family: "cine-bend-it"; src: url("/cine/bend-it.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+49, U+4C, U+61, U+63, U+64, U+65, U+68, U+69, U+6B, U+6D, U+6E, U+74; }
+@font-face { font-family: "cine-private-ryan"; src: url("/cine/private-ryan.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+50, U+52, U+53, U+61, U+65, U+67, U+69, U+6E, U+72, U+74, U+76, U+79; }
+@font-face { font-family: "cine-malegaon"; src: url("/cine/malegaon.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+53, U+61, U+62, U+65, U+66, U+67, U+6C, U+6E, U+6F, U+70, U+72, U+73, U+75, U+79; }
+@font-face { font-family: "cine-hot-rod"; src: url("/cine/hot-rod.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+48, U+52, U+64, U+6F, U+74; }
+@font-face { font-family: "cine-spider-man"; src: url("/cine/spider-man.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+2D, U+3A, U+42, U+44, U+4D, U+4E, U+53, U+61, U+64, U+65, U+69, U+6E, U+70, U+72, U+77, U+79; }
+@font-face { font-family: "cine-gol-maal"; src: url("/cine/gol-maal.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+4D, U+61, U+6C, U+6F; }
+@font-face { font-family: "cine-gol-maal"; src: url("/cine/gol-maal-2.woff2") format("woff2"); font-display: swap; unicode-range: U+917, U+92E, U+932, U+93E, U+94B, U+200C, U+200D; }
+@font-face { font-family: "cine-sheep-detectives"; src: url("/cine/sheep-detectives.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+53, U+54, U+63, U+65, U+68, U+69, U+70, U+73, U+74, U+76; }
+@font-face { font-family: "cine-lucky-baskhar"; src: url("/cine/lucky-baskhar.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+4C, U+61, U+63, U+68, U+6B, U+72, U+73, U+75, U+79; }
+@font-face { font-family: "cine-lucky-baskhar"; src: url("/cine/lucky-baskhar-2.woff2") format("woff2"); font-display: swap; unicode-range: U+C15, U+C2D, U+C30, U+C32, U+C38, U+C3E, U+C40, U+C4D, U+200C, U+200D; }
+@font-face { font-family: "cine-michael"; src: url("/cine/michael.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+61, U+63, U+65, U+68, U+69, U+6C; }
+@font-face { font-family: "cine-a-real-pain"; src: url("/cine/a-real-pain.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+50, U+52, U+61, U+65, U+69, U+6C, U+6E; }
+@font-face { font-family: "cine-massive-talent"; src: url("/cine/massive-talent.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+54, U+55, U+57, U+61, U+62, U+65, U+66, U+67, U+68, U+69, U+6C, U+6E, U+6F, U+72, U+73, U+74, U+76; }
+@font-face { font-family: "cine-wildwood"; src: url("/cine/wildwood.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+57, U+64, U+69, U+6C, U+6F, U+77; }
+@font-face { font-family: "cine-ramayana"; src: url("/cine/ramayana.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+4F, U+50, U+52, U+61, U+65, U+6D, U+6E, U+72, U+74, U+79; }
+@font-face { font-family: "cine-ramayana"; src: url("/cine/ramayana-2.woff2") format("woff2"); font-display: swap; unicode-range: U+923, U+92E, U+92F, U+930, U+93E, U+200C, U+200D; }
+@font-face { font-family: "cine-blackberry"; src: url("/cine/blackberry.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+61, U+63, U+65, U+6B, U+6C, U+72, U+79; }
+@font-face { font-family: "cine-bugonia"; src: url("/cine/bugonia.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+61, U+67, U+69, U+6E, U+6F, U+75; }
+@font-face { font-family: "cine-tenzing"; src: url("/cine/tenzing.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+54, U+65, U+67, U+69, U+6E, U+7A; }
+@font-face { font-family: "cine-paddington"; src: url("/cine/paddington.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+50, U+61, U+64, U+67, U+69, U+6E, U+6F, U+74; }
+@font-face { font-family: "cine-paddington-2"; src: url("/cine/paddington-2.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+32, U+50, U+61, U+64, U+67, U+69, U+6E, U+6F, U+74; }
+@font-face { font-family: "cine-paddington-in-peru"; src: url("/cine/paddington-in-peru.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+50, U+61, U+64, U+65, U+67, U+69, U+6E, U+6F, U+72, U+74, U+75; }
+@font-face { font-family: "cine-maqbool"; src: url("/cine/maqbool.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+61, U+62, U+6C, U+6F, U+71; }
+@font-face { font-family: "cine-maqbool"; src: url("/cine/maqbool-2.woff2") format("woff2"); font-display: swap; unicode-range: U+915, U+92C, U+92E, U+932, U+93C, U+942, U+200C, U+200D; }
+@font-face { font-family: "cine-omkara"; src: url("/cine/omkara.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4F, U+61, U+6B, U+6D, U+72; }
+@font-face { font-family: "cine-omkara"; src: url("/cine/omkara-2.woff2") format("woff2"); font-display: swap; unicode-range: U+913, U+915, U+92E, U+930, U+93E, U+200C, U+200D; }
+@font-face { font-family: "cine-haider"; src: url("/cine/haider.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+48, U+61, U+64, U+65, U+69, U+72; }
+@font-face { font-family: "cine-haider"; src: url("/cine/haider-2.woff2") format("woff2"); font-display: swap; unicode-range: U+926, U+930, U+939, U+948, U+200C, U+200D; }
+@font-face { font-family: "cine-a-wednesday"; src: url("/cine/a-wednesday.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+21, U+41, U+57, U+61, U+64, U+65, U+6E, U+73, U+79; }
+@font-face { font-family: "cine-see-everything"; src: url("/cine/see-everything.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+43, U+45, U+53, U+59, U+61, U+65, U+67, U+68, U+69, U+6E, U+6F, U+72, U+74, U+75, U+76, U+79; }
+@font-face { font-family: "cine-dragon-tattoo"; src: url("/cine/dragon-tattoo.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+47, U+54, U+61, U+65, U+67, U+68, U+69, U+6C, U+6E, U+6F, U+72, U+74, U+77; }
+@font-face { font-family: "cine-mulholland-drive"; src: url("/cine/mulholland-drive.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+4D, U+61, U+64, U+65, U+68, U+69, U+6C, U+6E, U+6F, U+72, U+75, U+76; }
+@font-face { font-family: "cine-vice"; src: url("/cine/vice.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+56, U+63, U+65, U+69; }
+@font-face { font-family: "cine-social-reckoning"; src: url("/cine/social-reckoning.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+52, U+53, U+54, U+61, U+63, U+65, U+67, U+68, U+69, U+6B, U+6C, U+6E, U+6F; }
+@font-face { font-family: "cine-dune"; src: url("/cine/dune.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+44, U+65, U+6E, U+75; }
+@font-face { font-family: "cine-malkovich"; src: url("/cine/malkovich.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+42, U+4A, U+4D, U+61, U+63, U+65, U+67, U+68, U+69, U+6B, U+6C, U+6E, U+6F, U+76; }
+@font-face { font-family: "cine-jolly-llb-3"; src: url("/cine/jolly-llb-3.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+33, U+42, U+4A, U+4C, U+6C, U+6F, U+79; }
+@font-face { font-family: "cine-crazy-stupid-love"; src: url("/cine/crazy-stupid-love.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+2C, U+43, U+4C, U+53, U+61, U+64, U+65, U+69, U+6F, U+70, U+72, U+74, U+75, U+76, U+79, U+7A; }
+@font-face { font-family: "cine-doomsday"; src: url("/cine/doomsday.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+3A, U+41, U+44, U+61, U+64, U+65, U+67, U+6D, U+6E, U+6F, U+72, U+73, U+76, U+79; }
+@font-face { font-family: "cine-meet-the-parents"; src: url("/cine/meet-the-parents.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4D, U+50, U+61, U+65, U+68, U+6E, U+72, U+73, U+74; }
+@font-face { font-family: "cine-meet-the-fockers"; src: url("/cine/meet-the-fockers.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+46, U+4D, U+63, U+65, U+68, U+6B, U+6F, U+72, U+73, U+74; }
+@font-face { font-family: "cine-little-fockers"; src: url("/cine/little-fockers.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+46, U+4C, U+63, U+65, U+69, U+6B, U+6C, U+6F, U+72, U+73, U+74; }
+@font-face { font-family: "cine-tv-glow"; src: url("/cine/tv-glow.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+49, U+53, U+54, U+56, U+61, U+65, U+68, U+6C, U+6F, U+74, U+77; }
+@font-face { font-family: "cine-time-travel"; src: url("/cine/time-travel.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+46, U+51, U+54, U+61, U+62, U+64, U+65, U+69, U+6B, U+6C, U+6D, U+6E, U+6F, U+71, U+72, U+73, U+74, U+75, U+76, U+79; }
+@font-face { font-family: "cine-ustad-hotel"; src: url("/cine/ustad-hotel.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+48, U+55, U+61, U+64, U+65, U+6C, U+6F, U+73, U+74; }
+@font-face { font-family: "cine-ustad-hotel"; src: url("/cine/ustad-hotel-2.woff2") format("woff2"); font-display: swap; unicode-range: U+D09, U+D1F, U+D24, U+D26, U+D38, U+D39, U+D3E, U+D47, U+D4B, U+D4D, U+D7D, U+200C, U+200D; }
+@font-face { font-family: "cine-million-ways"; src: url("/cine/million-ways.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+41, U+44, U+4D, U+57, U+61, U+65, U+68, U+69, U+6C, U+6E, U+6F, U+73, U+74, U+79; }
+@font-face { font-family: "cine-phas-gaye"; src: url("/cine/phas-gaye.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+47, U+4F, U+50, U+52, U+61, U+62, U+65, U+68, U+6D, U+73, U+79; }
+@font-face { font-family: "cine-phas-gaye"; src: url("/cine/phas-gaye-2.woff2") format("woff2"); font-display: swap; unicode-range: U+901, U+90F, U+913, U+917, U+92B, U+92C, U+92E, U+930, U+938, U+93E, U+947, U+200C, U+200D; }
+@font-face { font-family: "cine-udta-teer"; src: url("/cine/udta-teer.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+54, U+55, U+61, U+64, U+65, U+72, U+74; }
+@font-face { font-family: "cine-udta-teer"; src: url("/cine/udta-teer-2.woff2") format("woff2"); font-display: swap; unicode-range: U+909, U+921, U+924, U+930, U+93C, U+93E, U+940, U+200C, U+200D; }
+@font-face { font-family: "cine-limitless"; src: url("/cine/limitless.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+4C, U+65, U+69, U+6C, U+6D, U+73, U+74; }
+@font-face { font-family: "cine-thelma"; src: url("/cine/thelma.woff2") format("woff2"); font-display: swap; unicode-range: U+20, U+54, U+61, U+65, U+68, U+6C, U+6D; }

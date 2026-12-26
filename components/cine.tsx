@@ -6,6 +6,7 @@ import films from "@/content/films.json";
 export function Cine() {
   // Fingers cannot hover, so there a tap turns the ticket over
   const [turned, setTurned] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
   const roll = useRef<HTMLUListElement>(null);
   const scroll = (way: number) => roll.current!.scrollBy({ left: way * roll.current!.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
@@ -20,7 +21,7 @@ export function Cine() {
       </div>
       <ul className="tickets" ref={roll}>
         {films.map(({ id, title, original, year, release, director, cast, minutes, watched, where, paper, ink, accent, size }, i) => (
-          <li key={id} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
+          <li key={id} hidden={!all && i >= 20} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
             <button type="button" className="ticket" aria-pressed={turned === id} onClick={() => setTurned(turned === id ? null : id)}>
               <span className="ticket-front"><img src={`/cine/${id}.webp`} width={624} height={1200} alt="" loading="lazy" draggable={false} /></span>
               <span className="ticket-back">
@@ -28,7 +29,7 @@ export function Cine() {
                 <span className="ticket-box">
                   <span className="ticket-name">
                     <span className="ticket-year">({year})</span>
-                    <span className="ticket-title">{title}</span>
+                    <span className="ticket-title">{title.replace("-", "-\u2060")}</span>
                     {original && <span className="ticket-original">{original}</span>}
                   </span>
                   <span className="ticket-facts">
@@ -47,6 +48,11 @@ export function Cine() {
           </li>
         ))}
       </ul>
+      <button type="button" className="cine-more" aria-expanded={all} onClick={() => {
+        setAll(!all);
+        // Closing the list would leave the reader far below it
+        if (all) roll.current!.closest("section")!.scrollIntoView();
+      }}>{all ? "Show fewer" : `Show all ${films.length} films`}</button>
     </>
   );
 }

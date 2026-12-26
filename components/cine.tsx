@@ -13,7 +13,7 @@ export function Cine() {
   return (
     <>
       <div className="cine-head">
-        <h2>The Screening Room</h2>
+        <h2>The <span>Screening</span> Room</h2>
         <div className="cine-arrows">
           <button type="button" aria-label="Earlier films" onClick={() => scroll(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg></button>
           <button type="button" aria-label="Later films" onClick={() => scroll(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></button>

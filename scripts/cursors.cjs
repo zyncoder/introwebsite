@@ -22,7 +22,7 @@ const cursors = {
   "shelf": `<path d="M3 2L14 5 29 24 23 24 21 30 5 12Z" fill="#c9381f" ${line}/><circle cx="8.500" cy="7.500" r="1.800" fill="#f3d9a4"/>`,
   "shelf-pull": `<path d="M16 9C12 5 6 5 2 6V25C6 24 12 24 16 28 20 24 26 24 30 25V6C26 5 20 5 16 9Z" fill="#fff6e0" ${line}/><path d="M16 9V28M6 11C9 10.500 11 11 13 12M6 16C9 15.500 11 16 13 17M26 11C23 10.500 21 11 19 12M26 16C23 15.500 21 16 19 17" fill="none" ${line} style="stroke-width:1.500"/>`,
   // The Screening Room: a torn corner of a ticket, and a whole ticket on the ones that turn over
-  "cine": `<path d="M2 2L25 12 21 15 24 19 19 19 19 24 15 21 12 26Z" fill="#b3161b" ${line}/>`,
+  "cine": `<path d="M2 2L25 12 21 15 24 19 19 19 19 24 15 21 12 26Z" fill="#fbeabb" ${line}/>`,
   "cine-turn": `<path d="M3 9H29V13.500C26 13.500 26 18.500 29 18.500V23H3V18.500C6 18.500 6 13.500 3 13.500Z" fill="#fff6e0" ${line}/><path d="M20 12V20" fill="none" ${line} stroke-dasharray="1 3.500"/><path d="M9 16H15" fill="none" ${line}/>`,
   // The Wall: a pushpin, and a hand that takes hold of the pictures
   "wall": `<path d="M2 30L11 19" fill="none" ${line}/><path d="M8 13L19 24C20 22 20 20 19 18L25 12C27 13 29 12 30 11L21 2C20 3 19 5 20 7L14 13C12 12 10 12 8 13Z" fill="#c9381f" ${line}/><path d="M22 7L17 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,

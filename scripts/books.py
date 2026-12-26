@@ -5,6 +5,9 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image
 
+# A holy man is on this cover, so only its edges get worn
+EDGES_ONLY = {"himalayan-yogi-cover"}
+
 source, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 
@@ -41,6 +44,8 @@ for path in sorted(source.glob("*-*.png")):
             line = np.abs(y - b0 - a0 * (x - w / 2) - 14 * (cloud(rng, 1, w, 130) - 0.5)) < 0.9
         rub = np.maximum(rub, line * np.clip((rough - 0.36) * 5, 0, 0.75))
     rub = np.maximum(rub, (cloud(rng, h, w, 3) * cloud(rng, h, w, 40) > 0.79) * 0.5)
+    if path.stem in EDGES_ONLY:
+        rub = rub * np.clip((40 - edge) / 25, 0, 1)
     rub = cv2.GaussianBlur(rub.astype(np.float32), (0, 0), 0.6)[..., None]
     a = a * (1 - rub) + np.array([0.86, 0.81, 0.70]) * rub * (0.9 + 0.1 * rough[..., None])
 

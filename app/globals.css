@@ -384,7 +384,7 @@ a:active { color: var(--reading); }
 .shelf-card { display: grid; grid-template-columns: 48px minmax(0, 560px) 48px; justify-content: center; align-items: start; gap: 12px; margin-top: calc(var(--u) * 46 + clamp(28px, 3vw, 44px)); padding-inline: 16px; text-align: center; }
 .shelf-card h3 { margin: 0; font: 400 clamp(25px, 2.3vw, 36px)/1.15 var(--font-shelf); text-wrap: balance; }
 .shelf-card p { margin: 8px 0 0; font: 400 17px/1.4 var(--font-body); color: #d2ac79; text-wrap: balance; }
-.shelf-card > div { min-height: 114px; }
+.shelf-card > div { min-height: 142px; }
 @media (min-width: 700px) { .shelf-card > div { min-height: 80px; } }
 .shelf-card button { display: grid; place-items: center; width: 48px; height: 48px; margin-top: -4px; border: 0; border-radius: 50%; padding: 0; background: none; color: inherit; touch-action: manipulation; }
 .shelf-card button:hover { background: rgb(243 217 164 / 0.14); }

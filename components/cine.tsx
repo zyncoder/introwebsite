@@ -3,6 +3,21 @@
 import { useRef, useState, type CSSProperties } from "react";
 import films from "@/content/films.json";
 
+/** How many tickets show before the rest are asked for: four rows. */
+const FIRST = 40;
+
+/** A ticket grows as it turns. Near an edge, nudge it so all of it stays on screen. */
+function nudge(slot: HTMLLIElement) {
+  const box = slot.getBoundingClientRect();
+  const grow = Number(getComputedStyle(slot).getPropertyValue("--grow"));
+  const by = (start: number, length: number, room: number) => {
+    const spill = (length * (grow - 1)) / 2 + 12;
+    return Math.max(0, spill - start) + Math.min(0, room - (start + length + spill));
+  };
+  slot.style.setProperty("--dx", `${by(box.left, box.width, document.documentElement.clientWidth)}px`);
+  slot.style.setProperty("--dy", `${by(box.top, box.height, window.innerHeight)}px`);
+}
+
 export function Cine() {
   // Fingers cannot hover, so there a tap turns the ticket over
   const [turned, setTurned] = useState<string | null>(null);
@@ -24,7 +39,7 @@ export function Cine() {
       </div>
       <ul className="tickets" ref={roll}>
         {films.map(({ id, title, original, year, release, director, cast, minutes, watched, where, paper, ink, accent, size }, i) => (
-          <li key={id} hidden={!all && i >= 20} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
+          <li key={id} hidden={!all && i >= FIRST} onPointerEnter={(e) => nudge(e.currentTarget)} onFocus={(e) => nudge(e.currentTarget)} style={{ "--paper": paper, "--ticket-ink": ink, "--accent": accent ?? ink, "--title": `"cine-${id}"`, "--size": `${size}cqi` } as CSSProperties}>
             <button type="button" className="ticket" aria-pressed={turned === id} onClick={() => setTurned(turned === id ? null : id)}>
               <span className="ticket-front"><img src={`/cine/${id}.webp`} width={624} height={1200} alt="" loading="lazy" draggable={false} /></span>
               <span className="ticket-back">

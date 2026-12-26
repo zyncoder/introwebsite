@@ -442,8 +442,14 @@ a:active { color: var(--reading); }
 .cine-arrows button:hover { background: var(--light); color: #6d0c16; }
 .cine-arrows button:focus-visible { outline-color: var(--light); }
 .cine-arrows svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.tickets { display: grid; grid-template-columns: repeat(10, clamp(236px, 17.4vw, 320px)); gap: clamp(16px, 1.7vw, 32px); margin: 0; padding: clamp(24px, 2.8vw, 48px) var(--side) 28px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-color: var(--light) transparent; }
-.tickets li { container-type: inline-size; aspect-ratio: 0.52; scroll-snap-align: start; filter: drop-shadow(0 7px 9px rgb(20 0 4 / 0.55)); }
+/* --lift is room around the strip for a grown ticket, which a scrolling box would otherwise cut off */
+.tickets { --lift: 150px; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(10, 118px); gap: clamp(12px, 1.25vw, 24px); margin: calc(clamp(24px, 2.8vw, 48px) - var(--lift)) 0 calc(28px - var(--lift)); padding: var(--lift) var(--side); overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-width: none; pointer-events: none; }
+@media (min-width: 1280px) {
+  .tickets { grid-template-columns: repeat(10, 1fr); overflow: visible; }
+  .cine-arrows { display: none; }
+}
+.tickets li { --grow: 2.2; position: relative; aspect-ratio: 0.52; scroll-snap-align: start; filter: drop-shadow(0 4px 5px rgb(20 0 4 / 0.55)); pointer-events: auto; transition: z-index 0s 0.4s; }
+.tickets li:is(:hover, :focus-within, :has([aria-pressed="true"])) { z-index: 1; transition-delay: 0s; }
 @media (max-width: 699px) {
   .cine-head { display: block; }
   .marquee { width: fit-content; margin-inline: auto; font-size: 11.2vw; }
@@ -452,7 +458,9 @@ a:active { color: var(--reading); }
 .cine-more { display: block; margin: 20px auto 8px; border: 2px solid; border-radius: 99px; padding: 12px 28px; background: rgb(40 0 8 / 0.45); color: inherit; font: 700 20px/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; }
 .cine-more:hover { background: var(--light); color: #6d0c16; }
 .cine-more:focus-visible { outline-color: var(--light); }
-.ticket { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; background: none; color: var(--ticket-ink); text-align: left; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1); }
+/* Laid out at its grown size and shrunk to rest, so the lettering stays sharp when it lifts.
+   The size goes through a variable because the build drops a plain "scale: 1". */
+.ticket { --rest: calc(1 / var(--grow)); container-type: inline-size; position: absolute; top: 50%; left: 50%; display: block; width: calc(100% * var(--grow)); height: calc(100% * var(--grow)); border: 0; padding: 0; background: none; color: var(--ticket-ink); text-align: left; translate: -50% -50%; scale: var(--size-now, var(--rest)); transform-style: preserve-3d; transition: 0.55s cubic-bezier(0.3, 0.7, 0.2, 1); transition-property: transform, translate, scale; }
 .ticket:focus-visible { outline: 3px solid var(--light); outline-offset: 5px; }
 /* Both sides are bitten along the top and bottom, corners included */
 .ticket-front, .ticket-back { --bite: radial-gradient(circle at 50% 0, transparent 3.1cqi, #000 3.3cqi); --bite-below: radial-gradient(circle at 50% 100%, transparent 3.1cqi, #000 3.3cqi); position: absolute; inset: 0; backface-visibility: hidden; mask: var(--bite) -6.25cqi 0 / 12.5cqi 50.5% repeat-x, var(--bite-below) -6.25cqi 100% / 12.5cqi 50.5% repeat-x; }
@@ -470,13 +478,15 @@ a:active { color: var(--reading); }
 .ticket-stub > span { padding: 3cqi 1cqi 4cqi; }
 .ticket-stub > span + span { border-left: 3px dotted; }
 .ticket-stub b { display: block; margin-bottom: 1cqi; }
-.ticket:focus-visible { transform: perspective(1100px) rotateY(180deg); }
+.ticket:focus-visible { translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px)); --size-now: 1; transform: perspective(1100px) rotateY(180deg); }
 @media (hover: hover) {
-  .tickets li:hover .ticket { transform: perspective(1100px) rotateY(180deg); }
+  /* The small slot takes the pointer, so a grown ticket never blocks its neighbours */
+  .ticket { pointer-events: none; }
+  .tickets li:hover .ticket { translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px)); --size-now: 1; transform: perspective(1100px) rotateY(180deg); transition-delay: 0.08s; }
 }
 @media (hover: none) {
-  .ticket[aria-pressed="false"] { transform: none; }
-  .ticket[aria-pressed="true"] { transform: perspective(1100px) rotateY(180deg); }
+  .ticket[aria-pressed="false"] { translate: -50% -50%; --size-now: var(--rest); transform: none; }
+  .ticket[aria-pressed="true"] { translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px)); --size-now: 1; transform: perspective(1100px) rotateY(180deg); }
 }
 @media (prefers-reduced-motion: reduce) { .ticket { transition: none; } }
 
@@ -568,7 +578,7 @@ a:active { color: var(--reading); }
 .shelf { cursor: url("/assets/cursors/shelf.png") 3 2, default; cursor: image-set(url("/assets/cursors/shelf.png") 1x, url("/assets/cursors/shelf-2x.png") 2x) 3 2, default; }
 .shelf button { cursor: url("/assets/cursors/shelf-pull.png") 16 6, pointer; cursor: image-set(url("/assets/cursors/shelf-pull.png") 1x, url("/assets/cursors/shelf-pull-2x.png") 2x) 16 6, pointer; }
 .cine { cursor: url("/assets/cursors/cine.png") 2 2, default; cursor: image-set(url("/assets/cursors/cine.png") 1x, url("/assets/cursors/cine-2x.png") 2x) 2 2, default; }
-.cine button { cursor: url("/assets/cursors/cine-turn.png") 16 16, pointer; cursor: image-set(url("/assets/cursors/cine-turn.png") 1x, url("/assets/cursors/cine-turn-2x.png") 2x) 16 16, pointer; }
+.tickets li, .cine button { cursor: url("/assets/cursors/cine-turn.png") 16 16, pointer; cursor: image-set(url("/assets/cursors/cine-turn.png") 1x, url("/assets/cursors/cine-turn-2x.png") 2x) 16 16, pointer; }
 .wall { cursor: url("/assets/cursors/wall.png") 2 30, default; cursor: image-set(url("/assets/cursors/wall.png") 1x, url("/assets/cursors/wall-2x.png") 2x) 2 30, default; }
 .wall .print { cursor: url("/assets/cursors/wall-open.png") 15 16, grab; cursor: image-set(url("/assets/cursors/wall-open.png") 1x, url("/assets/cursors/wall-open-2x.png") 2x) 15 16, grab; }
 .wall .print.held { cursor: url("/assets/cursors/wall-held.png") 15 18, grabbing; cursor: image-set(url("/assets/cursors/wall-held.png") 1x, url("/assets/cursors/wall-held-2x.png") 2x) 15 18, grabbing; }

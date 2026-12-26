@@ -18,6 +18,9 @@ const cursors = {
   // Marginalia: a pen-drawn arrow, and the stall cat's paw on anything that opens
   "stall": `<path d="M3 2C9 8 17 13 24 18 21 19 18 19 15 20 18 23 20 26 21 29L16 31C15 27 13 25 11 23 9 25 7 27 5 29 5 20 4 11 3 2Z" fill="#f4f1ea" ${line}/>`,
   "stall-link": `<path d="M10 31V21C6 19 4 15 5 11 6 9 8 9 9 10 8 6 10 3 12 3 14 3 15 6 15 8 16 4 18 3 20 4 22 5 21 8 21 10 23 8 26 9 26 12 26 16 24 19 21 21V31" fill="${ink}" stroke="#f4f1ea" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 17C11 14 13 13 15.5 13 18 13 20 14 20 17 20 19 18 19 15.5 19 13 19 11 19 11 17Z" fill="#e79a8e"/><g fill="#e79a8e"><circle cx="8" cy="13" r="1.5"/><circle cx="12.3" cy="8" r="1.6"/><circle cx="18.4" cy="8" r="1.6"/><circle cx="23" cy="13" r="1.5"/></g>`,
+  // The Shelf: a ribbon bookmark, and an open book on anything that can be pulled out
+  "shelf": `<path d="M3 2L14 5 29 24 23 24 21 30 5 12Z" fill="#c9381f" ${line}/><circle cx="8.500" cy="7.500" r="1.800" fill="#f3d9a4"/>`,
+  "shelf-pull": `<path d="M16 9C12 5 6 5 2 6V25C6 24 12 24 16 28 20 24 26 24 30 25V6C26 5 20 5 16 9Z" fill="#fff6e0" ${line}/><path d="M16 9V28M6 11C9 10.500 11 11 13 12M6 16C9 15.500 11 16 13 17M26 11C23 10.500 21 11 19 12M26 16C23 15.500 21 16 19 17" fill="none" ${line} style="stroke-width:1.500"/>`,
   // The Wall: a pushpin, and a hand that takes hold of the pictures
   "wall": `<path d="M2 30L11 19" fill="none" ${line}/><path d="M8 13L19 24C20 22 20 20 19 18L25 12C27 13 29 12 30 11L21 2C20 3 19 5 20 7L14 13C12 12 10 12 8 13Z" fill="#c9381f" ${line}/><path d="M22 7L17 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
   "wall-open": `<path d="M10 30C8 25 3 21 3 17 4 15 7 16 9 19L7 8C7 5 10 5 11 8L13 15 13 5C13 2 17 2 17 5L17 15 20 6C21 3 24 4 24 7L22 16 25 11C27 9 29 11 28 13 26 19 26 25 23 30Z" fill="#fff" ${line}/>`,

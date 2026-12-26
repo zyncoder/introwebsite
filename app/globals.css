@@ -1,5 +1,10 @@
 /* Hallmark · v2.0.0 · scope: writing list and essay page, in the site's own system */
 @font-face {
+  font-family: "Young Serif";
+  src: url("/assets/fonts/young-serif/young-serif-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Covered By Your Grace";
   src: url("/assets/fonts/covered-by-your-grace/covered-by-your-grace-latin-400-normal.woff2") format("woff2");
   font-display: swap;
@@ -64,6 +69,8 @@
   --print: #1d1a12;
   --board: #efeee8;
   --font-hand: "Covered By Your Grace", Georgia, serif;
+  --font-shelf: "Young Serif", Georgia, serif;
+  --lamp: #f3d9a4;
   --font-body: "Euclid", system-ui, sans-serif;
 }
 
@@ -345,6 +352,49 @@ a:active { color: var(--reading); }
   .cover { transition: none; }
 }
 
+/* The Shelf, on the home page: a row of old spines, one book pulled out. Every length is in book units: a book stands 900 of them tall */
+.shelf {
+  --u: calc(clamp(300px, 31vw, 600px) / 900);
+  --gap: calc(var(--u) * 46);
+  overflow: hidden;
+  padding-block: clamp(44px, 5vw, 80px) clamp(44px, 5vw, 80px);
+  background: radial-gradient(ellipse 60% 75% at 50% 42%, #4b3020, transparent), #1b120d;
+  color: var(--lamp);
+}
+.shelf h2 { margin: 0; font: 400 clamp(52px, 7vw, 108px)/1 var(--font-shelf); letter-spacing: -0.02em; text-align: center; }
+.shelf-books { position: relative; height: calc(var(--u) * 960); margin: clamp(28px, 3.4vw, 56px) 0 0; padding: 0; list-style: none; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (min-width: 1000px) { .shelf { --gap: calc(var(--u) * 96); } }
+/* The board they stand on */
+.shelf-books::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(var(--u) * 46); background: linear-gradient(#a56c3f, #7a4a28 14%, #58331b 86%, #2c180c); box-shadow: 0 calc(var(--u) * 26) calc(var(--u) * 40) rgb(0 0 0 / 0.55); }
+.shelf-books li { position: absolute; bottom: 0; left: 50%; translate: calc(var(--x) * var(--u) + var(--gaps) * var(--gap) - 50%); transition: translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.shelf-books li.round { animation: shelved 0.6s; }
+@keyframes shelved { from { opacity: 0; } }
+.shelf-books button { display: block; width: calc(var(--spine) * var(--u)); height: calc(var(--u) * 900); border: 0; padding: 0; background: none; transition: translate 0.25s; }
+.shelf-books button[aria-pressed="true"] { width: calc(var(--cover) * var(--u)); }
+.shelf-books button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 6px; }
+/* A box with a spine and a cover. On the shelf it stands side on */
+.book { pointer-events: none; position: absolute; bottom: 0; left: 50%; width: calc(var(--cover) * var(--u)); height: 100%; margin-left: calc(var(--cover) * var(--u) / -2); transform-style: preserve-3d; transform-origin: 50% 100%; transform: perspective(calc(var(--u) * 3200)) translateZ(calc(var(--cover) * var(--u) / -2)) rotateY(90deg); transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1); }
+.book img { position: absolute; top: 0; display: block; height: 100%; backface-visibility: hidden; }
+.book-cover { left: 0; width: 100%; transform: translateZ(calc(var(--spine) * var(--u) / 2)); }
+.book-spine { left: calc((var(--cover) - var(--spine)) * var(--u) / 2); width: calc(var(--spine) * var(--u)); transform: rotateY(-90deg) translateZ(calc(var(--cover) * var(--u) / 2)); }
+[aria-pressed="true"] > .book { transform: perspective(calc(var(--u) * 3200)) translate(calc(var(--u) * 16), calc(var(--u) * -34)) rotateZ(-3deg) rotateY(24deg); }
+@media (hover: hover) {
+  .shelf-books button[aria-pressed="false"]:hover { translate: 0 calc(var(--u) * -26); }
+}
+.shelf-card { display: grid; grid-template-columns: 48px minmax(0, 560px) 48px; justify-content: center; align-items: start; gap: 12px; margin-top: calc(var(--u) * 46 + clamp(28px, 3vw, 44px)); padding-inline: 16px; text-align: center; }
+.shelf-card h3 { margin: 0; font: 400 clamp(25px, 2.3vw, 36px)/1.15 var(--font-shelf); text-wrap: balance; }
+.shelf-card p { margin: 8px 0 0; font: 400 17px/1.4 var(--font-body); color: #d2ac79; text-wrap: balance; }
+.shelf-card > div { min-height: 114px; }
+@media (min-width: 700px) { .shelf-card > div { min-height: 80px; } }
+.shelf-card button { display: grid; place-items: center; width: 48px; height: 48px; margin-top: -4px; border: 0; border-radius: 50%; padding: 0; background: none; color: inherit; touch-action: manipulation; }
+.shelf-card button:hover { background: rgb(243 217 164 / 0.14); }
+.shelf-card button:focus-visible { outline-color: var(--lamp); }
+.shelf-card svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) {
+  .shelf-books li, .shelf-books button, .book { transition: none; }
+  .shelf-books li.round { animation: none; }
+}
+
 /* The Wall, on the home page: a moodboard on dotted paper, one named pile of pictures per collection */
 .wall {
   --line: clamp(2.5px, 0.28vw, 4px);
@@ -427,6 +477,8 @@ a:active { color: var(--reading); }
 .term a { cursor: url("/assets/cursors/lab-link.png") 8 0, pointer; cursor: image-set(url("/assets/cursors/lab-link.png") 1x, url("/assets/cursors/lab-link-2x.png") 2x) 8 0, pointer; }
 .rack { cursor: url("/assets/cursors/stall.png") 3 2, default; cursor: image-set(url("/assets/cursors/stall.png") 1x, url("/assets/cursors/stall-2x.png") 2x) 3 2, default; }
 .rack a { cursor: url("/assets/cursors/stall-link.png") 15 5, pointer; cursor: image-set(url("/assets/cursors/stall-link.png") 1x, url("/assets/cursors/stall-link-2x.png") 2x) 15 5, pointer; }
+.shelf { cursor: url("/assets/cursors/shelf.png") 3 2, default; cursor: image-set(url("/assets/cursors/shelf.png") 1x, url("/assets/cursors/shelf-2x.png") 2x) 3 2, default; }
+.shelf button { cursor: url("/assets/cursors/shelf-pull.png") 16 6, pointer; cursor: image-set(url("/assets/cursors/shelf-pull.png") 1x, url("/assets/cursors/shelf-pull-2x.png") 2x) 16 6, pointer; }
 .wall { cursor: url("/assets/cursors/wall.png") 2 30, default; cursor: image-set(url("/assets/cursors/wall.png") 1x, url("/assets/cursors/wall-2x.png") 2x) 2 30, default; }
 .wall .print { cursor: url("/assets/cursors/wall-open.png") 15 16, grab; cursor: image-set(url("/assets/cursors/wall-open.png") 1x, url("/assets/cursors/wall-open-2x.png") 2x) 15 16, grab; }
 .wall .print.held { cursor: url("/assets/cursors/wall-held.png") 15 18, grabbing; cursor: image-set(url("/assets/cursors/wall-held.png") 1x, url("/assets/cursors/wall-held-2x.png") 2x) 15 18, grabbing; }

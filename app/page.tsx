@@ -2,6 +2,7 @@ import { Footer } from "@/components/footer";
 // import { Player } from "@/components/player";
 import { Prompt } from "@/components/prompt";
 import { Rain } from "@/components/rain";
+import { Shelf } from "@/components/shelf";
 import { Wall } from "@/components/wall";
 import { essays } from "@/content/essays";
 import { tools } from "@/content/tools";
@@ -79,6 +80,11 @@ export default function Home() {
             <div className="counter" />
             <div className="kiosk-base"><img src="/assets/newsstand/cat.svg" width={330} height={300} alt="A black cat asleep on a stack of newspapers" loading="lazy" /></div>
           </div>
+        </section>
+
+        <section className="shelf" id="shelf">
+          <h2>The Shelf</h2>
+          <Shelf />
         </section>
 
         <section className="wall" id="wall">

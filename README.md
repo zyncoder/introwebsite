@@ -20,6 +20,10 @@ The page, the home page entry and the number in the title come from that list.
 
 Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it or type its command.
 
+## Add a book to The Shelf
+
+The books are in `content/shelf.ts`. Each needs a cover and a spine in `public/shelf/`. Draw the spine in `scripts/books.cjs`, save a picture of the cover next to it, and age both with `scripts/books.py`.
+
 ## Add to The Wall
 
 The moodboard is in `content/board.ts`. Put a picture in `public/wall/board/` and give it a place for wide screens and one for phones. Mark it `cut` if its background is gone.

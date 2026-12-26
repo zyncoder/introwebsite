@@ -412,10 +412,10 @@ a:active { color: var(--reading); }
   .shelf-books li.round { animation: none; }
 }
 
-/* The Cine, on the home page: ten tickets to a row, poster in front. Turning one over shows its stub */
+/* The Screening Room, on the home page: ten tickets to a row, poster in front. Turning one over shows its stub */
 .cine { --side: clamp(20px, 5vw, 96px); overflow: hidden; padding-block: clamp(44px, 5vw, 84px) clamp(28px, 3.4vw, 56px); background: #f2b632; color: #a8121a; }
 .cine-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--side); }
-.cine h2 { margin: 0; font: 400 clamp(56px, 8.4vw, 136px)/1 "Shrikhand", Georgia, serif; letter-spacing: -0.01em; }
+.cine h2 { margin: 0; font: 400 min(6.6vw, 124px)/1 "Shrikhand", Georgia, serif; letter-spacing: -0.01em; }
 .cine-arrows { display: flex; gap: 8px; }
 .cine-arrows button { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid; border-radius: 50%; padding: 0; background: none; color: inherit; }
 .cine-arrows button:hover { background: #a8121a; color: #f2b632; }
@@ -423,6 +423,10 @@ a:active { color: var(--reading); }
 .cine-arrows svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .tickets { display: grid; grid-template-columns: repeat(10, clamp(236px, 17.4vw, 320px)); gap: clamp(16px, 1.7vw, 32px); margin: 0; padding: clamp(24px, 2.8vw, 48px) var(--side) 28px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-color: #a8121a transparent; }
 .tickets li { container-type: inline-size; aspect-ratio: 0.52; scroll-snap-align: start; filter: drop-shadow(0 5px 7px rgb(84 44 0 / 0.4)); }
+@media (max-width: 699px) {
+  .cine h2 { font-size: 11.4vw; }
+  .cine-arrows { display: none; }
+}
 .cine-more { display: block; margin: 20px auto 8px; border: 3px solid #a8121a; border-radius: 99px; padding: 12px 28px; background: none; color: #a8121a; font: 700 20px/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; }
 .cine-more:hover { background: #a8121a; color: #f2b632; }
 .cine-more:focus-visible { outline-color: #a8121a; }

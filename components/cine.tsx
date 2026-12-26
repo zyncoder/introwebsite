@@ -13,7 +13,7 @@ export function Cine() {
   return (
     <>
       <div className="cine-head">
-        <h2>The Cine</h2>
+        <h2>The Screening Room</h2>
         <div className="cine-arrows">
           <button type="button" aria-label="Earlier films" onClick={() => scroll(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg></button>
           <button type="button" aria-label="Later films" onClick={() => scroll(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg></button>
@@ -25,7 +25,7 @@ export function Cine() {
             <button type="button" className="ticket" aria-pressed={turned === id} onClick={() => setTurned(turned === id ? null : id)}>
               <span className="ticket-front"><img src={`/cine/${id}.webp`} width={624} height={1200} alt="" loading="lazy" draggable={false} /></span>
               <span className="ticket-back">
-                <span className="ticket-top"><span>The Cine 2026</span><span>No. {i + 1}</span></span>
+                <span className="ticket-top"><span>The Screening Room 2026</span><span>No. {i + 1}</span></span>
                 <span className="ticket-box">
                   <span className="ticket-name">
                     <span className="ticket-year">({year})</span>

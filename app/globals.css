@@ -1,5 +1,22 @@
 /* Hallmark · v2.0.0 · scope: writing list and essay page, in the site's own system */
 @font-face {
+  font-family: "Shrikhand";
+  src: url("/assets/fonts/shrikhand/shrikhand-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/assets/fonts/barlow-condensed/barlow-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/assets/fonts/barlow-condensed/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
   font-family: "Young Serif";
   src: url("/assets/fonts/young-serif/young-serif-latin-400-normal.woff2") format("woff2");
   font-display: swap;
@@ -395,6 +412,45 @@ a:active { color: var(--reading); }
   .shelf-books li.round { animation: none; }
 }
 
+/* The Cine, on the home page: ten tickets to a row, poster in front. Turning one over shows its stub */
+.cine { --side: clamp(20px, 5vw, 96px); overflow: hidden; padding-block: clamp(44px, 5vw, 84px) clamp(28px, 3.4vw, 56px); background: #f2b632; color: #a8121a; }
+.cine-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--side); }
+.cine h2 { margin: 0; font: 400 clamp(56px, 8.4vw, 136px)/1 "Shrikhand", Georgia, serif; letter-spacing: -0.01em; }
+.cine-arrows { display: flex; gap: 8px; }
+.cine-arrows button { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid; border-radius: 50%; padding: 0; background: none; color: inherit; }
+.cine-arrows button:hover { background: #a8121a; color: #f2b632; }
+.cine-arrows button:focus-visible { outline-color: #a8121a; }
+.cine-arrows svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tickets { display: grid; grid-template-columns: repeat(10, clamp(236px, 17.4vw, 320px)); gap: clamp(16px, 1.7vw, 32px); margin: 0; padding: clamp(24px, 2.8vw, 48px) var(--side) 28px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-color: #a8121a transparent; }
+.tickets li { container-type: inline-size; aspect-ratio: 0.52; scroll-snap-align: start; filter: drop-shadow(0 5px 7px rgb(84 44 0 / 0.4)); }
+.ticket { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; background: none; color: var(--ticket-ink); text-align: left; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.ticket:focus-visible { outline: 3px solid #a8121a; outline-offset: 5px; }
+/* Both sides are bitten along the top and bottom, corners included */
+.ticket-front, .ticket-back { --bite: radial-gradient(circle at 50% 0, transparent 3.1cqi, #000 3.3cqi); --bite-below: radial-gradient(circle at 50% 100%, transparent 3.1cqi, #000 3.3cqi); position: absolute; inset: 0; backface-visibility: hidden; mask: var(--bite) -6.25cqi 0 / 12.5cqi 50.5% repeat-x, var(--bite-below) -6.25cqi 100% / 12.5cqi 50.5% repeat-x; }
+.ticket-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ticket-back { display: flex; flex-direction: column; gap: 3cqi; padding: 10cqi 6.5cqi; background: var(--paper); transform: rotateY(180deg); font: 500 5.6cqi/1.25 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.ticket b { font-weight: 700; }
+.ticket-top { display: flex; justify-content: space-between; font-weight: 700; }
+.ticket-box { flex: 1; display: flex; flex-direction: column; border: 1.5px solid; }
+.ticket-name { flex: 1; position: relative; display: grid; align-content: center; justify-items: center; gap: 2cqi; padding: 9cqi 3cqi 4cqi; text-align: center; }
+.ticket-year { position: absolute; top: 2.4cqi; right: 3.4cqi; }
+.ticket-title { font: 400 var(--size)/1 var(--title), Georgia, serif; color: var(--accent); text-wrap: balance; }
+.ticket-original { font: 400 11cqi/1.3 var(--title), serif; }
+.ticket-facts { display: grid; grid-template-columns: auto 1fr; gap: 1.6cqi 3.4cqi; padding: 4cqi 3.4cqi; border-top: 1.5px solid; }
+.ticket-stub { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid; text-align: center; }
+.ticket-stub > span { padding: 3cqi 1cqi 4cqi; }
+.ticket-stub > span + span { border-left: 3px dotted; }
+.ticket-stub b { display: block; margin-bottom: 1cqi; }
+.ticket:focus-visible { transform: perspective(1100px) rotateY(180deg); }
+@media (hover: hover) {
+  .tickets li:hover .ticket { transform: perspective(1100px) rotateY(180deg); }
+}
+@media (hover: none) {
+  .ticket[aria-pressed="false"] { transform: none; }
+  .ticket[aria-pressed="true"] { transform: perspective(1100px) rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) { .ticket { transition: none; } }
+
 /* The Wall, on the home page: a moodboard on dotted paper, one named pile of pictures per collection */
 .wall {
   --line: clamp(2.5px, 0.28vw, 4px);
@@ -479,6 +535,8 @@ a:active { color: var(--reading); }
 .rack a { cursor: url("/assets/cursors/stall-link.png") 15 5, pointer; cursor: image-set(url("/assets/cursors/stall-link.png") 1x, url("/assets/cursors/stall-link-2x.png") 2x) 15 5, pointer; }
 .shelf { cursor: url("/assets/cursors/shelf.png") 3 2, default; cursor: image-set(url("/assets/cursors/shelf.png") 1x, url("/assets/cursors/shelf-2x.png") 2x) 3 2, default; }
 .shelf button { cursor: url("/assets/cursors/shelf-pull.png") 16 6, pointer; cursor: image-set(url("/assets/cursors/shelf-pull.png") 1x, url("/assets/cursors/shelf-pull-2x.png") 2x) 16 6, pointer; }
+.cine { cursor: url("/assets/cursors/cine.png") 2 2, default; cursor: image-set(url("/assets/cursors/cine.png") 1x, url("/assets/cursors/cine-2x.png") 2x) 2 2, default; }
+.cine button { cursor: url("/assets/cursors/cine-turn.png") 16 16, pointer; cursor: image-set(url("/assets/cursors/cine-turn.png") 1x, url("/assets/cursors/cine-turn-2x.png") 2x) 16 16, pointer; }
 .wall { cursor: url("/assets/cursors/wall.png") 2 30, default; cursor: image-set(url("/assets/cursors/wall.png") 1x, url("/assets/cursors/wall-2x.png") 2x) 2 30, default; }
 .wall .print { cursor: url("/assets/cursors/wall-open.png") 15 16, grab; cursor: image-set(url("/assets/cursors/wall-open.png") 1x, url("/assets/cursors/wall-open-2x.png") 2x) 15 16, grab; }
 .wall .print.held { cursor: url("/assets/cursors/wall-held.png") 15 18, grabbing; cursor: image-set(url("/assets/cursors/wall-held.png") 1x, url("/assets/cursors/wall-held-2x.png") 2x) 15 18, grabbing; }

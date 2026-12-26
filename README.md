@@ -24,6 +24,10 @@ Add it to `content/tools.ts` with a small ASCII preview. Visitors can click it o
 
 The books are in `content/shelf.ts`. Each needs a cover and a spine in `public/shelf/`. Draw the spine in `scripts/books.cjs`, save a picture of the cover next to it, and age both with `scripts/books.py`.
 
+## Add a film to The Cine
+
+Add it to `content/films.json`, with the ticket's colours, a title font like the poster's, and how much of each side of the poster to trim. Then run `python3 scripts/tickets.py <posters folder> <fonts folder>`. `size` is the size of the title on the back.
+
 ## Add to The Wall
 
 The moodboard is in `content/board.ts`. Put a picture in `public/wall/board/` and give it a place for wide screens and one for phones. Mark it `cut` if its background is gone.

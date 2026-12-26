@@ -1,3 +1,5 @@
+import "./cine.css";
+import { Cine } from "@/components/cine";
 import { Footer } from "@/components/footer";
 // import { Player } from "@/components/player";
 import { Prompt } from "@/components/prompt";
@@ -85,6 +87,10 @@ export default function Home() {
         <section className="shelf" id="shelf">
           <h2>The Shelf</h2>
           <Shelf />
+        </section>
+
+        <section className="cine" id="cine">
+          <Cine />
         </section>
 
         <section className="wall" id="wall">

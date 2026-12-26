@@ -63,6 +63,3 @@ export const collections: Collection[] = [
     ],
   },
 ];
-
-/** Colours taken from the moodboard. */
-export const colours = ["#0f1d3f", "#206438", "#ccd487", "#a3020a", "#cd0468"];

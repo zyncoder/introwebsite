@@ -361,7 +361,7 @@ a:active { color: var(--reading); }
 .collection h3 { display: flex; align-items: center; gap: 0.3em; font-size: clamp(46px, 4.6cqi, 68px); rotate: -1.2deg; transform-origin: 0 100%; }
 .collection svg { width: 1.45em; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 /* The words sit on plain paper, so no dots run through them */
-.collection p, .swatches code { width: fit-content; background: var(--board); font-family: var(--font-body); }
+.collection p { width: fit-content; background: var(--board); font-family: var(--font-body); }
 .collection p { margin: 2px 0 0; font-size: 18px; }
 .prints { position: relative; margin: 20px 0 0; padding: 0; list-style: none; }
 .prints li { position: absolute; }
@@ -378,20 +378,13 @@ a:active { color: var(--reading); }
 .pieces li { --tilt: var(--nt); position: absolute; left: calc(var(--nx) * 1%); top: calc(var(--ny) / var(--narrow-tall) * 100%); width: calc(var(--nw) * 1%); }
 .print.cut img { box-shadow: none; filter: drop-shadow(0 1px 1px rgb(23 21 15 / 0.35)) drop-shadow(2px 5px 6px rgb(23 21 15 / 0.2)); }
 .print.cut.held img { box-shadow: none; filter: drop-shadow(8px 16px 14px rgb(23 21 15 / 0.3)); }
-.swatches { display: flex; margin: 16px 0 0; padding: 0; list-style: none; }
-.swatches li { flex: 1; min-width: 0; }
-.swatches span { display: block; aspect-ratio: 1; margin: 0 -6%; }
-.swatches li:nth-child(even) span { translate: 0 8%; rotate: 2deg; }
-.swatches code { display: block; margin: 14px auto 0; font-size: clamp(11.5px, 1.2cqi, 16px); }
 @media (min-width: 768px) {
   .board { grid-template-columns: 53fr 47fr; align-items: start; gap: 3.5cqi 6cqi; }
-  .wall-title { align-self: center; }
+  .wall-title { grid-column: 1 / -1; }
   .pieces { grid-column: 1 / -1; margin-bottom: 4cqi; aspect-ratio: 100 / var(--wide-tall); }
   .pieces li { --tilt: var(--wt); left: calc(var(--wx) * 1%); top: calc(var(--wy) / var(--wide-tall) * 100%); width: calc(var(--ww) * 1%); }
-  .colours { grid-area: 1 / 2; width: 88%; }
-  .swatches span { aspect-ratio: 1.25; }
   /* Every other pile hangs a little lower */
-  .collection:nth-child(odd):not(.colours) { margin-top: 2cqi; }
+  .collection:nth-child(even) { margin-top: 2cqi; }
 }
 @media (prefers-reduced-motion: reduce) {
   .print, .print img { transition: none; }

@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
-import { torn } from "@/components/shapes";
 import { pieces, tall as boardTall } from "@/content/board";
-import { collections, colours } from "@/content/wall";
+import { collections } from "@/content/wall";
 
 const file = (folder: string, id: number) => `/wall/${folder}/${id}.webp`;
 
@@ -111,18 +110,6 @@ export function Wall() {
             </li>
           ))}
         </ul>
-        <section className="collection colours">
-          <h3>Colours</h3>
-          <p>picked from the board</p>
-          <ul className="swatches">
-            {colours.map((colour, i) => (
-              <li key={colour}>
-                <span style={{ background: colour, clipPath: torn(0.86, i + 3) }} />
-                <code>{colour}</code>
-              </li>
-            ))}
-          </ul>
-        </section>
         {collections.map(({ title, folder, note, doodle, covers, tall, picks }, collection) => (
           <section className="collection" key={title}>
             <h3>

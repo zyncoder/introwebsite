@@ -18,6 +18,7 @@ export const books: Book[] = [
   { id: "aranyak", title: "Aranyak", author: "Bibhutibhushan Bandyopadhyay", year: 1939, cover: 542, spine: 100 },
   { id: "doomsday-clock", title: "Doomsday Clock", author: "Geoff Johns and Gary Frank", year: 2019, cover: 580, spine: 108 },
   { id: "chiriyakhana", title: "Chiriyakhana", author: "Sharadindu Bandyopadhyay", year: 1953, cover: 560, spine: 74 },
+  { id: "fear-and-loathing", title: "Fear and Loathing in Las Vegas", author: "Hunter S. Thompson", year: 1971, cover: 590, spine: 72 },
   { id: "siddhartha", title: "Siddhartha", author: "Hermann Hesse, translated by Hilda Rosner", year: 1922, cover: 625, spine: 62 },
   { id: "himalayan-yogi", title: "The Incredible Life of a Himalayan Yogi", author: "Shuddhaanandaa Brahmachari", year: 2014, cover: 583, spine: 92 },
   { id: "chander-pahar", title: "Chander Pahar", author: "Bibhutibhushan Bandyopadhyay", year: 1937, cover: 600, spine: 78 },

@@ -11,6 +11,7 @@ const faces = {
   Caslon: ["libre-caslon-display", "latin", 400],
   Black: ["archivo-black", "latin", 400],
   Shoulders: ["big-shoulders-display", "latin", 800],
+  Rock: ["rock-salt", "latin", 400],
   Deva: ["rozha-one", "devanagari", 400],
   Rozha: ["rozha-one", "latin", 400],
   Bangla: ["atma", "bengali", 700],
@@ -44,6 +45,7 @@ const spines = {
     ${down(100, 40, 84, "Bangla", "#1d1c20", "আরণ্যক")}${down(100, 330, 29, "Bangla", "#3f9a26", "বিভূতিভূষণ", 'textLength="190" lengthAdjust="spacingAndGlyphs"')}`],
   "doomsday-clock": [108, "#0d0d0f", `<circle cx="54" cy="66" r="34" fill="#fff"/><text x="54" y="80" font-size="40" font-family="Black" fill="#0d0d0f" text-anchor="middle">DC</text>${down(108, 122, 104, "Shoulders", "#ffe11a", "DOOMSDAY CLOCK", 'textLength="600" lengthAdjust="spacingAndGlyphs"')}
     <circle cx="54" cy="826" r="38" fill="#ffe11a"/><path d="M54 826V796M54 826L36 808" stroke="#0d0d0f" stroke-width="7" stroke-linecap="round"/><path d="M70 792L78 806 70 818Z" fill="#c4161c"/>`],
+  "fear-and-loathing": [72, "#f8ee4e", `${down(72, 40, 34, "Rock", "#17150f", "Fear and Loathing in Las Vegas", 'textLength="630" lengthAdjust="spacingAndGlyphs"')}<rect y="700" width="72" height="200" fill="#c8242b"/>${down(72, 724, 40, "Shoulders", "#f8ee4e", "THOMPSON", 'textLength="152"')}`],
   "siddhartha": [62, "#8f1f17", `<path d="M0 0H62V250C44 220 20 280 0 240Z" fill="#9db3a6"/><circle cx="42" cy="46" r="13" fill="#ee7d2d"/><g transform="translate(31 158)">${[-64, -32, 0, 32, 64].map((a, i) => `<path transform="rotate(${a})" d="M0 14C-16 -8 -12 -34 0 -50 12 -34 16 -8 0 14Z" fill="${i % 2 ? "#e9a3b4" : "#c9587c"}"/>`).join("")}</g>${down(62, 268, 50, "Black", "#fff", "Siddhartha")}${down(62, 868, 28, "Black", "#f2b48c", "Hesse", 'text-anchor="end"')}`],
   "himalayan-yogi": [92, "#f1e4d6", `<path d="M0 730L22 690 40 716 64 672 92 712V900H0Z" fill="#c79a7c"/><path d="M0 800L30 756 56 790 92 748V900H0Z" fill="#7d4630"/>${text(46, 78, 60, "Deva", "#b5481f", "ॐ", mid)}<g transform="translate(56 118) rotate(90)">${text(0, 0, 32, "Caslon", "#6d3522", "The Incredible Life of")}${text(0, 38, 44, "Caslon", "#6d3522", "a Himalayan Yogi")}</g>`],
   "chander-pahar": [78, "#93dd8a", `${range(16, (i) => `<path transform="translate(${(i * 37) % 78} ${20 + i * 11}) rotate(${(i * 67) % 360})" d="M0 0C8 -14 30 -14 42 0 30 12 10 12 0 0Z" fill="#14211a"/>`)}${down(78, 236, 72, "Bangla", "#14211a", "চাঁদের পাহাড়")}<circle cx="48" cy="712" r="22" fill="#14211a"/><path d="M0 800L24 742 40 776 58 730 78 780V900H0Z" fill="#14211a"/>${down(78, 884, 24, "Bangla", "#93dd8a", "বিভূতি", 'text-anchor="end"')}`],

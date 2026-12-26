@@ -35,6 +35,7 @@ export default function Home() {
           <Rain />
           <div className="container">
             <h2><span>The Lab</span></h2>
+            <p className="term-about"><span>Tools I build</span></p>
             <ul className="tools">
               {tools.map(({ command, name, href, line, art }) => (
                 <li className="tool" key={command}>
@@ -61,7 +62,10 @@ export default function Home() {
             <svg className="kiosk-side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 0L100 5V95L0 100Z" />
             </svg>
-            <div className="sign"><h2 className="rack-title">Marginalia</h2></div>
+            <div className="sign">
+              <h2 className="rack-title">Marginalia</h2>
+              <p>Essays and notes in the margins</p>
+            </div>
             <div className="awning">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3.2 0H96.8L100 100H0Z" /></svg>
             </div>

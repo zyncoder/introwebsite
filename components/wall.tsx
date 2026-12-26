@@ -91,7 +91,10 @@ export function Wall() {
   return (
     <>
       <div className="board" ref={board}>
-        <h2 className="wall-title">The Wall</h2>
+        <div className="wall-head">
+          <h2 className="wall-title">The Wall</h2>
+          <p>Things I can’t stop looking at</p>
+        </div>
         <ul className="pieces" style={{ "--wide-tall": boardTall.wide, "--narrow-tall": boardTall.narrow } as CSSProperties}>
           {pieces.map(({ name, alt, width, height, cut, moves, wide, narrow }) => (
             <li

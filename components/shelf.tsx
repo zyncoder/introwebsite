@@ -76,6 +76,7 @@ export function Shelf() {
           );
         })}
       </ol>
+      <p className="shelf-plate"><span>Books I’d hand to a friend</span></p>
       <div className="shelf-card">
         <button type="button" aria-label="Previous book" onClick={() => turn(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7" /></svg></button>
         <div aria-live="polite">

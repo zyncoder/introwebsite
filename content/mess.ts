@@ -54,6 +54,11 @@ const fried = (temp: number, minutes: number, timer: string, look: string): Step
   { text: `Air fry at ${temp}°C. Shake or turn halfway. ${look}`, minutes, timer },
 ];
 
+const bhindi: Step[] = [
+  { text: "Wash the bhindi and dry it completely before cutting, or it turns sticky. Toss it with the oil and spices. Keep the salt for the end." },
+  { text: "Air fry at 190°C in a loose layer. Shake every 4 minutes. Salt it when it comes out.", minutes: 12, timer: "Bhindi" },
+];
+
 export const week: Day[] = [
   {
     day: "Monday",
@@ -119,14 +124,11 @@ export const week: Day[] = [
       ],
     },
     sabzi: {
-      name: "Charred cabbage",
-      kcal: 60,
-      protein: 2,
-      ingredients: [g("Cabbage", 300, veg, "2 cm thick wedges, core on"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Red chilli powder", 0.25), tsp("Salt", 0.5)],
-      steps: [
-        { text: "Mix the oil, spices and salt and brush it on both sides of the wedges. The core holds the leaves together so they don't fly about." },
-        { text: "Air fry at 180°C. Turn halfway. The edges should be dark and the core tender.", minutes: 13, timer: "Cabbage" },
-      ],
+      name: "Masala bhindi",
+      kcal: 72,
+      protein: 3,
+      ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Jeera powder", 0.5), tsp("Garam masala", 0.25), tsp("Salt", 0.5)],
+      steps: bhindi,
     },
   },
   {
@@ -156,11 +158,14 @@ export const week: Day[] = [
       ],
     },
     sabzi: {
-      name: "Tandoori gobi",
-      kcal: 60,
-      protein: 3,
-      ingredients: [g("Cauliflower", 300, veg, "small florets, dried well"), tsp("Oil", 1), tsp("Kashmiri chilli powder", 0.5), tsp("Dhania powder", 1), tsp("Haldi", 0.25), tsp("Salt", 0.5)],
-      steps: fried(190, 13, "Gobi", "A knife should go in easily and the tips should be brown."),
+      name: "Tandoori broccoli",
+      kcal: 74,
+      protein: 4,
+      ingredients: [g("Broccoli", 300, veg, "small florets"), tsp("Oil", 1), tsp("Kashmiri chilli powder", 0.5), tsp("Dhania powder", 1), tsp("Salt", 0.5)],
+      steps: [
+        { text: "Toss the broccoli with the oil, spices, salt and 1 tbsp water, which stops the tips burning." },
+        { text: "Air fry at 180°C. Shake halfway. The stems should be tender and the tips brown.", minutes: 8, timer: "Broccoli" },
+      ],
     },
   },
   {
@@ -196,10 +201,7 @@ export const week: Day[] = [
       kcal: 72,
       protein: 3,
       ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Dhania powder", 1), tsp("Red chilli powder", 0.25), tsp("Salt", 0.5)],
-      steps: [
-        { text: "Wash the bhindi and dry it completely before cutting, or it turns sticky. Toss it with the oil and spices. Keep the salt for the end." },
-        { text: "Air fry at 190°C in a loose layer. Shake every 4 minutes. Salt it when it comes out.", minutes: 12, timer: "Bhindi" },
-      ],
+      steps: bhindi,
     },
   },
   {
@@ -303,11 +305,11 @@ export const week: Day[] = [
       ],
     },
     sabzi: {
-      name: "Crisp beans and gobi",
-      kcal: 65,
+      name: "Pepper bhindi",
+      kcal: 72,
       protein: 3,
-      ingredients: [g("Beans", 150, veg, "halved"), g("Cauliflower", 150, veg, "small florets"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Haldi", 0.25), tsp("Salt", 0.5)],
-      steps: fried(190, 12, "Beans and gobi", "The gobi should be tender and brown at the tips."),
+      ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Black pepper", 0.5), tsp("Salt", 0.5)],
+      steps: bhindi,
     },
   },
 ];
@@ -334,7 +336,7 @@ export const shops: Shop[] = [meat, veg, dairy, dry];
 
 export const shopNotes: Record<Shop, string> = {
   "Meat and eggs": "Raw chicken keeps 1 to 2 days in the fridge. Buy it in two trips, or freeze it in day-sized bags and thaw them overnight in the fridge.",
-  "Vegetables and fruit": "Buy the palak on Thursday so it is fresh for Friday.",
+  "Vegetables and fruit": "Buy the bhindi and broccoli in two trips, like the chicken. Buy the palak on Thursday so it is fresh for Friday.",
   "Dairy and frozen": "",
   "Dry goods": "",
 };

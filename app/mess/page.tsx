@@ -9,6 +9,8 @@ const description = "A week of home cooking, one pot a day: recipes, timers and 
 export const metadata: Metadata = {
   title: `${title}, by Rajeev Roy`,
   description,
+  // Reached only by its address: nothing on the site links here, and search engines are asked to leave it out
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: "Rajeev Roy",

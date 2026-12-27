@@ -34,10 +34,6 @@ The moodboard is in `content/board.ts`. Put a picture in `public/wall/board/` an
 
 The archives below it are in `content/wall.ts`. Put covers in `public/wall/<folder>/`, with small copies in `thumbs/`, and list them in `content/covers.ts`. Then add the archive and choose the few that show on the page. Opening one shows them all.
 
-## Change a recipe in The Mess
-
-The week at `/mess/` is in `content/mess.ts`. Calories and protein are for one meal, half the pot. The shopping list adds itself up from the ingredients.
-
 ## Change the song on loop
 
 Edit `content/song.ts`: the title, the artist and the id from the YouTube link. Put a square picture for the disc in `public/assets/song/`.

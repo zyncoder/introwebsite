@@ -193,6 +193,7 @@ export function Mess() {
 
   return (
     <>
+      <p className="mess-jump"><a href="#grocery">Weekly grocery list</a></p>
       <nav className="mess-week" aria-label="Day">
         {week.map((d, i) => (
           <button type="button" key={d.short} aria-pressed={open === i} aria-label={`${d.day}${today === i ? ", today" : ""}: ${d.pot.name}`} onClick={() => choose(i)}>
@@ -245,9 +246,9 @@ export function Mess() {
         )}
       </article>
 
-      <section className="mess-floor" id="shopping">
+      <section className="mess-floor" id="grocery">
         <div className="mess-bill">
-          <h2>Shopping list</h2>
+          <h2>Weekly grocery list</h2>
           <p>One person, Monday to Sunday. Tick things off as you buy them.</p>
           {shops.map((shop) => (
             <section key={shop}>
@@ -267,7 +268,7 @@ export function Mess() {
             </section>
           ))}
           <section>
-            <h3>Check the shelf</h3>
+            <h3>Check you have these at home</h3>
             <p className="mess-note">{pantry.join(", ")}.</p>
           </section>
           <div className="mess-actions">

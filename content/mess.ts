@@ -21,6 +21,7 @@ export type Dish = {
 export type Day = {
   day: string;
   short: string;
+  veg?: true; // No meat and no eggs all day, breakfast included
   time: string;
   gear: string;
   ahead: string;
@@ -100,27 +101,28 @@ export const week: Day[] = [
   {
     day: "Tuesday",
     short: "Tue",
-    time: "50 min",
-    gear: "Air fryer, cooker",
+    veg: true,
+    time: "45 min",
+    gear: "Air fryer, pan",
     ahead: "Nothing",
     pot: {
-      name: "Grilled chicken with dal",
-      kcal: 313,
-      protein: 32,
+      name: "Paneer and soya tikka masala",
+      kcal: 342,
+      protein: 26,
       ingredients: [
-        chicken(350), g("Masoor dal", 50), g("Onion", 75, "finely chopped"), g("Tomato", 100, "chopped"), pc("Green chilli", 1, "slit"),
-        paste(1), tsp("Oil", 2), tsp("Jeera", 1), tsp("Haldi", 0.5), tsp("Red chilli powder", 1), tsp("Dhania powder", 1), tsp("Garam masala", 0.5), tsp("Salt", 1),
+        g("Paneer", 120, "2 cm cubes"), g("Soya chunks", 50, "weighed dry"), g("Curd", 50, "thick"), g("Onion", 75, "finely chopped"), g("Tomato", 150, "grated or finely chopped"),
+        pc("Green chilli", 1, "slit"), paste(1), tsp("Oil", 1.5), tsp("Jeera", 0.5), tsp("Haldi", 0.5), tsp("Kashmiri chilli powder", 2), tsp("Dhania powder", 2),
+        tsp("Garam masala", 1), tsp("Kasuri methi", 1, "crushed"), tsp("Salt", 1),
       ],
       steps: [
-        { text: "Pat the chicken dry and make two deep cuts in each big piece. Rub in half each of the ginger garlic paste, haldi, chilli powder and salt.", minutes: 15, timer: "Marinade" },
-        heat,
-        { text: "Cook at 180°C. Start the dal while it cooks.", minutes: 12, timer: "Grill, first side" },
-        { text: "Heat 1 tsp oil in the cooker. Add the jeera, then the onion, and cook until golden.", minutes: 5, timer: "Onion" },
-        { text: "Add the rest of the ginger garlic paste, the green chilli, tomato, dhania powder and the rest of the haldi, chilli powder and salt. Cook until soft.", minutes: 4, timer: "Cook the tomato" },
-        { text: "Rinse the dal and add it with 250 ml water. Close the lid, cook on medium for 2 whistles, switch off and let the pressure drop by itself.", minutes: 8, timer: "Let the pressure drop" },
-        secondSide,
-        { text: done },
-        { text: "Open the cooker, beat the dal smooth and add the garam masala. Boil it down until thick enough to scoop, then add the chicken and its juices.", minutes: 3, timer: "Thicken the dal" },
+        { text: "Pour boiling water over the soya chunks. Drain, rinse and squeeze them hard, twice. They must be dry to crisp up.", minutes: 10, timer: "Soak the soya" },
+        { text: "Mix the curd with ½ tsp oil and half each of the ginger garlic paste, haldi, chilli powder, garam masala and salt. Coat the soya first, then fold in the paneer gently.", minutes: 10, timer: "Marinade" },
+        { text: "Air fry the soya alone at 180°C in one layer.", minutes: 5, timer: "Soya" },
+        { text: "Add the paneer and cook both until golden at the edges. Any longer and paneer turns rubbery.", minutes: 6, timer: "Paneer and soya" },
+        { text: "Meanwhile, heat 1 tsp oil in the pan. Add the jeera, then the onion, and cook until brown. If it sticks, add a splash of water.", minutes: 7, timer: "Brown the onion" },
+        { text: "Add the rest of the ginger garlic paste and the green chilli for 1 minute. Add the tomato, dhania powder and the rest of the haldi, chilli powder and salt. Cook until thick and jammy.", minutes: 6, timer: "Cook the tomato" },
+        { text: "Stir in 120 ml hot water, the rest of the garam masala and the kasuri methi. Simmer to a thick masala you can scoop with paratha.", minutes: 3, timer: "Simmer the masala" },
+        { text: "Fold in the paneer and soya.", minutes: 1, timer: "Coat" },
         split,
       ],
     },
@@ -243,27 +245,28 @@ export const week: Day[] = [
   {
     day: "Saturday",
     short: "Sat",
-    time: "50 min",
-    gear: "Air fryer, pan",
-    ahead: "Marinate on Friday night if you can",
+    veg: true,
+    time: "75 min",
+    gear: "Air fryer, cooker, pan",
+    ahead: "Soak the chole on Friday night",
     pot: {
-      name: "Andhra grilled chicken",
-      kcal: 311,
-      protein: 36,
+      name: "Chole with crisp soya",
+      kcal: 333,
+      protein: 24,
       ingredients: [
-        chicken(500), g("Onion", 150, "finely chopped"), g("Tomato", 100, "chopped"), pc("Curry leaves, sprig", 2), paste(1.5), tsp("Oil", 2),
-        { name: "Dry red chilli", qty: 3, unit: "" }, tsp("Mustard seeds", 0.5), tsp("Haldi", 0.5), tsp("Red chilli powder", 1.5), tsp("Dhania powder", 2), tsp("Black pepper", 1, "crushed"), tsp("Garam masala", 0.5), tsp("Salt", 1),
+        g("Kabuli chana", 80, "weighed dry"), g("Soya chunks", 60, "weighed dry"), g("Onion", 100, "finely chopped"), g("Tomato", 150, "grated or finely chopped"), pc("Green chilli", 1, "slit"),
+        paste(1), tsp("Oil", 2), tsp("Jeera", 0.5), tsp("Haldi", 0.5), tsp("Red chilli powder", 1), tsp("Dhania powder", 2), tsp("Black pepper", 0.25, "crushed"), tsp("Garam masala", 1), tsp("Kasuri methi", 1, "crushed"), tsp("Salt", 1),
       ],
       steps: [
-        { text: "Pat the chicken dry and make two deep cuts in each big piece. Rub in the haldi, pepper, and half each of the ginger garlic paste, chilli powder and salt. Leave it for 20 minutes, or overnight in the fridge.", minutes: 20, timer: "Marinade" },
-        heat,
-        firstSide,
-        { text: "Heat 1 tsp oil in the pan. Pop the mustard seeds, then add the dry chillies and curry leaves for 10 seconds. Add the onion and cook until deep brown, with a splash of water if it sticks.", minutes: 10, timer: "Brown the onion" },
-        secondSide,
-        { text: "Add the rest of the ginger garlic paste to the onion for 1 minute. Add the tomato, dhania powder and the rest of the chilli powder and salt. Cook until thick.", minutes: 5, timer: "Cook the tomato" },
-        { text: "Stir in 100 ml hot water and the garam masala and simmer to a thick masala.", minutes: 3, timer: "Simmer the masala" },
-        { text: done },
-        { text: "Add the chicken and its juices and turn the pieces until coated.", minutes: 2, timer: "Coat the chicken" },
+        { text: "The night before, cover the chana with plenty of water and soak it for at least 8 hours." },
+        { text: "Drain and rinse the chana. Put it in the cooker with 500 ml fresh water and half the salt. Bring to 1 whistle on high, then turn to low.", minutes: 25, timer: "Chole on low" },
+        { text: "Switch off and let the pressure drop by itself. The chana should crush easily between two fingers. If not, cook for 3 more whistles.", minutes: 15, timer: "Let the pressure drop" },
+        { text: "Meanwhile, pour boiling water over the soya chunks. Drain, rinse and squeeze them hard, twice.", minutes: 10, timer: "Soak the soya" },
+        { text: "Toss the soya with 1 tsp oil, the pepper, and half each of the ginger garlic paste and garam masala. Air fry at 180°C in one layer, shaking halfway, until crisp at the edges.", minutes: 10, timer: "Crisp the soya" },
+        { text: "Heat 1 tsp oil in the pan. Add the jeera, then the onion, and cook until deep brown.", minutes: 8, timer: "Brown the onion" },
+        { text: "Add the rest of the ginger garlic paste and the green chilli for 1 minute. Add the tomato, haldi, chilli powder, dhania powder and the rest of the salt. Cook until thick.", minutes: 6, timer: "Cook the tomato" },
+        { text: "Add the chana with its water. Crush a spoonful against the pan to thicken it, and simmer until you can scoop it.", minutes: 10, timer: "Simmer" },
+        { text: "Stir in the soya, kasuri methi and the rest of the garam masala.", minutes: 2, timer: "Coat the soya" },
         split,
       ],
     },
@@ -315,22 +318,27 @@ export const week: Day[] = [
   },
 ];
 
-/** The same every day. */
-export const breakfast = { time: "7:45 am", name: "3 whole eggs, 1 scoop whey in water", kcal: 340, protein: 43 };
+/** Paneer takes the place of the eggs on veg days. */
+export const breakfast = ({ veg }: Day) => ({
+  time: "7:45 am",
+  ...(veg ? { name: "75 g grilled paneer, 1 scoop whey in water", kcal: 340, protein: 38 } : { name: "3 whole eggs, 1 scoop whey in water", kcal: 340, protein: 43 }),
+});
 export const snack = { time: "5:00 pm", name: "200 g curd, 30 g roasted chana, 1 orange", kcal: 290, protein: 14 };
 export const paratha = { kcal: 250, protein: 7 };
 
-export const daily: Ingredient[] = [
-  pc("Eggs", 3), { name: "Whey, scoop", qty: 1, unit: "" }, g("Curd", 200), g("Roasted chana", 30), pc("Orange", 1), pc("Frozen Malabar paratha", 2),
-];
+const daily: Ingredient[] = [pc("Whey, scoop", 1), g("Curd", 200), g("Roasted chana", 30), pc("Orange", 1), pc("Frozen Malabar paratha", 2)];
+
+/** Everything eaten or cooked on a day. */
+const all = (d: Day) => [...d.pot.ingredients, ...d.sabzi.ingredients, ...daily, d.veg ? g("Paneer", 75) : pc("Eggs", 3)];
 
 export const basics = [
   ["Air fryer order", "Sabzi first, while the chicken marinates. Then the chicken. Parathas last. Keep the sabzi covered. It warms up again with the parathas."],
   ["Paratha", "Air fry straight from frozen at 180°C for 6 to 7 minutes, turning once. No oil or ghee. It already has enough. For a softer one, use a dry pan, 2 minutes a side."],
+  ["Breakfast on veg days", "Cut 75 g paneer into slabs, dust with pepper and salt, and air fry at 180°C for 5 minutes."],
   ["Eggs", "Boil 3 in the egg boiler while the air fryer runs: 10 minutes for firm yolks. Cool them in cold water so they peel cleanly."],
   ["Lunch box", "Chill the box and keep it in the office fridge, or carry it with an ice pack. Cooked food should not sit warm for more than 2 hours."],
   ["Dinner", "Reheat until it steams all the way through: anything with masala in the pan with a splash of water, dry chicken in the air fryer at 180°C for 6 minutes. Reheat it only once."],
-  ["Cleaning", "Wash the basket after the chicken and before the parathas. Old fat smokes, and raw marinade should not touch cooked food."],
+  ["Cleaning", "Wash the basket after the chicken and before the parathas. Old fat smokes, and raw marinade should not touch cooked food. Wash it well again the night before a veg day."],
 ];
 
 /** How each thing is bought. Recipe weights are after trimming, so `trim` adds back the stalks and peel.
@@ -348,7 +356,7 @@ const buying: Record<string, Buying> = {
   "Curry leaves, sprig": { when: "fresh", as: "1 small bunch" },
   "Curd": { when: "fresh", pack: 400, packs: "400 g" },
   "Paneer": { when: "fresh", pack: 200, packs: "200 g" },
-  "Eggs": { when: "week", pack: 12, packs: "box of 12" },
+  "Eggs": { when: "week", pack: 6, packs: "box of 6" },
   "Frozen Malabar paratha": { when: "week", pack: 5, packs: "pack of 5" },
   "Onion": { when: "week", trim: 1.1 },
   "Orange": { when: "week" },
@@ -359,7 +367,7 @@ const buying: Record<string, Buying> = {
   "Roasted chana": { when: "stock", pack: 500, packs: "500 g" },
   "Soya chunks": { when: "stock", pack: 1000, packs: "1 kg" },
   "Rajma": { when: "stock", pack: 500, packs: "500 g" },
-  "Masoor dal": { when: "stock", pack: 500, packs: "500 g" },
+  "Kabuli chana": { when: "stock", pack: 500, packs: "500 g" },
 };
 const shopNames: Record<string, string> = { "Garlic clove": "Garlic", "Curry leaves, sprig": "Curry leaves", "Coriander, small bunch": "Coriander", "Whey, scoop": "Whey" };
 
@@ -371,12 +379,12 @@ const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.
 /** What the given days need, in the order of the table above. */
 function needs(days: number[], when: Buying["when"], trip: string): Buy[] {
   return Object.entries(buying).filter(([, b]) => b.when === when).flatMap(([name, { trim = 1, pack, packs, as }]) => {
-    const perDay = days.map((i) => [...week[i].pot.ingredients, ...week[i].sabzi.ingredients].filter((x) => x.name === name).reduce((n, x) => n + x.qty, 0));
-    const everyDay = daily.find((x) => x.name === name)?.qty ?? 0;
-    const qty = perDay.reduce((n, x) => n + x, 0) + everyDay * days.length;
+    const perDay = days.map((i) => all(week[i]).filter((x) => x.name === name).reduce((n, x) => n + x.qty, 0));
+    const qty = perDay.reduce((n, x) => n + x, 0);
     if (!qty) return [];
-    const unit = [...daily, ...week.flatMap(({ pot, sabzi }) => [...pot.ingredients, ...sabzi.ingredients])].find((x) => x.name === name)!.unit;
+    const { unit } = week.flatMap(all).find((x) => x.name === name)!;
     const used = days.filter((_, i) => perDay[i]).map((i) => week[i].short);
+    const everyDay = daily.some((x) => x.name === name);
     let buy = as ?? amount({ qty: unit === "g" && trim > 1 ? Math.ceil((qty * trim) / 50) * 50 : qty, unit });
     let use = everyDay ? "Every day" : `For ${list(used)}`;
     if (when === "stock") {
@@ -387,7 +395,7 @@ function needs(days: number[], when: Buying["when"], trip: string): Buy[] {
       buy = `${Math.ceil(qty / pack)} × ${packs}`;
       use = `${use}. You use ${amount({ qty, unit })}`;
     }
-    if (name.startsWith("Chicken")) use = `Ask for separate bags: ${list(days.flatMap((day, i) => (perDay[i] ? [`${perDay[i]} g for ${week[day].short}`] : [])))}`;
+    if (name.startsWith("Chicken") && used.length > 1) use = `Ask for separate bags: ${list(days.flatMap((day, i) => (perDay[i] ? [`${perDay[i]} g for ${week[day].short}`] : [])))}`;
     return [{ id: `${trip}-${name}`, name: shopNames[name] ?? name, buy, use }];
   });
 }

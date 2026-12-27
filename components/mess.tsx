@@ -127,16 +127,17 @@ export function Mess() {
     setTimeout(() => setCopied(""), 2000);
   }
 
-  const { day, short, time, gear, ahead, pot, sabzi } = week[open];
+  const { day, short, veg, time, gear, ahead, pot, sabzi } = week[open];
+  const morning = breakfast(week[open]);
   const typed = Number(perParatha);
   const validParatha = typed >= 100 && typed <= 600;
   const eachParatha = validParatha ? typed : paratha.kcal;
   const mealKcal = pot.kcal + sabzi.kcal + eachParatha;
   const mealProtein = pot.protein + sabzi.protein + paratha.protein;
-  const kcal = breakfast.kcal + snack.kcal + 2 * mealKcal;
-  const protein = breakfast.protein + snack.protein + 2 * mealProtein;
+  const kcal = morning.kcal + snack.kcal + 2 * mealKcal;
+  const protein = morning.protein + snack.protein + 2 * mealProtein;
   const meal = `${pot.name}, ${sabzi.name.toLowerCase()}, 1 paratha`;
-  const meals = [breakfast, { time: "1:00 pm", name: meal, kcal: mealKcal, protein: mealProtein }, snack, { time: "8:45 pm", name: meal, kcal: mealKcal, protein: mealProtein }];
+  const meals = [morning, { time: "1:00 pm", name: meal, kcal: mealKcal, protein: mealProtein }, snack, { time: "8:45 pm", name: meal, kcal: mealKcal, protein: mealProtein }];
   const hasTicks = cooked.some((id) => id.startsWith(`${short}-`));
 
   const dish = (kind: "pot" | "sabzi", { name, ingredients, steps }: Dish) => (
@@ -193,17 +194,17 @@ export function Mess() {
       <p className="mess-jump"><a href="#grocery">Weekly grocery list</a></p>
       <nav className="mess-week" aria-label="Day">
         {week.map((d, i) => (
-          <button type="button" key={d.short} aria-pressed={open === i} aria-label={`${d.day}${today === i ? ", today" : ""}: ${d.pot.name}`} onClick={() => choose(i)}>
+          <button type="button" key={d.short} aria-pressed={open === i} aria-label={`${d.day}${today === i ? ", today" : ""}${d.veg ? ", veg day" : ""}: ${d.pot.name}`} onClick={() => choose(i)}>
             <span>{d.short}</span>
             <b>{dates[i] ?? "\u00a0"}</b>
-            <i>{today === i ? "Today" : "\u00a0"}</i>
+            <i>{today === i ? "Today" : d.veg ? "Veg" : "\u00a0"}</i>
           </button>
         ))}
       </nav>
 
       <article className="mess-leaf" data-sunday={open === 6 ? "" : undefined}>
         <header className="mess-top">
-          <p className="mess-day">{day}</p>
+          <p className="mess-day">{day}{veg && ", veg day"}</p>
           <h2>{pot.name}</h2>
           <p className="mess-with">with {sabzi.name.toLowerCase()} and Malabar paratha</p>
           <dl>

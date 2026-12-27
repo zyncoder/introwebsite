@@ -1,0 +1,132 @@
+/* The Mess: a kitchen wall in pista distemper, a tear-off date calendar on it, and a red oxide floor.
+   As on the real calendars, Sunday is the red one. */
+.mess {
+  --wall: #b4cdb8;
+  --leaf: #fcfbf5;
+  --leaf-ink: #15302b;
+  --leaf-soft: #4c625c;
+  --leaf-line: #15302b;
+  --red: #b81d18;
+  --floor: #7d2c20;
+  --side: clamp(12px, 4vw, 56px);
+  --gothic: "League Gothic", "Arial Narrow", sans-serif;
+  --narrow: "Barlow Condensed", "Arial Narrow", sans-serif;
+  background: var(--wall);
+  color: var(--leaf-ink);
+}
+.mess ::selection { background: var(--leaf-ink); color: var(--leaf); }
+.mess :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.mess button, .mess input { font: inherit; color: inherit; touch-action: manipulation; }
+.mess button { cursor: pointer; }
+.mess :is(h3, h4, dl, dd, ol) { margin: 0; padding: 0; }
+.mess ul { padding: 0; list-style: none; }
+
+.mess-head { max-width: 1160px; margin-inline: auto; padding: clamp(20px, 3vw, 40px) var(--side) clamp(20px, 3vw, 36px); }
+.mess-head a { display: inline-block; padding-block: 8px; color: inherit; }
+.mess-head a:hover { color: var(--red); }
+.mess-head h1 { margin: 12px 0 0; font: 400 clamp(76px, 15vw, 190px)/0.86 var(--gothic); text-transform: uppercase; }
+.mess-head p { margin-top: 12px; font-size: clamp(18px, 2vw, 24px); }
+
+/* Seven small leaves. They stay in reach while a recipe is read. */
+.mess-week { position: sticky; z-index: 3; top: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(4px, 1vw, 14px); max-width: 1160px; margin-inline: auto; padding: 10px var(--side); background: var(--wall); }
+.mess-week button { display: grid; justify-items: center; min-width: 0; border: 0; border-top: 5px solid var(--leaf-ink); border-radius: 0; padding: 5px 0 4px; background: var(--leaf); line-height: 1; }
+.mess-week span { font: 700 15px/1 var(--narrow); }
+.mess-week b { font: 400 clamp(30px, 4.6vw, 52px)/1 var(--gothic); }
+.mess-week i { font: 700 13px/1 var(--narrow); }
+.mess-week button:last-child { border-top-color: var(--red); color: var(--red); }
+.mess-week button:hover { background: #fff; }
+.mess-week button[aria-pressed="true"] { background: var(--leaf-ink); color: var(--leaf); }
+.mess-week button:last-child[aria-pressed="true"] { background: var(--red); color: var(--leaf); }
+
+/* The day's leaf, stapled into a tin strip */
+.mess-leaf { --day: var(--leaf-ink); position: relative; max-width: calc(1160px - 2 * var(--side)); margin: 14px auto 0; border-top: 22px solid var(--leaf-ink); padding: clamp(18px, 3.4vw, 48px); background: var(--leaf); }
+.mess-leaf[data-sunday] { --day: var(--red); border-top-color: var(--red); }
+.mess-leaf::before { content: ""; position: absolute; inset: -14px 0 auto; height: 6px; background: linear-gradient(90deg, transparent 22%, #d9ddd4 22% 27%, transparent 27% 73%, #d9ddd4 73% 78%, transparent 78%); }
+@media (max-width: 1159px) { .mess-leaf { margin-inline: var(--side); } }
+.mess-top { text-align: center; }
+.mess-day { color: var(--day); font: 700 clamp(22px, 3vw, 34px)/1 var(--narrow); }
+.mess-top h2 { margin: 8px 0 0; color: var(--day); font: 400 clamp(60px, 12vw, 148px)/0.9 var(--gothic); text-transform: uppercase; text-wrap: balance; }
+.mess-with { margin-top: 12px; color: var(--leaf-soft); text-wrap: balance; }
+/* The boxes where the calendar prints the sunrise and the tithi */
+.mess-top dl { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border: solid var(--leaf-line); border-width: 1.5px 0 0 1.5px; text-align: left; }
+.mess-top dl div { border: solid var(--leaf-line); border-width: 0 1.5px 1.5px 0; padding: 8px 12px 10px; }
+.mess-top .mess-ahead { grid-column: 1 / -1; }
+.mess dt { color: var(--leaf-soft); font: 500 17px/1.3 var(--narrow); }
+.mess-top dd { font: 700 22px/1.2 var(--narrow); }
+@media (min-width: 900px) {
+  .mess-top dl { grid-template-columns: auto auto auto auto 1.6fr; }
+  .mess-top .mess-ahead { grid-column: auto; }
+}
+
+.mess-leaf > section { margin-top: clamp(40px, 5vw, 68px); }
+.mess-leaf h3 { font: 400 clamp(38px, 5vw, 60px)/1 var(--gothic); text-transform: uppercase; text-wrap: balance; }
+.mess h4 { padding-bottom: 6px; font: 700 21px/1.2 var(--narrow); }
+.mess-makes { margin-top: 4px; color: var(--leaf-soft); }
+
+.mess-meals { margin-top: 14px; border-top: 1.5px solid; }
+.mess-meals li { display: grid; grid-template-columns: 76px 1fr; column-gap: 10px; border-bottom: 1.5px solid; padding: 10px 0; }
+.mess-meals b { font: 700 20px/1.35 var(--narrow); }
+.mess-meals em { grid-column: 2; color: var(--leaf-soft); font: 500 18px/1.3 var(--narrow); }
+@media (min-width: 900px) {
+  .mess-meals li { grid-template-columns: 110px 1fr auto; }
+  .mess-meals em { grid-column: 3; }
+}
+.mess-packet { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.mess-packet input { flex: none; width: 92px; height: 48px; border: 1.5px solid; border-radius: 0; padding: 0 10px; background: #fff; font: 700 22px/1 var(--narrow); }
+.mess-packet input[aria-invalid="true"] { border-color: var(--red); }
+.mess-error { min-height: 1.5em; color: var(--red); font-size: 16px; }
+
+.mess-method { display: grid; gap: 32px; margin-top: 22px; }
+.mess-method > div { min-width: 0; }
+@media (min-width: 900px) { .mess-method { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; } }
+
+/* Ticked rows. The whole row is the target. */
+.mess-ticks { border-top: 1.5px solid; }
+.mess-ticks li { border-bottom: 1px solid rgb(21 48 43 / 0.28); }
+.mess-ticks label { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; min-height: 48px; padding-block: 7px; cursor: pointer; line-height: 1.3; }
+.mess-ticks small { display: block; color: var(--leaf-soft); font-size: 15px; }
+.mess-ticks b { font: 700 20px/1.2 var(--narrow); white-space: nowrap; }
+.mess input[type="checkbox"] { appearance: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--leaf-ink); border-radius: 0; background: #fff; cursor: pointer; }
+.mess input[type="checkbox"]:checked { background: var(--leaf-ink); }
+.mess input[type="checkbox"]:checked::before { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--leaf); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.mess-ticks label:has(:checked) :is(span, b) { color: var(--leaf-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.mess-steps { list-style: none; border-top: 1.5px solid; }
+.mess-steps li { border-bottom: 1px solid rgb(21 48 43 / 0.28); padding: 14px 0; }
+.mess-steps label { display: grid; grid-template-columns: 24px 22px 1fr; gap: 12px; cursor: pointer; }
+.mess-steps input[type="checkbox"] { margin-top: 2px; }
+.mess-number { color: var(--day); font: 400 30px/0.95 var(--gothic); text-align: center; }
+.mess-steps label:has(:checked) span { color: var(--leaf-soft); }
+.mess-timer, .mess-actions button, .mess-clear { min-height: 46px; border: 1.5px solid var(--leaf-ink); border-radius: 0; padding: 8px 18px; background: none; }
+.mess-timer { margin: 12px 0 0 70px; font-variant-numeric: tabular-nums; }
+.mess-timer:hover, .mess-actions button:hover:not(:disabled), .mess-clear:hover, .mess-timer[data-on] { background: var(--leaf-ink); color: var(--leaf); }
+.mess-clear { margin-top: 32px; }
+
+.mess-basics dl { display: grid; gap: 22px 48px; margin-top: 18px; }
+.mess-basics dt { color: inherit; font-weight: 700; font-size: 21px; }
+@media (min-width: 900px) { .mess-basics dl { grid-template-columns: 1fr 1fr; } }
+
+/* The floor, with the grocer's bill lying on it */
+.mess-floor { margin-top: clamp(48px, 7vw, 96px); padding: clamp(36px, 6vw, 88px) var(--side); background: var(--floor); }
+.mess-bill { max-width: 620px; margin-inline: auto; padding: clamp(22px, 4vw, 44px) clamp(16px, 4vw, 44px); background: var(--leaf); }
+.mess-bill h2 { margin: 0 0 8px; font: 400 clamp(52px, 8vw, 84px)/0.95 var(--gothic); text-transform: uppercase; }
+.mess-bill section { margin-top: 32px; }
+.mess-bill h3 { padding-bottom: 6px; font: 700 24px/1.2 var(--narrow); }
+.mess-note { padding-bottom: 12px; color: var(--leaf-soft); font-size: 16px; }
+.mess-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.mess-actions button:disabled { opacity: 0.45; cursor: default; }
+
+/* Timers follow you around the page */
+.mess-dock { position: fixed; z-index: 5; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; max-width: 420px; max-height: 40svh; margin-left: auto; overflow: auto; border: 2px solid var(--leaf); background: var(--leaf-ink); color: var(--leaf); }
+.mess-dock div { display: grid; grid-template-columns: 1fr auto 48px; gap: 10px; align-items: center; min-height: 52px; padding-left: 16px; }
+.mess-dock div + div { border-top: 1px solid rgb(252 251 245 / 0.3); }
+.mess-dock b { font: 400 34px/1 var(--gothic); font-variant-numeric: tabular-nums; }
+.mess-dock button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; padding: 0; background: none; }
+.mess-dock :focus-visible { outline-color: var(--leaf); outline-offset: -4px; }
+.mess-dock svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.mess-dock [data-done] { background: var(--red); }
+
+@media print {
+  .mess-head a, .mess-week, .mess-timer, .mess-dock, .mess-packet, .mess-actions, .mess-clear, .mess ~ .footer { display: none; }
+  .mess, .mess-floor { background: none; }
+}

@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { Mess } from "@/components/mess";
 
 const title = "The Mess";
-const description = "A week of home cooking, one pot a day: recipes, timers and a shopping list.";
+const description = "A week of home cooking, mostly in the air fryer: recipes, timers and a grocery list.";
 
 export const metadata: Metadata = {
   title: `${title}, by Rajeev Roy`,
@@ -30,7 +30,7 @@ export default function MessPage() {
         <header className="mess-head">
           <a href="/">Rajeev Roy</a>
           <h1>The Mess</h1>
-          <p>One pot a day, lunch and dinner sorted</p>
+          <p>Cooked once a day, mostly in the air fryer</p>
         </header>
         <Mess />
       </main>

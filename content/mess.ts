@@ -1,13 +1,10 @@
 // The Mess: a week of cooking. One main dish a day makes two meals, lunch and dinner.
-// kcal and protein are for one meal. The shopping list is added up from the amounts here.
-
-export type Shop = "Meat and eggs" | "Vegetables and fruit" | "Dairy and frozen" | "Dry goods";
+// kcal and protein are for one meal. The grocery list is worked out from the amounts here.
 
 export type Ingredient = {
   name: string;
   qty: number;
   unit: string;
-  shop?: Shop; // Left out for spices, oil and salt, which are not bought weekly
   note?: string;
 };
 
@@ -31,16 +28,20 @@ export type Day = {
   sabzi: Dish;
 };
 
-const meat: Shop = "Meat and eggs";
-const veg: Shop = "Vegetables and fruit";
-const dairy: Shop = "Dairy and frozen";
-const dry: Shop = "Dry goods";
+const fractions: Record<string, string> = { "0.25": "¼", "0.5": "½", "0.75": "¾" };
 
-const g = (name: string, qty: number, shop: Shop, note?: string): Ingredient => ({ name, qty, unit: "g", shop, note });
-const pc = (name: string, qty: number, shop: Shop, note?: string): Ingredient => ({ name, qty, unit: "", shop, note });
+export function amount({ qty, unit }: Pick<Ingredient, "qty" | "unit">) {
+  if (unit === "g" && qty >= 1000) return `${qty / 1000} kg`;
+  const whole = Math.floor(qty);
+  const part = fractions[String(qty - whole)] ?? "";
+  return `${whole || !part ? whole : ""}${part}${unit ? ` ${unit}` : ""}`;
+}
+
+const g = (name: string, qty: number, note?: string): Ingredient => ({ name, qty, unit: "g", note });
+const pc = (name: string, qty: number, note?: string): Ingredient => ({ name, qty, unit: "", note });
 const tsp = (name: string, qty: number, note?: string): Ingredient => ({ name, qty, unit: "tsp", note });
 const paste = (qty: number): Ingredient => ({ name: "Ginger garlic paste", qty, unit: "tbsp" });
-const chicken = (qty: number) => g("Chicken, skinless curry cut", qty, meat, "weighed raw, with bone");
+const chicken = (qty: number) => g("Chicken, skinless curry cut", qty, "weighed raw, with bone");
 
 const split: Step = { text: "Weigh the finished dish and divide it in two. Pack one half for lunch. The other goes in the fridge for dinner within 2 hours." };
 const done = "Cut into the thickest piece. The juices should run clear with no pink at the bone (74°C on a thermometer). Give big pieces 3 more minutes if they need it.";
@@ -71,8 +72,8 @@ export const week: Day[] = [
       kcal: 320,
       protein: 37,
       ingredients: [
-        chicken(500), g("Curd", 50, dairy, "thick"), g("Onion", 100, veg, "finely chopped"), g("Tomato", 150, veg, "grated or finely chopped"),
-        pc("Green chilli", 1, veg, "slit"), paste(1), tsp("Oil", 2), tsp("Jeera", 0.5), tsp("Haldi", 0.5), tsp("Kashmiri chilli powder", 2),
+        chicken(500), g("Curd", 50, "thick"), g("Onion", 100, "finely chopped"), g("Tomato", 150, "grated or finely chopped"),
+        pc("Green chilli", 1, "slit"), paste(1), tsp("Oil", 2), tsp("Jeera", 0.5), tsp("Haldi", 0.5), tsp("Kashmiri chilli powder", 2),
         tsp("Dhania powder", 2), tsp("Garam masala", 1), tsp("Kasuri methi", 1, "crushed"), tsp("Salt", 1),
       ],
       steps: [
@@ -92,7 +93,7 @@ export const week: Day[] = [
       name: "Masala beans",
       kcal: 69,
       protein: 3,
-      ingredients: [g("Beans", 300, veg, "whole or halved, dried well"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Haldi", 0.25), tsp("Salt", 0.5)],
+      ingredients: [g("Beans", 300, "whole or halved, dried well"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Haldi", 0.25), tsp("Salt", 0.5)],
       steps: fried(190, 10, "Beans", "They are ready when wrinkled and browned in spots."),
     },
   },
@@ -107,7 +108,7 @@ export const week: Day[] = [
       kcal: 313,
       protein: 32,
       ingredients: [
-        chicken(350), g("Masoor dal", 50, dry), g("Onion", 75, veg, "finely chopped"), g("Tomato", 100, veg, "chopped"), pc("Green chilli", 1, veg, "slit"),
+        chicken(350), g("Masoor dal", 50), g("Onion", 75, "finely chopped"), g("Tomato", 100, "chopped"), pc("Green chilli", 1, "slit"),
         paste(1), tsp("Oil", 2), tsp("Jeera", 1), tsp("Haldi", 0.5), tsp("Red chilli powder", 1), tsp("Dhania powder", 1), tsp("Garam masala", 0.5), tsp("Salt", 1),
       ],
       steps: [
@@ -127,7 +128,7 @@ export const week: Day[] = [
       name: "Masala bhindi",
       kcal: 72,
       protein: 3,
-      ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Jeera powder", 0.5), tsp("Garam masala", 0.25), tsp("Salt", 0.5)],
+      ingredients: [g("Bhindi", 300, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Jeera powder", 0.5), tsp("Garam masala", 0.25), tsp("Salt", 0.5)],
       steps: bhindi,
     },
   },
@@ -142,7 +143,7 @@ export const week: Day[] = [
       kcal: 332,
       protein: 39,
       ingredients: [
-        chicken(500), g("Curd", 200, dairy, "thick, half for the dip"), pc("Lemon", 1, veg), pc("Green chilli", 1, veg, "finely chopped"), pc("Coriander, small bunch", 1, veg, "finely chopped"), paste(1), tsp("Oil", 2),
+        chicken(500), g("Curd", 200, "thick, half for the dip"), pc("Lemon", 1), pc("Green chilli", 1, "finely chopped"), pc("Coriander, small bunch", 1, "finely chopped"), paste(1), tsp("Oil", 2),
         tsp("Kashmiri chilli powder", 2), tsp("Dhania powder", 1), tsp("Jeera powder", 1), tsp("Garam masala", 1), tsp("Kasuri methi", 1, "crushed"), tsp("Salt", 1.25),
       ],
       steps: [
@@ -161,7 +162,7 @@ export const week: Day[] = [
       name: "Tandoori broccoli",
       kcal: 74,
       protein: 4,
-      ingredients: [g("Broccoli", 300, veg, "small florets"), tsp("Oil", 1), tsp("Kashmiri chilli powder", 0.5), tsp("Dhania powder", 1), tsp("Salt", 0.5)],
+      ingredients: [g("Broccoli", 300, "small florets"), tsp("Oil", 1), tsp("Kashmiri chilli powder", 0.5), tsp("Dhania powder", 1), tsp("Salt", 0.5)],
       steps: [
         { text: "Toss the broccoli with the oil, spices, salt and 1 tbsp water, which stops the tips burning." },
         { text: "Air fry at 180°C. Shake halfway. The stems should be tender and the tips brown.", minutes: 8, timer: "Broccoli" },
@@ -179,7 +180,7 @@ export const week: Day[] = [
       kcal: 330,
       protein: 30,
       ingredients: [
-        g("Soya chunks", 80, dry, "weighed dry"), g("Rajma", 60, dry, "weighed dry"), g("Curd", 50, dairy, "thick"), g("Onion", 100, veg, "finely chopped"), g("Tomato", 150, veg, "grated or finely chopped"),
+        g("Soya chunks", 80, "weighed dry"), g("Rajma", 60, "weighed dry"), g("Curd", 50, "thick"), g("Onion", 100, "finely chopped"), g("Tomato", 150, "grated or finely chopped"),
         paste(1), tsp("Oil", 2), tsp("Jeera", 0.5), tsp("Haldi", 0.5), tsp("Kashmiri chilli powder", 2), tsp("Dhania powder", 2), tsp("Garam masala", 1), tsp("Kasuri methi", 1, "crushed"), tsp("Salt", 1),
       ],
       steps: [
@@ -200,7 +201,7 @@ export const week: Day[] = [
       name: "Crisp bhindi",
       kcal: 72,
       protein: 3,
-      ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Dhania powder", 1), tsp("Red chilli powder", 0.25), tsp("Salt", 0.5)],
+      ingredients: [g("Bhindi", 300, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Dhania powder", 1), tsp("Red chilli powder", 0.25), tsp("Salt", 0.5)],
       steps: bhindi,
     },
   },
@@ -215,8 +216,8 @@ export const week: Day[] = [
       kcal: 333,
       protein: 29,
       ingredients: [
-        g("Palak", 300, veg, "washed well"), g("Paneer", 100, dairy, "2 cm cubes"), g("Soya chunks", 60, dry, "weighed dry"), g("Onion", 75, veg, "finely chopped"),
-        g("Tomato", 75, veg, "finely chopped"), pc("Green chilli", 1, veg, "chopped"), paste(1), tsp("Oil", 1), tsp("Jeera", 0.5), tsp("Kashmiri chilli powder", 1), tsp("Dhania powder", 1), tsp("Garam masala", 0.5), tsp("Salt", 0.75),
+        g("Palak", 300, "washed well"), g("Paneer", 100, "2 cm cubes"), g("Soya chunks", 60, "weighed dry"), g("Onion", 75, "finely chopped"),
+        g("Tomato", 75, "finely chopped"), pc("Green chilli", 1, "chopped"), paste(1), tsp("Oil", 1), tsp("Jeera", 0.5), tsp("Kashmiri chilli powder", 1), tsp("Dhania powder", 1), tsp("Garam masala", 0.5), tsp("Salt", 0.75),
       ],
       steps: [
         { text: "Pour boiling water over the soya chunks. Drain, rinse and squeeze hard twice.", minutes: 10, timer: "Soak the soya" },
@@ -235,7 +236,7 @@ export const week: Day[] = [
       name: "Charred capsicum",
       kcal: 61,
       protein: 2,
-      ingredients: [g("Capsicum", 300, veg, "big squares"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Salt", 0.5)],
+      ingredients: [g("Capsicum", 300, "big squares"), tsp("Oil", 1), tsp("Jeera powder", 0.5), tsp("Salt", 0.5)],
       steps: fried(200, 9, "Capsicum", "The skin should blister and blacken in spots."),
     },
   },
@@ -250,7 +251,7 @@ export const week: Day[] = [
       kcal: 311,
       protein: 36,
       ingredients: [
-        chicken(500), g("Onion", 150, veg, "finely chopped"), g("Tomato", 100, veg, "chopped"), pc("Curry leaves, sprig", 2, veg), paste(1.5), tsp("Oil", 2),
+        chicken(500), g("Onion", 150, "finely chopped"), g("Tomato", 100, "chopped"), pc("Curry leaves, sprig", 2), paste(1.5), tsp("Oil", 2),
         { name: "Dry red chilli", qty: 3, unit: "" }, tsp("Mustard seeds", 0.5), tsp("Haldi", 0.5), tsp("Red chilli powder", 1.5), tsp("Dhania powder", 2), tsp("Black pepper", 1, "crushed"), tsp("Garam masala", 0.5), tsp("Salt", 1),
       ],
       steps: [
@@ -270,7 +271,7 @@ export const week: Day[] = [
       name: "Garlic broccoli",
       kcal: 74,
       protein: 4,
-      ingredients: [g("Broccoli", 300, veg, "small florets"), pc("Garlic clove", 3, veg, "finely chopped"), tsp("Oil", 1), tsp("Black pepper", 0.25), tsp("Salt", 0.5)],
+      ingredients: [g("Broccoli", 300, "small florets"), pc("Garlic clove", 3, "finely chopped"), tsp("Oil", 1), tsp("Black pepper", 0.25), tsp("Salt", 0.5)],
       steps: [
         { text: "Toss the broccoli with the oil, pepper, salt and 1 tbsp water, which stops the tips burning." },
         { text: "Air fry at 180°C. Shake halfway, and add the garlic for the last 2 minutes so it doesn't burn.", minutes: 8, timer: "Broccoli" },
@@ -288,7 +289,7 @@ export const week: Day[] = [
       kcal: 331,
       protein: 38,
       ingredients: [
-        chicken(500), g("Curd", 100, dairy, "thick"), g("Onion", 100, veg, "finely chopped"), g("Tomato", 100, veg, "chopped"), pc("Lemon", 1, veg), pc("Curry leaves, sprig", 2, veg), paste(1), tsp("Oil", 2),
+        chicken(500), g("Curd", 100, "thick"), g("Onion", 100, "finely chopped"), g("Tomato", 100, "chopped"), pc("Lemon", 1), pc("Curry leaves, sprig", 2), paste(1), tsp("Oil", 2),
         tsp("Black pepper", 2, "freshly crushed"), tsp("Jeera powder", 1), tsp("Dhania powder", 1), tsp("Haldi", 0.25), tsp("Salt", 1),
       ],
       steps: [
@@ -308,7 +309,7 @@ export const week: Day[] = [
       name: "Pepper bhindi",
       kcal: 72,
       protein: 3,
-      ingredients: [g("Bhindi", 300, veg, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Black pepper", 0.5), tsp("Salt", 0.5)],
+      ingredients: [g("Bhindi", 300, "slit lengthwise"), tsp("Oil", 1), tsp("Haldi", 0.25), tsp("Black pepper", 0.5), tsp("Salt", 0.5)],
       steps: bhindi,
     },
   },
@@ -320,7 +321,7 @@ export const snack = { time: "5:00 pm", name: "200 g curd, 30 g roasted chana, 1
 export const paratha = { kcal: 250, protein: 7 };
 
 export const daily: Ingredient[] = [
-  pc("Eggs", 3, meat), { name: "Whey, scoop", qty: 1, unit: "", shop: dry }, g("Curd", 200, dairy), g("Roasted chana", 30, dry), pc("Orange", 1, veg), pc("Frozen Malabar paratha", 2, dairy),
+  pc("Eggs", 3), { name: "Whey, scoop", qty: 1, unit: "" }, g("Curd", 200), g("Roasted chana", 30), pc("Orange", 1), pc("Frozen Malabar paratha", 2),
 ];
 
 export const basics = [
@@ -332,36 +333,87 @@ export const basics = [
   ["Cleaning", "Wash the basket after the chicken and before the parathas. Old fat smokes, and raw marinade should not touch cooked food."],
 ];
 
-export const shops: Shop[] = [meat, veg, dairy, dry];
-
-export const shopNotes: Record<Shop, string> = {
-  "Meat and eggs": "Raw chicken keeps 1 to 2 days in the fridge. Buy it in two trips, or freeze it in day-sized bags and thaw them overnight in the fridge.",
-  "Vegetables and fruit": "Buy the bhindi and broccoli in two trips, like the chicken. Buy the palak on Thursday so it is fresh for Friday.",
-  "Dairy and frozen": "",
-  "Dry goods": "",
+/** How each thing is bought. Recipe weights are after trimming, so `trim` adds back the stalks and peel.
+    fresh: bought on both trips. week: keeps, so once on trip 1. stock: a pack that lasts, only bought when it runs out. */
+type Buying = { when: "fresh" | "week" | "stock"; trim?: number; pack?: number; packs?: string; as?: string };
+const buying: Record<string, Buying> = {
+  "Chicken, skinless curry cut": { when: "fresh" },
+  "Bhindi": { when: "fresh", trim: 1.1 },
+  "Broccoli": { when: "fresh", trim: 1.4 },
+  "Beans": { when: "fresh", trim: 1.1 },
+  "Capsicum": { when: "fresh", trim: 1.2 },
+  "Palak": { when: "fresh", trim: 1.5 },
+  "Tomato": { when: "fresh", trim: 1.05 },
+  "Coriander, small bunch": { when: "fresh", as: "1 small bunch" },
+  "Curry leaves, sprig": { when: "fresh", as: "1 small bunch" },
+  "Curd": { when: "fresh", pack: 400, packs: "400 g" },
+  "Paneer": { when: "fresh", pack: 200, packs: "200 g" },
+  "Eggs": { when: "week", pack: 12, packs: "box of 12" },
+  "Frozen Malabar paratha": { when: "week", pack: 5, packs: "pack of 5" },
+  "Onion": { when: "week", trim: 1.1 },
+  "Orange": { when: "week" },
+  "Lemon": { when: "week" },
+  "Green chilli": { when: "week", as: "50 g" },
+  "Garlic clove": { when: "week", as: "1 bulb" },
+  "Whey, scoop": { when: "stock", pack: 33, packs: "1 kg tub" },
+  "Roasted chana": { when: "stock", pack: 500, packs: "500 g" },
+  "Soya chunks": { when: "stock", pack: 1000, packs: "1 kg" },
+  "Rajma": { when: "stock", pack: 500, packs: "500 g" },
+  "Masoor dal": { when: "stock", pack: 500, packs: "500 g" },
 };
+const shopNames: Record<string, string> = { "Garlic clove": "Garlic", "Curry leaves, sprig": "Curry leaves", "Coriander, small bunch": "Coriander", "Whey, scoop": "Whey" };
 
-/** Everything to buy for the week, added up. */
-export const shopping = (() => {
-  const total = new Map<string, Ingredient>();
-  const all = [...week.flatMap(({ pot, sabzi }) => [...pot.ingredients, ...sabzi.ingredients]), ...Array.from({ length: 7 }, () => daily).flat()];
-  for (const { name, qty, unit, shop } of all) {
-    if (!shop) continue;
-    const seen = total.get(name);
-    if (seen) seen.qty += qty;
-    else total.set(name, { name, qty, unit, shop });
-  }
-  return [...total.values()];
-})();
+export type Buy = { id: string; name: string; buy: string; use: string };
+export type Trip = { id: string; title: string; about: string; items: Buy[] };
+
+const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
+
+/** What the given days need, in the order of the table above. */
+function needs(days: number[], when: Buying["when"], trip: string): Buy[] {
+  return Object.entries(buying).filter(([, b]) => b.when === when).flatMap(([name, { trim = 1, pack, packs, as }]) => {
+    const perDay = days.map((i) => [...week[i].pot.ingredients, ...week[i].sabzi.ingredients].filter((x) => x.name === name).reduce((n, x) => n + x.qty, 0));
+    const everyDay = daily.find((x) => x.name === name)?.qty ?? 0;
+    const qty = perDay.reduce((n, x) => n + x, 0) + everyDay * days.length;
+    if (!qty) return [];
+    const unit = [...daily, ...week.flatMap(({ pot, sabzi }) => [...pot.ingredients, ...sabzi.ingredients])].find((x) => x.name === name)!.unit;
+    const used = days.filter((_, i) => perDay[i]).map((i) => week[i].short);
+    let buy = as ?? amount({ qty: unit === "g" && trim > 1 ? Math.ceil((qty * trim) / 50) * 50 : qty, unit });
+    let use = everyDay ? "Every day" : `For ${list(used)}`;
+    if (when === "stock") {
+      const weeks = Math.floor(pack! / qty);
+      buy = packs!;
+      use = `Lasts about ${weeks} weeks`;
+    } else if (pack) {
+      buy = `${Math.ceil(qty / pack)} × ${packs}`;
+      use = `${use}. You use ${amount({ qty, unit })}`;
+    }
+    if (name.startsWith("Chicken")) use = `Ask for separate bags: ${list(days.flatMap((day, i) => (perDay[i] ? [`${perDay[i]} g for ${week[day].short}`] : [])))}`;
+    return [{ id: `${trip}-${name}`, name: shopNames[name] ?? name, buy, use }];
+  });
+}
+
+const early = [0, 1, 2, 3];
+const late = [4, 5, 6];
+export const trips: Trip[] = [
+  {
+    id: "trip-1",
+    title: "Trip 1: Sunday evening",
+    about: "Cooks Monday to Thursday, plus what keeps all week. Freeze Wednesday's chicken and move it to the fridge on Monday night.",
+    items: [...needs(early, "fresh", "trip-1"), ...needs([...early, ...late], "week", "trip-1")],
+  },
+  {
+    id: "trip-2",
+    title: "Trip 2: Thursday evening",
+    about: "Cooks Friday to Sunday. Freeze Sunday's chicken and move it to the fridge on Friday night.",
+    items: needs(late, "fresh", "trip-2"),
+  },
+  {
+    id: "stock",
+    title: "Only when you run out",
+    about: "One pack lasts for weeks. Tick what you already have.",
+    items: needs([...early, ...late], "stock", "stock"),
+  },
+];
 
 /** Spices, oil and salt used in the week: check the shelf, no amounts needed. */
-export const pantry = [...new Set(week.flatMap(({ pot, sabzi }) => [...pot.ingredients, ...sabzi.ingredients]).filter(({ shop }) => !shop).map(({ name }) => name))].sort();
-
-const fractions: Record<string, string> = { "0.25": "¼", "0.5": "½", "0.75": "¾" };
-
-export function amount({ qty, unit }: Pick<Ingredient, "qty" | "unit">) {
-  if (unit === "g" && qty >= 1000) return `${qty / 1000} kg`;
-  const whole = Math.floor(qty);
-  const part = fractions[String(qty - whole)] ?? "";
-  return `${whole || !part ? whole : ""}${part}${unit ? ` ${unit}` : ""}`;
-}
+export const pantry = [...new Set(week.flatMap(({ pot, sabzi }) => [...pot.ingredients, ...sabzi.ingredients]).filter(({ name }) => !(name in buying)).map(({ name }) => name))].sort();

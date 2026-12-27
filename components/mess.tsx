@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { amount, basics, breakfast, pantry, paratha, shopNotes, shopping, shops, snack, week, type Dish } from "@/content/mess";
+import { amount, basics, breakfast, pantry, paratha, snack, trips, week, type Dish, type Trip } from "@/content/mess";
 
 type Timer = { label: string; end: number | null; left: number };
 
@@ -116,16 +116,13 @@ export function Mess() {
     history.replaceState(null, "", `#${week[i].short.toLowerCase()}`);
   }
 
-  async function copyList() {
-    const text = shops
-      .map((shop) => `${shop}\n${shopping.filter((x) => x.shop === shop && !bought.includes(x.name)).map((x) => `- ${x.name}: ${amount(x)}`).join("\n")}`)
-      .filter((part) => part.includes("\n-"))
-      .join("\n\n");
+  async function copyList({ id, title, items }: Trip) {
+    const left = items.filter((x) => !bought.includes(x.id));
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied("Copied");
+      await navigator.clipboard.writeText(`${title}\n${left.map((x) => `- ${x.name}: ${x.buy}${x.use.startsWith("Ask") ? ` (${x.use})` : ""}`).join("\n")}`);
+      setCopied(`${id} Copied`);
     } catch {
-      setCopied("Couldn't copy");
+      setCopied(`${id} Couldn't copy`);
     }
     setTimeout(() => setCopied(""), 2000);
   }
@@ -249,31 +246,35 @@ export function Mess() {
       <section className="mess-floor" id="grocery">
         <div className="mess-bill">
           <h2>Weekly grocery list</h2>
-          <p>One person, Monday to Sunday. Tick things off as you buy them.</p>
-          {shops.map((shop) => (
-            <section key={shop}>
-              <h3>{shop}</h3>
-              {shopNotes[shop] && <p className="mess-note">{shopNotes[shop]}</p>}
+          <p>For one person. Tick things off as you buy them.</p>
+          {trips.map((trip) => (
+            <section key={trip.id}>
+              <h3>{trip.title}</h3>
+              <p className="mess-note">{trip.about}</p>
               <ul className="mess-ticks">
-                {shopping.filter((x) => x.shop === shop).map((x) => (
-                  <li key={x.name}>
+                {trip.items.map(({ id, name, buy, use }) => (
+                  <li key={id}>
                     <label>
-                      <input type="checkbox" checked={bought.includes(x.name)} onChange={() => tickBought(x.name)} />
-                      <span>{x.name}</span>
-                      <b>{amount(x)}</b>
+                      <input type="checkbox" checked={bought.includes(id)} onChange={() => tickBought(id)} />
+                      <span>{name}<small>{use}</small></span>
+                      <b>{buy}</b>
                     </label>
                   </li>
                 ))}
               </ul>
+              <div className="mess-actions">
+                <button type="button" aria-live="polite" disabled={trip.items.every((x) => bought.includes(x.id))} onClick={() => copyList(trip)}>
+                  {copied.startsWith(`${trip.id} `) ? copied.slice(trip.id.length + 1) : "Copy what's left"}
+                </button>
+              </div>
             </section>
           ))}
           <section>
-            <h3>Check you have these at home</h3>
-            <p className="mess-note">{pantry.join(", ")}.</p>
+            <h3>Spices, oil and salt</h3>
+            <p className="mess-note">Check you have: {pantry.join(", ")}.</p>
           </section>
           <div className="mess-actions">
-            <button type="button" onClick={copyList} aria-live="polite">{copied || "Copy what's left"}</button>
-            <button type="button" disabled={!bought.length} onClick={() => { setBought([]); save("mess-shopping", []); }}>Clear ticks</button>
+            <button type="button" disabled={!bought.length} onClick={() => { setBought([]); save("mess-shopping", []); }}>Clear all ticks for a new week</button>
           </div>
         </div>
       </section>

@@ -116,10 +116,10 @@
 .mess-floor { margin-top: clamp(48px, 7vw, 96px); padding: clamp(36px, 6vw, 88px) var(--side); background: var(--floor); }
 .mess-bill { max-width: 620px; margin-inline: auto; padding: clamp(22px, 4vw, 44px) clamp(16px, 4vw, 44px); background: var(--leaf); }
 .mess-bill h2 { margin: 0 0 8px; font: 400 clamp(52px, 8vw, 84px)/0.95 var(--gothic); text-transform: uppercase; }
-.mess-bill section { margin-top: 32px; }
+.mess-bill section { margin-top: 44px; }
 .mess-bill h3 { padding-bottom: 6px; font: 700 24px/1.2 var(--narrow); }
 .mess-note { padding-bottom: 12px; color: var(--leaf-soft); font-size: 16px; }
-.mess-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.mess-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .mess-actions button:disabled { opacity: 0.45; cursor: default; }
 
 /* Timers follow you around the page */

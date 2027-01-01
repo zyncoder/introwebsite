@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./mess.css";
 import { Footer } from "@/components/footer";
-import { Mess } from "@/components/mess";
+import { MessDoor } from "@/components/mess-door";
 
 const title = "The Mess";
 const description = "A week of home cooking, mostly in the air fryer: recipes, timers and a grocery list.";
@@ -9,7 +9,7 @@ const description = "A week of home cooking, mostly in the air fryer: recipes, t
 export const metadata: Metadata = {
   title: `${title}, by Rajeev Roy`,
   description,
-  // Reached only by its address: nothing on the site links here, and search engines are asked to leave it out
+  // Private: nothing on the site links here, and only members can open it
   robots: { index: false, follow: false },
   openGraph: {
     type: "website",
@@ -32,7 +32,7 @@ export default function MessPage() {
           <h1>The Mess</h1>
           <p>Cooked once a day, mostly in the air fryer</p>
         </header>
-        <Mess />
+        <MessDoor />
       </main>
       <Footer />
     </>

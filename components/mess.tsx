@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { amount, basics, breakfast, pantry, paratha, snack, trips, week, type Dish, type Trip } from "@/content/mess";
+import { amount, type Dish, type Plan, type Trip } from "@/content/mess";
 
 type Timer = { label: string; end: number | null; left: number };
 
@@ -14,11 +14,19 @@ const clock = (ms: number) => {
 const load = <T,>(key: string, fallback: T): T => {
   try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? fallback; } catch { return fallback; }
 };
-const save = (key: string, value: unknown) => {
+const keep = (key: string, value: unknown) => {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 };
 
-export function Mess() {
+type Props = {
+  plan: Plan;
+  /** What is ticked, by list, as last seen in the account. */
+  saved: Record<string, unknown>;
+  onSave: (list: string, value: unknown) => void;
+};
+
+export function Mess({ plan, saved, onSave }: Props) {
+  const { week, snack, paratha, basics, trips, pantry } = plan;
   const [today, setToday] = useState(-1);
   const [dates, setDates] = useState<number[]>([]);
   const [open, setOpen] = useState(0);
@@ -40,15 +48,28 @@ export function Mess() {
     setToday(index);
     setDates(week.map((_, i) => new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i).getDate()));
     setWeekKey(key);
-    setCooked(load<string[]>(key, []));
-    setBought(load<string[]>("mess-shopping", []));
-    setPerParatha(load<string>("mess-paratha", String(paratha.kcal)));
     const fromHash = () => week.findIndex(({ short }) => `#${short.toLowerCase()}` === location.hash);
     setOpen(fromHash() < 0 ? index : fromHash());
     const onHash = () => { if (fromHash() >= 0) setOpen(fromHash()); };
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
-  }, []);
+  }, [week]);
+
+  // The account's ticks win. Ones made on this device before there was an account are sent up to it.
+  useEffect(() => {
+    if (!weekKey) return;
+    const read = <T,>(list: string, fallback: T): T => {
+      if (list in saved) return saved[list] as T;
+      const here = load<T | null>(list, null);
+      if (here !== null) onSave(list, here);
+      return here ?? fallback;
+    };
+    setCooked(read<string[]>(weekKey, []));
+    setBought(read<string[]>("mess-shopping", []));
+    setPerParatha(read<string>("mess-paratha", String(paratha.kcal)));
+  }, [saved, weekKey, onSave, paratha.kcal]);
+
+  const save = (list: string, value: unknown) => { keep(list, value); onSave(list, value); };
 
   const running = Object.values(timers).some(({ end }) => end !== null);
   useEffect(() => {
@@ -128,7 +149,7 @@ export function Mess() {
   }
 
   const { day, short, veg, time, gear, ahead, pot, sabzi } = week[open];
-  const morning = breakfast(week[open]);
+  const morning = week[open].breakfast;
   const typed = Number(perParatha);
   const validParatha = typed >= 100 && typed <= 600;
   const eachParatha = validParatha ? typed : paratha.kcal;

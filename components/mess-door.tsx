@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Mess } from "@/components/mess";
 import type { Plan } from "@/content/mess";
-import { linkFailed, supabase } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
 
 const UNSENT = "mess-unsent";
 
@@ -26,41 +26,34 @@ export function MessDoor() {
 }
 
 function SignIn() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState(linkFailed ? "That link has expired or was already used. Ask for a new one." : "");
+  const [problem, setProblem] = useState("");
 
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
     setBusy(true);
     setProblem("");
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: `${location.origin}/mess/` } });
+    const { error } = await supabase.auth.signInWithPassword({ email: String(form.get("email")).trim(), password: String(form.get("password")) });
+    if (!error) return;
     setBusy(false);
-    if (!error) setSent(true);
-    else if (error.status === 429) setProblem("Too many sign-in emails. Wait a while, then try again.");
-    else if (error.code === "email_address_not_authorized" || error.code === "signup_disabled" || error.code === "otp_disabled") setProblem("That address can't open this page.");
-    else setProblem("The email couldn't be sent. Check the address and your connection, then try again.");
+    if (error.code === "invalid_credentials") setProblem("That email and password don't match.");
+    else if (error.status === 429) setProblem("Too many tries. Wait a few minutes, then try again.");
+    else setProblem("Couldn't sign in. Check your connection and try again.");
   }
 
   return (
     <section className="mess-leaf mess-door">
-      {sent ? (
-        <div role="status">
-          <h2>Check your email</h2>
-          <p>Open the link sent to <b>{email.trim()}</b> on this device. It works once.</p>
-          <button type="button" onClick={() => setSent(false)}>Use another email</button>
-        </div>
-      ) : (
-        <form onSubmit={submit}>
-          <h2>Sign in</h2>
-          <p>This page is private. Enter your email to get a sign-in link.</p>
-          <label htmlFor="mess-email">Email</label>
-          <input id="mess-email" type="email" autoComplete="email" required value={email} aria-describedby="mess-problem" onChange={(e) => setEmail(e.target.value)} />
-          <button disabled={busy}>{busy ? "Sending…" : "Email me a link"}</button>
-          <p className="mess-error" id="mess-problem" role="alert">{problem}</p>
-        </form>
-      )}
+      <form onSubmit={submit}>
+        <h2>Sign in</h2>
+        <p>This page is private.</p>
+        <label htmlFor="mess-email">Email</label>
+        <input id="mess-email" name="email" type="email" autoComplete="username" required aria-describedby="mess-problem" />
+        <label htmlFor="mess-password">Password</label>
+        <input id="mess-password" name="password" type="password" autoComplete="current-password" required aria-describedby="mess-problem" />
+        <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <p className="mess-error" id="mess-problem" role="alert">{problem}</p>
+      </form>
     </section>
   );
 }

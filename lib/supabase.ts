@@ -5,7 +5,4 @@ import { createClient } from "@supabase/supabase-js";
 const url = "https://mwklwmwauxgzzbnjmnbh.supabase.co";
 const key = "sb_publishable_cf2Re5vM403PJkq6vj8W8A_Sdo3ECMU";
 
-/** A used or expired email link comes back with its error after the #. Read before the client tidies it away. */
-export const linkFailed = typeof location !== "undefined" && /[#&?]error(_code)?=/.test(location.hash + location.search);
-
-export const supabase = createClient(url, key, { auth: { storageKey: "rajeev-auth" } });
+export const supabase = createClient(url, key, { auth: { storageKey: "rajeev-auth", detectSessionInUrl: false } });

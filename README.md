@@ -44,6 +44,6 @@ Edit `content/song.ts`: the title, the artist and the id from the YouTube link. 
 
 - **Who can open it:** signing in is not enough. The address has to be in `private.members` with the app `mess`. Add one with `insert into private.members values ('mess', 'someone@example.com')`.
 - **Changing the recipes:** copy the `source` column of `mess_plan` to `content/mess.private.ts` (git ignores it), edit it, run `node scripts/mess.mjs content/mess.private.ts`, and save both the source and the result back to the row.
-- **Where sign-in links go:** the site's address has to be listed in Supabase under Authentication, URL Configuration.
+- **Making an account:** there is no sign-up page. Add the person in Supabase under Authentication, Users, with an email and password.
 
 For another app, add its own tables and check `private.is_member('<app>')` in their rules.

@@ -1,0 +1,75 @@
+/* A printed tambola ticket on marigold */
+@font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url("/assets/fonts/archivo-narrow/archivo-narrow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url("/assets/fonts/archivo-narrow/archivo-narrow-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.bingo {
+  --yellow: #f9c623;
+  --blue: #17236f;
+  --card: #fffdf6;
+  --dab: #ff8aa6;
+  --hot: #d3124a;
+  --narrow: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  min-height: 70svh;
+  background: var(--yellow);
+  color: var(--blue);
+  font: 400 16px/1.5 Archivo, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { .bingo { background: #141d5e; color: #fff3cf; } }
+.bingo-page { max-width: 1120px; margin-inline: auto; padding: clamp(18px, 3vw, 40px) max(16px, 3vw) clamp(40px, 6vw, 80px); }
+.bingo a { color: inherit; }
+.bingo button, .bingo input, .bingo textarea { border-radius: 0; color: inherit; font: inherit; }
+.bingo button { cursor: pointer; }
+.bingo :focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.bingo h1 { margin-top: 12px; font: 800 clamp(32px, 5vw, 48px)/1.05 Archivo, Arial, sans-serif; font-stretch: 88%; letter-spacing: -0.02em; }
+.bingo h2 { margin-bottom: 8px; font: 800 26px/1.1 Archivo, Arial, sans-serif; font-stretch: 88%; }
+.bingo-tally { margin-top: 4px; font-weight: 600; }
+.bingo-wait { min-height: 40svh; margin-top: 4px; }
+
+.bingo-play { display: grid; gap: 20px; align-items: start; margin-top: 16px; }
+.bingo-play > * { min-width: 0; }
+@media (min-width: 900px) { .bingo-play { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; } }
+.bingo-card { border: 3px solid var(--blue); color: var(--blue); background: var(--card); container-type: inline-size; }
+.bingo-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bingo-head { background: var(--blue); color: var(--yellow); font-size: clamp(24px, 8cqw, 54px); font-weight: 900; font-stretch: 120%; line-height: 1.25; text-align: center; }
+.bingo-grid { position: relative; }
+.bingo-grid button { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; aspect-ratio: 1; border: 0 solid var(--blue); border-width: 0 1.5px 1.5px 0; padding: 3px; background: none; font: 600 clamp(13px, 2.7cqw, 19px)/1.12 var(--narrow); text-align: center; touch-action: manipulation; }
+.bingo-grid button:nth-child(5n) { border-right: 0; }
+.bingo-grid button:nth-child(n + 21) { border-bottom: 0; }
+.bingo-grid button:hover { background: #fff0bd; }
+.bingo-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--blue); }
+.bingo-grid button:focus-visible { z-index: 1; }
+.bingo-grid small { color: var(--hot); font: 700 13px/1 var(--narrow); }
+.bingo-grid .is-done small { color: var(--blue); }
+.bingo-grid .is-done::before { content: ""; position: absolute; z-index: -1; inset: 7%; border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%; background: var(--dab); rotate: var(--r); }
+@media (prefers-reduced-motion: no-preference) { .bingo-grid .is-new::before { animation: dab 0.28s ease-out; } }
+@keyframes dab { from { transform: scale(1.35); opacity: 0; } }
+.bingo-grid svg { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bingo-grid line { stroke: var(--hot); stroke-width: 0.05; stroke-linecap: round; opacity: 0.75; }
+@container (max-width: 520px) { .bingo-grid button { aspect-ratio: 5 / 6; } }
+
+.bingo-panel { scroll-margin: 12px; border: 3px solid var(--blue); color: var(--blue); padding: 20px; background: var(--card); }
+.bingo-panel p { margin-bottom: 16px; }
+.bingo-panel button { min-height: 44px; border: 2px solid var(--blue); padding: 8px 16px; background: none; font-weight: 700; }
+.bingo-panel button:hover:not(:disabled) { background: #fff0bd; }
+.bingo-panel button:disabled { opacity: 0.45; cursor: default; }
+.bingo-panel .is-main { flex: 1 1 150px; }
+.bingo-panel .is-main, .bingo-door button { background: var(--blue); color: #fff; }
+.bingo-panel .is-main:hover:not(:disabled), .bingo-door button:hover:not(:disabled) { border-color: var(--hot); background: var(--hot); }
+.bingo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bingo-count { flex: 1 1 100%; font-size: 32px; font-weight: 800; line-height: 1; }
+.bingo-count span { font-size: 17px; font-weight: 600; }
+.bingo-panel label { display: block; margin-bottom: 12px; font-weight: 700; }
+.bingo-panel :is(input, textarea) { display: block; width: 100%; margin-top: 4px; border: 2px solid var(--blue); padding: 10px; background: #fff; font-size: 16px; font-weight: 400; }
+.bingo-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bingo-panel .bingo-note { margin: 14px 0 0; font-size: 14px; }
+.bingo-note:empty { display: none; }
+.bingo-door { max-width: 480px; margin-top: 20px; }
+.bingo-door label { margin-bottom: 0; }
+.bingo-door input { margin-bottom: 14px; }
+.bingo-door button { margin: 4px 10px 0 0; }
+.bingo-panel .door-error { margin: 12px 0 0; color: var(--hot); font-weight: 600; }
+.door-error:empty { display: none; }
+.bingo-out { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 28px; }
+.bingo-out button { min-height: 44px; border: 2px solid; padding: 8px 16px; background: none; font-weight: 700; }
+.bingo-out button:hover { border-color: var(--blue); background: var(--blue); color: var(--yellow); }

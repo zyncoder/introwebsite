@@ -46,4 +46,6 @@ Edit `content/song.ts`: the title, the artist and the id from the YouTube link. 
 - **Changing the recipes:** copy the `source` column of `mess_plan` to `content/mess.private.ts` (git ignores it), edit it, run `node scripts/mess.mjs content/mess.private.ts`, and save both the source and the result back to the row.
 - **Making an account:** there is no sign-up page. Add the person in Supabase under Authentication, Users, with an email and password.
 
+`/bingo`, the 2027 goals bingo, uses the same login with the app name `bingo`. Each square is a row in `bingo_squares`, and everything about it can be edited on the page. The goals are never written in this repo.
+
 For another app, add its own tables and check `private.is_member('<app>')` in their rules.

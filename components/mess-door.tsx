@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Mess } from "@/components/mess";
+import { SignIn, signOut, useUser } from "@/components/sign-in";
 import type { Plan } from "@/content/mess";
 import { supabase } from "@/lib/supabase";
 
@@ -11,51 +12,11 @@ const readUnsent = (): Record<string, unknown> => {
   try { return JSON.parse(localStorage.getItem(UNSENT) ?? "{}"); } catch { return {}; }
 };
 
-/** The Mess is private: this asks who you are, then fetches the recipes and keeps the ticks in step. */
+/** The Mess is private: once you're signed in, this fetches the recipes and keeps the ticks in step. */
 export function MessDoor() {
-  // undefined until the browser has been asked, null when signed out
-  const [user, setUser] = useState<string | null | undefined>(undefined);
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_, session) => setUser(session?.user.id ?? null));
-    return () => data.subscription.unsubscribe();
-  }, []);
-
+  const user = useUser();
   if (user === undefined) return <p className="mess-wait" role="status">Opening…</p>;
-  return user ? <Kitchen key={user} /> : <SignIn />;
-}
-
-function SignIn() {
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState("");
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setBusy(true);
-    setProblem("");
-    const { error } = await supabase.auth.signInWithPassword({ email: String(form.get("email")).trim(), password: String(form.get("password")) });
-    if (!error) return;
-    setBusy(false);
-    if (error.code === "invalid_credentials") setProblem("That email and password don't match.");
-    else if (error.status === 429) setProblem("Too many tries. Wait a few minutes, then try again.");
-    else setProblem("Couldn't sign in. Check your connection and try again.");
-  }
-
-  return (
-    <section className="mess-leaf mess-door">
-      <form onSubmit={submit}>
-        <h2>Sign in</h2>
-        <p>This page is private.</p>
-        <label htmlFor="mess-email">Email</label>
-        <input id="mess-email" name="email" type="email" autoComplete="username" required aria-describedby="mess-problem" />
-        <label htmlFor="mess-password">Password</label>
-        <input id="mess-password" name="password" type="password" autoComplete="current-password" required aria-describedby="mess-problem" />
-        <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="mess-error" id="mess-problem" role="alert">{problem}</p>
-      </form>
-    </section>
-  );
+  return user ? <Kitchen key={user} /> : <SignIn className="mess-leaf mess-door" />;
 }
 
 function Kitchen() {
@@ -126,8 +87,7 @@ function Kitchen() {
 
   async function leave() {
     await send();
-    try { for (const key of Object.keys(localStorage)) if (key.startsWith("mess-")) localStorage.removeItem(key); } catch {}
-    await supabase.auth.signOut({ scope: "local" });
+    await signOut();
   }
 
   if (state === "loading") return <p className="mess-wait" role="status">Opening…</p>;
@@ -146,6 +106,7 @@ function Kitchen() {
       <Mess plan={plan} saved={saved} onSave={onSave} />
       <div className="mess-out">
         <p role="status">{behind && "Ticks are saved on this device, and will sync when you're back online."}</p>
+        <a href="/bingo/">2027 goals bingo</a>
         <button type="button" onClick={leave}>Sign out</button>
       </div>
     </>

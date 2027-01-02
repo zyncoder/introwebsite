@@ -81,7 +81,7 @@
 .mess-packet { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
 .mess-packet input { flex: none; width: 92px; height: 48px; border: 1.5px solid; border-radius: 0; padding: 0 10px; background: #fff; font: 700 22px/1 var(--narrow); }
 .mess-packet input[aria-invalid="true"] { border-color: var(--red); }
-.mess-error { min-height: 1.5em; color: var(--red); font-size: 16px; }
+.door-error { min-height: 1.5em; color: var(--red); font-size: 16px; }
 
 .mess-method { display: grid; gap: 32px; margin-top: 22px; }
 .mess-method > div { min-width: 0; }
@@ -135,6 +135,7 @@
 .mess-door button:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
 .mess-door button:disabled { opacity: 0.6; cursor: default; }
 .mess-out { display: grid; justify-items: center; gap: 12px; padding: 0 var(--side) clamp(36px, 5vw, 64px); background: var(--floor); color: var(--leaf); text-align: center; }
+.mess-out a { color: inherit; }
 .mess-out button { min-height: 46px; border: 1.5px solid; border-radius: 0; padding: 8px 20px; background: none; }
 .mess-out button:hover { background: var(--leaf); color: var(--leaf-ink); }
 .mess-out :focus-visible { outline-color: var(--leaf); }

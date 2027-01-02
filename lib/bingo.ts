@@ -1,3 +1,5 @@
+import { supabase } from "@/lib/supabase";
+
 export type Entry = { id: string; day: string; amount: number; note: string; created_at: string };
 export type Square = { square: number; label: string; goal: string; target: number; unit: string; prompt: string; proof: string; combo: boolean; log: Entry[] };
 export type Draw = { week: string; square: number };
@@ -62,3 +64,7 @@ export function pace(s: Square) {
     : `One every ${Math.floor(1 / a)} weeks to finish in time`;
   return { behind: tidy(behind), ahead, need, status: left <= 0 ? "Done" : behind ? `${tidy(behind)} behind` : ahead ? `${ahead} ahead` : "On pace" };
 }
+
+/** The card, each square with its entries. */
+export const loadSquares = () => supabase.from("bingo_squares")
+  .select("square, label, goal, target, unit, prompt, proof, combo, log:bingo_log(id, day, amount, note, created_at)").order("square");

@@ -38,14 +38,16 @@ The archives below it are in `content/wall.ts`. Put covers in `public/wall/<fold
 
 Edit `content/song.ts`: the title, the artist and the id from the YouTube link. Put a square picture for the disc in `public/assets/song/`.
 
-## The Mess, and signing in
+## Admin, and signing in
 
-`/mess` is private. Its recipes and ticks are in the Supabase project called "personal", which serves every personal app. The rules are in `supabase/migrations`.
+Everything private is under `/admin`, behind one login: a dashboard, The Mess and the 2027 goals bingo. To add a page, make a folder in `app/admin` whose page is a client component, and list it in `components/admin.tsx`. Anything written in that component can still be found in the site's public scripts, so private text belongs in Supabase.
+
+`/admin/mess` holds the recipes. Its recipes and ticks are in the Supabase project called "personal", which serves every personal app. The rules are in `supabase/migrations`.
 
 - **Who can open it:** signing in is not enough. The address has to be in `private.members` with the app `mess`. Add one with `insert into private.members values ('mess', 'someone@example.com')`.
 - **Changing the recipes:** copy the `source` column of `mess_plan` to `content/mess.private.ts` (git ignores it), edit it, run `node scripts/mess.mjs content/mess.private.ts`, and save both the source and the result back to the row.
 - **Making an account:** there is no sign-up page. Add the person in Supabase under Authentication, Users, with an email and password.
 
-`/bingo`, the 2027 goals bingo, uses the same login with the app name `bingo`. Each square is a row in `bingo_squares`, edited on the page. Its count is the sum of its dated entries in `bingo_log` (the old `count` and `done_on` columns are unused). Prizes are in `bingo_prizes`, changed in Supabase, and the Sunday draws are in `bingo_draws`. The goals are never written in this repo.
+`/admin/bingo`, the 2027 goals bingo, uses the same login with the app name `bingo`. Each square is a row in `bingo_squares`, edited on the page. Its count is the sum of its dated entries in `bingo_log` (the old `count` and `done_on` columns are unused). Prizes are in `bingo_prizes`, changed in Supabase, and the Sunday draws are in `bingo_draws`. The goals are never written in this repo.
 
 For another app, add its own tables and check `private.is_member('<app>')` in their rules.

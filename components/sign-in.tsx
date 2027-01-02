@@ -13,14 +13,20 @@ export function useUser() {
   return user;
 }
 
-/** Signs out of every private page on this device, and takes their copies with it. */
+/** Work to finish before the account goes, such as marks still on their way to it. */
+export const beforeLeaving = new Set<() => Promise<unknown>>();
+
+/** Signs out on this device and takes the private pages' copies with it, except ticks that never reached the account. */
 export async function signOut() {
-  try { for (const key of Object.keys(localStorage)) if (key.startsWith("mess-")) localStorage.removeItem(key); } catch {}
+  await Promise.allSettled([...beforeLeaving].map((finish) => finish()));
+  try {
+    const unsent = (localStorage.getItem("mess-unsent") ?? "{}") !== "{}";
+    for (const key of Object.keys(localStorage)) if (key.startsWith("mess-") && !(unsent && key === "mess-unsent")) localStorage.removeItem(key);
+  } catch {}
   await supabase.auth.signOut({ scope: "local" });
 }
 
-/** One login for every private page. Each page brings its own look. */
-export function SignIn({ className }: { className: string }) {
+export function SignIn() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -38,17 +44,15 @@ export function SignIn({ className }: { className: string }) {
   }
 
   return (
-    <section className={className}>
-      <form onSubmit={submit}>
-        <h2>Sign in</h2>
-        <p>This page is private.</p>
-        <label htmlFor="door-email">Email</label>
-        <input id="door-email" name="email" type="email" autoComplete="username" required aria-describedby="door-problem" />
-        <label htmlFor="door-password">Password</label>
-        <input id="door-password" name="password" type="password" autoComplete="current-password" required aria-describedby="door-problem" />
-        <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="door-error" id="door-problem" role="alert">{problem}</p>
-      </form>
-    </section>
+    <form onSubmit={submit}>
+      <h1>Sign in</h1>
+      <p>This page is private.</p>
+      <label htmlFor="door-email">Email</label>
+      <input id="door-email" name="email" type="email" autoComplete="username" required aria-describedby="door-problem" />
+      <label htmlFor="door-password">Password</label>
+      <input id="door-password" name="password" type="password" autoComplete="current-password" required aria-describedby="door-problem" />
+      <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      <p className="door-error" id="door-problem" role="alert">{problem}</p>
+    </form>
   );
 }

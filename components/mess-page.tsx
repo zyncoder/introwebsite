@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mess } from "@/components/mess";
-import { SignIn, signOut, useUser } from "@/components/sign-in";
+import { beforeLeaving } from "@/components/sign-in";
 import type { Plan } from "@/content/mess";
 import { supabase } from "@/lib/supabase";
 
@@ -12,11 +12,17 @@ const readUnsent = (): Record<string, unknown> => {
   try { return JSON.parse(localStorage.getItem(UNSENT) ?? "{}"); } catch { return {}; }
 };
 
-/** The Mess is private: once you're signed in, this fetches the recipes and keeps the ticks in step. */
-export function MessDoor() {
-  const user = useUser();
-  if (user === undefined) return <p className="mess-wait" role="status">Opening…</p>;
-  return user ? <Kitchen key={user} /> : <SignIn className="mess-leaf mess-door" />;
+/** The week's recipes, fetched once you're signed in, with the ticks kept in step across devices. */
+export function MessPage() {
+  return (
+    <main className="mess">
+      <header className="mess-head">
+        <h1>The Mess</h1>
+        <p>Cooked once a day, mostly in the air fryer</p>
+      </header>
+      <Kitchen />
+    </main>
+  );
 }
 
 function Kitchen() {
@@ -85,10 +91,15 @@ function Kitchen() {
     };
   }, [state, fetchTicks]);
 
-  async function leave() {
-    await send();
-    await signOut();
-  }
+  useEffect(() => {
+    beforeLeaving.add(send);
+    return () => { beforeLeaving.delete(send); };
+  }, [send]);
+
+  // A link to the list arrives before the list does
+  useEffect(() => {
+    if (state === "open" && location.hash === "#grocery") void document.fonts.ready.then(() => document.getElementById("grocery")?.scrollIntoView());
+  }, [state]);
 
   if (state === "loading") return <p className="mess-wait" role="status">Opening…</p>;
   if (state !== "open" || !plan) {
@@ -97,7 +108,6 @@ function Kitchen() {
         <h2>{state === "refused" ? "Not on the list" : "Couldn't open"}</h2>
         <p>{state === "refused" ? "You're signed in, but this account can't open The Mess." : "The recipes didn't load. Check your connection and try again."}</p>
         {state === "failed" && <button type="button" onClick={open}>Try again</button>}
-        <button type="button" onClick={leave}>Sign out</button>
       </section>
     );
   }
@@ -106,8 +116,6 @@ function Kitchen() {
       <Mess plan={plan} saved={saved} onSave={onSave} />
       <div className="mess-out">
         <p role="status">{behind && "Ticks are saved on this device, and will sync when you're back online."}</p>
-        <a href="/bingo/">2027 goals bingo</a>
-        <button type="button" onClick={leave}>Sign out</button>
       </div>
     </>
   );

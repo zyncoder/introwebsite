@@ -3,15 +3,20 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { SundayDraw } from "@/components/bingo-draw";
 import { Progress } from "@/components/bingo-progress";
-import { SignIn, signOut, useUser } from "@/components/sign-in";
-import { count, done, doneOn, firstDay, inOrder, lines, pace, say, sticker, thisWeek, today, type Draw, type Entry, type Square } from "@/lib/bingo";
+import { beforeLeaving } from "@/components/sign-in";
+import { count, done, doneOn, firstDay, inOrder, lines, loadSquares, pace, say, sticker, thisWeek, today, type Draw, type Entry, type Square } from "@/lib/bingo";
 import { supabase } from "@/lib/supabase";
 
-/** Private, like The Mess. The goals are in Supabase and never in this public repo. */
+/** The goals are in Supabase and never in this public repo. */
 export function Bingo() {
-  const user = useUser();
-  if (user === undefined) return <p className="bingo-wait" role="status">Opening…</p>;
-  return user ? <Board key={user} /> : <SignIn className="bingo-panel bingo-door" />;
+  return (
+    <main className="bingo">
+      <div className="bingo-page">
+        <h1>2027 goals bingo</h1>
+        <Board />
+      </div>
+    </main>
+  );
 }
 
 type Change = (squares: Square[]) => Square[];
@@ -48,7 +53,7 @@ function Board() {
 
   const load = useCallback(async () => {
     const [{ data, error }, won, drawn] = await Promise.all([
-      supabase.from("bingo_squares").select("square, label, goal, target, unit, prompt, proof, combo, log:bingo_log(id, day, amount, note, created_at)").order("square"),
+      loadSquares(),
       supabase.from("bingo_prizes").select("prize").order("line"),
       supabase.from("bingo_draws").select("week, square"),
     ]);
@@ -75,6 +80,21 @@ function Board() {
     document.addEventListener("visibilitychange", again);
     return () => document.removeEventListener("visibilitychange", again);
   }, [state, load]);
+
+  useEffect(() => {
+    const finish = () => queue.current;
+    beforeLeaving.add(finish);
+    return () => { beforeLeaving.delete(finish); };
+  }, []);
+
+  // Links from the dashboard: a square by its number, or the draw
+  useEffect(() => {
+    if (state !== "open" || !location.hash) return;
+    const to = location.hash.slice(1);
+    if (to === "draw") document.getElementById("bingo-draw")?.scrollIntoView({ block: "center" });
+    else if (/^\d+$/.test(to) && Number(to) < 25) { setChosen(Number(to)); panel.current?.showModal(); }
+    history.replaceState(null, "", location.pathname);
+  }, [state]);
 
   /** Shows a change at once, sends it in turn, and puts it back if it never arrives. */
   function save(change: Change, send: () => PromiseLike<{ data: unknown[] | null; error: unknown }>) {
@@ -166,11 +186,6 @@ function Board() {
     setDrawing(false);
   }
 
-  async function leave() {
-    await queue.current;
-    await signOut();
-  }
-
   if (state === "loading") return <p className="bingo-wait" role="status">Opening…</p>;
   if (state !== "open") {
     return (
@@ -178,7 +193,6 @@ function Board() {
         <h2>{state === "refused" ? "Not on the list" : "Couldn't open"}</h2>
         <p>{state === "refused" ? "You're signed in, but this account has no bingo card." : "Your card didn't load. Check your connection and try again."}</p>
         {state === "failed" && <button type="button" onClick={open}>Try again</button>}
-        <button type="button" onClick={leave}>Sign out</button>
       </section>
     );
   }
@@ -315,10 +329,6 @@ function Board() {
       </section>
 
       <Progress squares={squares} bingos={won.length} onPick={choose} />
-      <div className="bingo-out">
-        <a href="/mess/">The Mess</a>
-        <button type="button" onClick={leave}>Sign out</button>
-      </div>
     </>
   );
 }

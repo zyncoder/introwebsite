@@ -16,7 +16,7 @@
   font: 400 16px/1.5 Archivo, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { .bingo { background: #141d5e; color: #fff3cf; } }
-.bingo-page { max-width: 1120px; margin-inline: auto; padding: clamp(18px, 3vw, 40px) max(16px, 3vw) clamp(40px, 6vw, 80px); }
+.bingo-page { max-width: 1240px; margin-inline: auto; padding: clamp(18px, 3vw, 40px) max(16px, 3vw) clamp(40px, 6vw, 80px); }
 .bingo a { color: inherit; }
 .bingo button, .bingo input, .bingo textarea { border-radius: 0; color: inherit; font: inherit; }
 .bingo button { cursor: pointer; }
@@ -26,27 +26,57 @@
 .bingo-tally { margin-top: 4px; font-weight: 600; }
 .bingo-wait { min-height: 40svh; margin-top: 4px; }
 
-.bingo-play { display: grid; gap: 20px; align-items: start; margin-top: 16px; }
-.bingo-play > * { min-width: 0; }
-@media (min-width: 900px) { .bingo-play { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; } }
-.bingo-card { border: 3px solid var(--blue); color: var(--blue); background: var(--card); container-type: inline-size; }
-.bingo-five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.bingo-head { background: var(--blue); color: var(--yellow); font-size: clamp(24px, 8cqw, 54px); font-weight: 900; font-stretch: 120%; line-height: 1.25; text-align: center; }
+.bingo-card { margin-top: 16px; border: 3px solid var(--blue); background: var(--blue); color: var(--blue); container-type: inline-size; }
+.bingo-head, .bingo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5px; }
+.bingo-head { color: var(--yellow); font-size: clamp(24px, 8cqw, 54px); font-weight: 900; font-stretch: 120%; line-height: 1.25; text-align: center; }
+.bingo-head :last-child, .bingo-prize { display: none; }
 .bingo-grid { position: relative; }
-.bingo-grid button { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; aspect-ratio: 1; border: 0 solid var(--blue); border-width: 0 1.5px 1.5px 0; padding: 3px; background: none; font: 600 clamp(13px, 2.7cqw, 19px)/1.12 var(--narrow); text-align: center; touch-action: manipulation; }
-.bingo-grid button:nth-child(5n) { border-right: 0; }
-.bingo-grid button:nth-child(n + 21) { border-bottom: 0; }
+.bingo-grid button { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; aspect-ratio: 5 / 6; border: 0; padding: 3px; background: var(--card); text-align: center; touch-action: manipulation; }
+.bingo-grid button:nth-of-type(13) { background: var(--yellow); }
 .bingo-grid button:hover { background: #fff0bd; }
-.bingo-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--blue); }
-.bingo-grid button:focus-visible { z-index: 1; }
+.bingo-grid button:focus-visible { z-index: 3; }
+.bingo-grid b { font: 600 clamp(13px, 2.7cqw, 19px)/1.12 var(--narrow); }
 .bingo-grid small { color: var(--hot); font: 700 13px/1 var(--narrow); }
 .bingo-grid .is-done small { color: var(--blue); }
-.bingo-grid .is-done::before { content: ""; position: absolute; z-index: -1; inset: 7%; border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%; background: var(--dab); rotate: var(--r); }
-@media (prefers-reduced-motion: no-preference) { .bingo-grid .is-new::before { animation: dab 0.28s ease-out; } }
+.bingo-grid button > :is(span, .bingo-bar) { display: none; }
+/* The sticker. On a small square it goes behind the words, and its own word is left off */
+.bingo-grid em { position: absolute; z-index: -1; inset: 7%; display: grid; place-items: center; border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%; background: var(--dab); color: var(--blue); font: 800 0/1 Archivo, Arial, sans-serif; rotate: var(--r); }
+@media (prefers-reduced-motion: no-preference) { .bingo-grid .is-new em { animation: dab 0.28s 0.1s ease-out backwards; } }
 @keyframes dab { from { transform: scale(1.35); opacity: 0; } }
-.bingo-grid svg { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bingo-grid > svg { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .bingo-grid line { stroke: var(--hot); stroke-width: 0.05; stroke-linecap: round; opacity: 0.75; }
-@container (max-width: 520px) { .bingo-grid button { aspect-ratio: 5 / 6; } }
+.bingo-prompt { color: #b3103f; font-weight: 600; }
+
+/* With room, the whole printed card: every square in full, and the prizes */
+@media (min-width: 1000px) {
+  .bingo-head, .bingo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) 0.58fr; }
+  .bingo-head :last-child { display: grid; place-items: center; color: #ffb3c6; font-size: 15px; font-weight: 700; font-stretch: 100%; }
+  .bingo-grid { grid-template-rows: repeat(5, 1fr) auto; }
+  .bingo-grid button { align-items: stretch; justify-content: flex-start; gap: 5px; min-height: 236px; aspect-ratio: auto; padding: 12px 11px 9px; font-size: 14px; line-height: 1.3; text-align: left; }
+  .bingo-grid b { font-size: 21px; line-height: 1.05; }
+  .bingo-grid button > :is(span, .bingo-bar) { display: block; }
+  .bingo-grid button > .bingo-bar { margin-top: auto; }
+  .bingo-grid button > small { position: absolute; right: 10px; bottom: 38px; }
+  .bingo-grid .is-done > small { bottom: 42px; font-size: 15px; }
+  .bingo-grid button > .bingo-combo { align-self: start; padding: 3px 7px; background: var(--hot); color: #fff; font: 700 14px/1.2 var(--narrow); }
+  .bingo-grid button > .bingo-circles { display: flex; flex-wrap: wrap; gap: 4px; max-width: 152px; margin-top: auto; padding-top: 6px; }
+  .bingo-circles i { width: 21px; height: 21px; border: 1.5px solid; border-radius: 50%; }
+  .bingo-circles[data-size="medium"] i { width: 17px; height: 17px; }
+  .bingo-circles[data-size="small"] { gap: 2px; }
+  .bingo-circles[data-size="small"] i { width: 11px; height: 11px; border-width: 1px; }
+  .bingo-circles [data-on] { background: var(--dab); }
+  .bingo-grid button > .bingo-proof { margin-top: auto; border-top: 1px dashed; padding-top: 5px; font-size: 13px; }
+  .bingo-grid :is(.bingo-circles, .bingo-bar) + .bingo-proof { margin-top: 2px; }
+  .bingo-grid em { position: static; flex: none; align-self: center; width: 104px; height: 100px; margin: auto 0 0; font-size: 19px; }
+  .bingo-grid em + .bingo-proof { margin-top: 2px; }
+  .bingo-grid > svg { grid-area: 1 / 1 / 6 / 6; }
+  .bingo-grid line { stroke-width: 0.025; }
+  .bingo-prize { display: block; padding: 12px 10px; background: #fee0e8; color: #b3103f; font: 700 19px/1.15 var(--narrow); }
+  .bingo-prize strong { display: block; width: fit-content; margin-top: 10px; padding: 3px 8px; background: var(--hot); color: #fff; font-size: 16px; }
+  .bingo-prize[data-won] { background: var(--dab); color: var(--blue); }
+  .bingo-prize.is-corner { display: grid; place-items: center; background: var(--blue); color: #ffb3c6; font: 700 15px/1.2 Archivo, Arial, sans-serif; text-align: center; }
+  .bingo-prizes { display: none; }
+}
 
 .bingo-panel { scroll-margin: 12px; border: 3px solid var(--blue); color: var(--blue); padding: 20px; background: var(--card); }
 .bingo-panel p { margin-bottom: 16px; }
@@ -73,3 +103,107 @@
 .bingo-out { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 28px; }
 .bingo-out button { min-height: 44px; border: 2px solid; padding: 8px 16px; background: none; font-weight: 700; }
 .bingo-out button:hover { border-color: var(--blue); background: var(--blue); color: var(--yellow); }
+
+/* A bar from nothing to the target. The pink line is an even pace, today. */
+.bingo-bar { position: relative; display: block; height: 10px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--blue), var(--blue)) 0 / calc(var(--so) * 100%) 100% no-repeat #dfe2f2; }
+.bingo-pace .bingo-bar::after { content: ""; position: absolute; inset: -4px auto -4px calc(var(--due) * 100% - 1.5px); width: 3px; background: var(--hot); }
+.bingo-pace .bingo-bar[data-done]::after { display: none; }
+
+/* One square, close up */
+dialog.bingo-panel { width: min(520px, 100% - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+dialog.bingo-panel > div { padding: 20px; }
+dialog.bingo-panel::backdrop { background: rgb(14 21 70 / 0.6); }
+dialog.bingo-panel h2 { padding-right: 52px; }
+.bingo-panel .bingo-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; }
+.bingo-close svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+/* Sunday draw: 52 boxes, as on the card */
+.bingo-draw { display: grid; gap: 16px; margin-top: 20px; }
+.bingo-draw > * { min-width: 0; }
+.bingo-draw p { margin-bottom: 12px; }
+.bingo-draw p:last-child { margin: 0; }
+.bingo-draw h2 { color: #b3103f; }
+.bingo-draw ol { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1.5px; align-self: start; margin: 0; border: 1.5px solid; padding: 0; background: var(--blue); list-style: none; }
+.bingo-draw li { display: grid; place-items: center; min-height: 32px; background: var(--card); font: 700 16px/1 var(--narrow); }
+.bingo-draw li:last-child { grid-column-end: span 3; justify-content: start; padding-left: 10px; }
+.bingo-draw [data-now] { box-shadow: inset 0 0 0 3px var(--hot); }
+.bingo-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 700px) {
+  .bingo-draw ol { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+  .bingo-draw li:last-child { grid-column-end: auto; justify-content: center; padding: 0; }
+}
+@media (min-width: 1000px) {
+  .bingo-draw { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px; }
+  .bingo-draw ol { grid-template-columns: repeat(26, minmax(0, 1fr)); align-self: center; }
+  .bingo-draw li { min-height: 36px; }
+}
+
+.bingo-prizes { margin-top: 20px; }
+.bingo-prizes ul { margin: 0; padding: 0; list-style: none; }
+.bingo-prizes li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; border-top: 1px solid #c9cde4; padding-block: 9px; }
+.bingo-prizes [data-won] { background: var(--dab); box-shadow: 0 0 0 6px var(--dab); clip-path: inset(0 -6px); }
+.bingo-prizes strong { padding: 2px 8px; background: var(--hot); color: #fff; font-size: 14px; }
+
+.bingo-standing { margin-bottom: 16px; }
+.bingo-standing .bingo-bar { margin: 10px 0 8px; }
+.bingo-standing p { margin: 0; }
+.bingo-entry { margin-bottom: 16px; border-top: 2px solid; padding-top: 14px; }
+.bingo-entry .bingo-two > :only-child { grid-column: 1 / -1; }
+.bingo-panel input[type="date"] { min-height: 46px; appearance: none; }
+.bingo-entries { max-height: 264px; margin: 0 0 16px; border-top: 2px solid; padding: 0; overflow-y: auto; list-style: none; }
+.bingo-entries li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; align-items: center; border-bottom: 1px solid #c9cde4; padding-block: 2px; overflow-wrap: anywhere; }
+.bingo-entries time, .bingo-log time { font-variant-numeric: tabular-nums; }
+.bingo-entries button { min-height: 44px; border: 0; padding: 0 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bingo-entries button:focus-visible { outline-offset: -3px; }
+
+/* The year so far */
+.bingo-beside { display: grid; gap: 20px; }
+.bingo-beside > * { min-width: 0; }
+.bingo-progress { display: grid; gap: 20px; margin-top: clamp(40px, 6vw, 72px); }
+.bingo-progress > * { min-width: 0; }
+.bingo-progress > h2 { margin: 0; font-size: clamp(28px, 4vw, 38px); }
+.bingo-progress h3 { margin: 0 0 4px; font: 800 20px/1.2 Archivo, Arial, sans-serif; font-stretch: 88%; }
+.bingo-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border: 3px solid var(--blue); background: var(--card); color: var(--blue); }
+.bingo-figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 14px 16px; }
+.bingo-figures div:nth-child(even) { border-left: 1.5px solid; }
+.bingo-figures div:nth-child(n + 3) { border-top: 1.5px solid; }
+.bingo-figures dt { line-height: 1.3; }
+.bingo-figures dd { margin: 0; font-size: clamp(34px, 5vw, 48px); font-weight: 800; line-height: 1.1; }
+.bingo-pace ul, .bingo-log ul { margin: 0; padding: 0; list-style: none; }
+.bingo-pace li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; width: 100%; border: 0; padding: 9px 4px; text-align: left; }
+.bingo-pace li span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.bingo-pace li .bingo-bar { grid-column: 1 / -1; }
+.bingo-pace small { grid-column: 1 / -1; font-size: 14px; font-weight: 500; }
+.bingo-pace small[data-behind] { color: var(--hot); font-weight: 700; }
+.bingo-year p[role] { min-height: 3em; margin-bottom: 8px; }
+.bingo-days { display: grid; gap: 2px; touch-action: pan-y; }
+.bingo-days div { display: grid; grid-template-columns: 34px repeat(31, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.bingo-days span { font-size: 13px; line-height: 1; }
+.bingo-days i, .bingo-key i { aspect-ratio: 1; background: #e7e8f1; }
+.bingo-year [data-goals="1"] { background: #9fa8d8; }
+.bingo-year [data-goals="2"] { background: #5564b3; }
+.bingo-year [data-goals="3"] { background: var(--blue); }
+.bingo-days [data-when="ahead"] { background: none; box-shadow: inset 0 0 0 1px #d5d8ea; }
+.bingo-days [data-when="today"] { outline: 2px solid var(--hot); }
+.bingo-days [data-on] { outline: 2px solid var(--blue); }
+.bingo-panel .bingo-key { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 12px 0 0; font-size: 14px; }
+.bingo-key i { width: 13px; margin-left: 6px; }
+.bingo-log li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; border-top: 1px solid #c9cde4; padding-block: 2px; overflow-wrap: anywhere; }
+.bingo-log li button { min-height: 40px; border: 0; padding: 4px 0; text-align: left; }
+.bingo-log small { display: block; padding-bottom: 8px; font-size: 14px; }
+.bingo-log .bingo-more { margin-top: 12px; }
+@media (min-width: 900px) {
+  .bingo-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: start; }
+  .bingo-progress > h2, .bingo-figures { grid-column: 1 / -1; }
+  .bingo-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bingo-figures div:nth-child(n) { border-top: 0; }
+  .bingo-figures div + div { border-left: 1.5px solid; }
+  .bingo-beside { gap: 24px; }
+}
+/* On a phone the months stand side by side, so a day is big enough to tap */
+@media (max-width: 600px) {
+  .bingo-days { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .bingo-days div { grid-template-columns: 1fr; align-content: start; }
+  .bingo-days span { margin-bottom: 3px; font: 600 12px/1 var(--narrow); text-align: center; }
+  .bingo-days i { height: 12px; aspect-ratio: auto; }
+}
